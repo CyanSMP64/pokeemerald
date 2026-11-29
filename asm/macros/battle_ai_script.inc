@@ -551,6 +551,11 @@
 	.4byte \param2
 	.endm
 
+	.macro if_howl_partner_can_benefit ptr:req
+	.byte 0x63
+	.4byte \ptr
+	.endm
+
 @ useful script macros
 	.macro get_curr_move_type
 	get_type AI_TYPE_MOVE

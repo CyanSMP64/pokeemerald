@@ -289,5 +289,7 @@ extern const u8 BattleScript_SapSipper[];
 extern const u8 BattleScript_SapSipper_tr1[];
 extern const u8 BattleScript_SapSipper_tr2[];
 extern const u8 BattleScript_SapSipper_PPLoss[];
+extern const u8 BattleScript_HowlSoundproof_tr[];
+extern const u8 BattleScript_HealBellPartnerSoundproof_tr[];
 
 #endif // GUARD_BATTLE_SCRIPTS_H

@@ -154,6 +154,7 @@ static void Cmd_is_of_type(void);
 static void Cmd_if_target_is_ally(void);
 static void Cmd_if_flash_fired(void);
 static void Cmd_if_holds_item(void);
+static void Cmd_if_howl_partner_can_benefit(void);
 
 // ewram
 EWRAM_DATA const u8 *gAIScriptPtr = NULL;
@@ -263,6 +264,7 @@ static const BattleAICmdFunc sBattleAICmdTable[] =
     Cmd_check_ability,                              // 0x60
     Cmd_if_flash_fired,                             // 0x61
     Cmd_if_holds_item,                              // 0x62
+    Cmd_if_howl_partner_can_benefit,                // 0x63
 };
 
 // For the purposes of determining the most powerful move in a moveset, these
@@ -2243,6 +2245,19 @@ static void Cmd_if_target_not_taunted(void)
 static void Cmd_if_target_is_ally(void)
 {
     if ((sBattler_AI & BIT_SIDE) == (gBattlerTarget & BIT_SIDE))
+        gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
+    else
+        gAIScriptPtr += 5;
+}
+
+static void Cmd_if_howl_partner_can_benefit(void)
+{
+    u8 partner = GetBattlerAtPosition(BATTLE_PARTNER(GetBattlerPosition(sBattler_AI)));
+
+    if ((gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
+        && IsBattlerAlive(partner)
+        && gBattleMons[partner].ability != ABILITY_SOUNDPROOF
+        && gBattleMons[partner].statStages[STAT_ATK] < MAX_STAT_STAGE)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;

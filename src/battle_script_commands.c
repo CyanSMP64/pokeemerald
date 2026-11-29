@@ -8871,6 +8871,31 @@ void BS_EndPartyHealSapSipper(void)
     gBattlescriptCurrInstr += 5;
 }
 
+void BS_HowlSelectPartner(void)
+{
+    gBattleStruct->howlSavedTarget = gBattlerTarget;
+    gBattleCommunication[0] = FALSE;
+
+    if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
+    {
+        u8 partner = GetBattlerAtPosition(BATTLE_PARTNER(GetBattlerPosition(gBattlerAttacker)));
+
+        if (IsBattlerAlive(partner))
+        {
+            gBattlerTarget = partner;
+            gBattleCommunication[0] = TRUE;
+        }
+    }
+
+    gBattlescriptCurrInstr += 5;
+}
+
+void BS_HowlRestoreTarget(void)
+{
+    gBattlerTarget = gBattleStruct->howlSavedTarget;
+    gBattlescriptCurrInstr += 5;
+}
+
 static void Cmd_cursetarget(void)
 {
     if (gBattleMons[gBattlerTarget].status2 & STATUS2_CURSED)

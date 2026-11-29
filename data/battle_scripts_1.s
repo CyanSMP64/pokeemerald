@@ -233,6 +233,7 @@ gBattleScriptsForMoveEffects::
 	.4byte BattleScript_EffectDragonDance            @ EFFECT_DRAGON_DANCE
 	.4byte BattleScript_EffectCamouflage             @ EFFECT_CAMOUFLAGE
 	.4byte BattleScript_EffectHit                    @ EFFECT_PLACEHOLDER
+	.4byte BattleScript_EffectHowl                   @ EFFECT_HOWL
 
 BattleScript_EffectHit::
 	jumpifnotmove MOVE_SURF, BattleScript_HitFromAtkCanceler
@@ -1414,6 +1415,7 @@ BattleScript_CheckHealBellMon2Unaffected::
 	copybyte gBattlerAbility, sBATTLER
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_ITDOESNTAFFECT2
+BattleScript_HealBellPartnerSoundproof_tr::
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_PartyHealCheckSuccess::
 	callnative BS_PartyHealHasEffect
@@ -4817,3 +4819,60 @@ BattleScript_SapSipperEnd:
 BattleScript_SapSipperStatusAccuracy:
     accuracycheck BattleScript_ButItFailed, ACC_CURR_MOVE
     goto BattleScript_ButItFailed
+
+BattleScript_EffectHowl::
+	attackcanceler
+BattleScript_EffectHowlAfterAtkCanceler::
+	attackstring
+	ppreduce
+	callnative BS_HowlSelectPartner
+	jumpifbyte CMP_EQUAL, gBattleCommunication, FALSE, BattleScript_HowlUserOnly
+	jumpifability BS_TARGET, ABILITY_SOUNDPROOF, BattleScript_HowlSoundproof
+	jumpifstat BS_ATTACKER, CMP_LESS_THAN, STAT_ATK, MAX_STAT_STAGE, BattleScript_HowlBoth
+	jumpifstat BS_TARGET, CMP_EQUAL, STAT_ATK, MAX_STAT_STAGE, BattleScript_HowlFailed
+BattleScript_HowlBoth::
+	attackanimation
+	waitanimation
+	call BattleScript_HowlRaiseUser
+	jumpifstat BS_TARGET, CMP_EQUAL, STAT_ATK, MAX_STAT_STAGE, BattleScript_HowlEnd
+	setstatchanger STAT_ATK, 1, FALSE
+	statbuffchange STAT_CHANGE_ALLOW_PTR, BattleScript_HowlEnd
+	setgraphicalstatchangevalues
+	playanimation BS_TARGET, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+	printfromtable gStatUpStringIds
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_HowlEnd
+
+BattleScript_HowlSoundproof::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_ITDOESNTAFFECT
+BattleScript_HowlSoundproof_tr::
+	waitmessage B_WAIT_TIME_LONG
+	flushtextbox
+BattleScript_HowlUserOnly::
+	jumpifstat BS_ATTACKER, CMP_EQUAL, STAT_ATK, MAX_STAT_STAGE, BattleScript_HowlFailed
+	attackanimation
+	waitanimation
+	call BattleScript_HowlRaiseUser
+	goto BattleScript_HowlEnd
+
+BattleScript_HowlRaiseUser::
+	jumpifstat BS_ATTACKER, CMP_EQUAL, STAT_ATK, MAX_STAT_STAGE, BattleScript_HowlRaiseUserEnd
+	setstatchanger STAT_ATK, 1, FALSE
+	statbuffchange MOVE_EFFECT_AFFECTS_USER | STAT_CHANGE_ALLOW_PTR, BattleScript_HowlRaiseUserEnd
+	setgraphicalstatchangevalues
+	playanimation BS_ATTACKER, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
+	printfromtable gStatUpStringIds
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_HowlRaiseUserEnd::
+	return
+
+BattleScript_HowlFailed::
+	setstatchanger STAT_ATK, 1, FALSE
+	statbuffchange MOVE_EFFECT_AFFECTS_USER | STAT_CHANGE_ALLOW_PTR, BattleScript_HowlEnd
+	pause B_WAIT_TIME_SHORT
+	printfromtable gStatUpStringIds
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_HowlEnd::
+	callnative BS_HowlRestoreTarget
+	goto BattleScript_MoveEnd

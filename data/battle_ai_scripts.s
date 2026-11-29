@@ -218,6 +218,7 @@ AI_CheckBadMove_CheckEffect:
 	if_effect EFFECT_WATER_SPORT, AI_CBM_WaterSport
 	if_effect EFFECT_CALM_MIND, AI_CBM_CalmMind
 	if_effect EFFECT_DRAGON_DANCE, AI_CBM_DragonDance
+	if_effect EFFECT_HOWL, AI_CBM_Howl
 	end
 
 AI_CBM_Sleep:
@@ -604,6 +605,11 @@ AI_CBM_DragonDance:
 	if_stat_level_equal AI_USER, STAT_SPEED, MAX_STAT_STAGE, Score_Minus8
 	end
 
+AI_CBM_Howl:
+	if_stat_level_less_than AI_USER, STAT_ATK, MAX_STAT_STAGE, AI_Ret
+	if_howl_partner_can_benefit AI_Ret
+	goto Score_Minus10
+
 Score_Minus1:
 	score -1
 	end
@@ -780,6 +786,7 @@ AI_CheckViability:
 	if_effect EFFECT_WATER_SPORT, AI_CV_WaterSport
 	if_effect EFFECT_CALM_MIND, AI_CV_SpDefUp
 	if_effect EFFECT_DRAGON_DANCE, AI_CV_DragonDance
+	if_effect EFFECT_HOWL, AI_CV_AttackUp
 	end
 
 AI_CV_Sleep:
@@ -1762,6 +1769,7 @@ AI_CV_Encore_EncouragedMovesToEncore:
 	.2byte EFFECT_WATER_SPORT
 	.2byte EFFECT_DRAGON_DANCE
 	.2byte EFFECT_CAMOUFLAGE
+	.2byte EFFECT_HOWL
 	.2byte -1
 
 AI_CV_PainSplit:
@@ -2671,6 +2679,7 @@ AI_SetupFirstTurn_SetupEffectsToEncourage:
 	.2byte EFFECT_BULK_UP
 	.2byte EFFECT_CALM_MIND
 	.2byte EFFECT_CAMOUFLAGE
+	.2byte EFFECT_HOWL
 	.2byte -1
 
 @ ~60% chance to prefer moves that do 0 or 1 damage, or are in sIgnoredPowerfulMoveEffects
@@ -3004,6 +3013,7 @@ AI_HPAware_DiscouragedEffectsWhenMediumHP:
 	.2byte EFFECT_BULK_UP
 	.2byte EFFECT_CALM_MIND
 	.2byte EFFECT_DRAGON_DANCE
+	.2byte EFFECT_HOWL
 	.2byte -1
 
 AI_HPAware_DiscouragedEffectsWhenLowHP:
@@ -3054,6 +3064,7 @@ AI_HPAware_DiscouragedEffectsWhenLowHP:
 	.2byte EFFECT_BULK_UP
 	.2byte EFFECT_CALM_MIND
 	.2byte EFFECT_DRAGON_DANCE
+	.2byte EFFECT_HOWL
 	.2byte -1
 
 AI_HPAware_DiscouragedEffectsWhenTargetHighHP:
@@ -3099,6 +3110,7 @@ AI_HPAware_DiscouragedEffectsWhenTargetMediumHP:
 	.2byte EFFECT_BULK_UP
 	.2byte EFFECT_CALM_MIND
 	.2byte EFFECT_DRAGON_DANCE
+	.2byte EFFECT_HOWL
 	.2byte -1
 
 AI_HPAware_DiscouragedEffectsWhenTargetLowHP:
@@ -3161,6 +3173,7 @@ AI_HPAware_DiscouragedEffectsWhenTargetLowHP:
 	.2byte EFFECT_BULK_UP
 	.2byte EFFECT_CALM_MIND
 	.2byte EFFECT_DRAGON_DANCE
+	.2byte EFFECT_HOWL
 	.2byte -1
 
 @ Given the AI_TryOnAlly at the beginning it's possible that this was the start of a more
