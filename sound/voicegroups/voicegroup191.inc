@@ -223,18 +223,16 @@ voice_group Harp________88 @ 4oct - 8
 	voice_directsound 60, 0, DirectSoundWaveData_Harp________884, 255, 247, 0, 233
 
 voice_group strings @ strings_new
-	voice_directsound 43, 0, DirectSoundWaveData_strings_g2, 255, 0, 255, 215
-	voice_directsound 55, 0, DirectSoundWaveData_strings_g3, 255, 0, 255, 215
-	voice_directsound 67, 0, DirectSoundWaveData_strings_g4, 255, 0, 255, 215
-	voice_directsound 82, 0, DirectSoundWaveData_strings_as5, 255, 0, 255, 215
-	voice_directsound 91, 0, DirectSoundWaveData_strings_g6, 255, 0, 255, 215
+	voice_directsound 46, 0, DirectSoundWaveData_strings_as2, 255, 0, 255, 215
+	voice_directsound 60, 0, DirectSoundWaveData_strings_c4, 255, 0, 255, 215
+	voice_directsound 76, 0, DirectSoundWaveData_strings_e5, 255, 0, 255, 215
+	voice_directsound 88, 0, DirectSoundWaveData_strings_e6, 255, 0, 255, 215
 
 voice_group slowstrings @ slowstrings
-	voice_directsound 43, 0, DirectSoundWaveData_strings_g2, 10, 0, 255, 235
-	voice_directsound 55, 0, DirectSoundWaveData_strings_g3, 10, 0, 255, 235
-	voice_directsound 67, 0, DirectSoundWaveData_strings_g4, 10, 0, 255, 235
-	voice_directsound 82, 0, DirectSoundWaveData_strings_as5, 10, 0, 255, 235
-	voice_directsound 91, 0, DirectSoundWaveData_strings_g6, 10, 0, 255, 235
+	voice_directsound 46, 0, DirectSoundWaveData_strings_as2, 10, 0, 255, 235
+	voice_directsound 60, 0, DirectSoundWaveData_strings_c4, 10, 0, 255, 235
+	voice_directsound 76, 0, DirectSoundWaveData_strings_e5, 10, 0, 255, 235
+	voice_directsound 88, 0, DirectSoundWaveData_strings_e6, 10, 0, 255, 235
 
 voice_group Choir_Aahs__8P @ 2oct - 1
 	voice_directsound 60, 0, DirectSoundWaveData_Choir_Aahs__8P1, 30, 255, 251, 228

@@ -1117,24 +1117,20 @@ DirectSoundWaveData_snare1::
 	.incbin "sound/direct_sound_samples/new/snare1.bin"
 
 	.align 2
-DirectSoundWaveData_strings_as5::
-	.incbin "sound/direct_sound_samples/new/strings_as5.bin"
+DirectSoundWaveData_strings_as2::
+	.incbin "sound/direct_sound_samples/new/strings_as2.bin"
 
 	.align 2
-DirectSoundWaveData_strings_g2::
-	.incbin "sound/direct_sound_samples/new/strings_g2.bin"
+DirectSoundWaveData_strings_c4::
+	.incbin "sound/direct_sound_samples/new/strings_c4.bin"
 
 	.align 2
-DirectSoundWaveData_strings_g3::
-	.incbin "sound/direct_sound_samples/new/strings_g3.bin"
+DirectSoundWaveData_strings_e5::
+	.incbin "sound/direct_sound_samples/new/strings_e5.bin"
 
 	.align 2
-DirectSoundWaveData_strings_g4::
-	.incbin "sound/direct_sound_samples/new/strings_g4.bin"
-
-	.align 2
-DirectSoundWaveData_strings_g6::
-	.incbin "sound/direct_sound_samples/new/strings_g6.bin"
+DirectSoundWaveData_strings_e6::
+	.incbin "sound/direct_sound_samples/new/strings_e6.bin"
 
 	.align 2
 DirectSoundWaveData_synstr1_ch_maj7::

@@ -96,18 +96,16 @@ keysplit acbass, 12
     split 3, 108
 
 keysplit strings_new, 0
-    split 0, 47
-    split 1, 61
-    split 2, 76
-    split 3, 89
-    split 4, 120
+    split 0, 50
+    split 1, 68
+    split 2, 85
+    split 3, 120
 
 keysplit slowstrings, 0
-    split 0, 47
-    split 1, 60
-    split 2, 76
-    split 3, 89
-    split 4, 120
+    split 0, 50
+    split 1, 67
+    split 2, 85
+    split 3, 120
 
 keysplit wb_choirs_male, 0
     split 0, 64
