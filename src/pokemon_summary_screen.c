@@ -115,7 +115,7 @@ static void PrintInfoPageText(void);
 static void Task_PrintInfoPage(u8);
 static void PrintMonOTName(void);
 static void PrintMonOTID(void);
-static void PrintMonAbilityName(void);
+//static void PrintMonAbilityName(void);
 static void PrintMonAbilityDescription(void);
 static void BufferMonTrainerMemo(void);
 static void PrintMonTrainerMemo(void);
@@ -459,18 +459,18 @@ static const struct WindowTemplate sPageInfoTemplate[] =
         .tilemapLeft = 11,
         .tilemapTop = 9,
         .width = 18,
-        .height = 4,
+        .height = 5,
         .paletteNum = 6,
         .baseBlock = 491,
     },
     [PSS_DATA_WINDOW_INFO_MEMO] = {
         .bg = 0,
         .tilemapLeft = 11,
-        .tilemapTop = 14,
+        .tilemapTop = 15,
         .width = 18,
-        .height = 6,
+        .height = 5,
         .paletteNum = 6,
-        .baseBlock = 563,
+        .baseBlock = 581,
     },
 };
 static const struct WindowTemplate sPageSkillsTemplate[] =
@@ -2574,6 +2574,53 @@ static void PrintTextOnWindowWithFont(u8 windowId, const u8 *string, u8 x, u8 y,
     AddTextPrinterParameterized4(windowId, fontId, x, y, 0, lineSpacing, sTextColors[colorId], 0, string);
 }
 
+static u32 WrapSummaryText(u8 *text, u8 fontId, u32 windowWidth)
+{
+    u8 *lineStart = text;
+    u8 *lastBreak = NULL;
+    u8 *p;
+    u32 width = 0;
+    u32 lineCount = 1;
+
+    for (p = text; *p != EOS; p++)
+    {
+        if (*p == EXT_CTRL_CODE_BEGIN)
+        {
+            p += GetExtCtrlCodeLength(p[1]);
+            continue;
+        }
+        if (*p == CHAR_NEWLINE)
+        {
+            lineStart = p + 1;
+            lastBreak = NULL;
+            width = 0;
+            lineCount++;
+            continue;
+        }
+        if (*p == CHAR_SPACE)
+            lastBreak = p;
+        width += GetGlyphWidth(*p, FALSE, fontId);
+        if (*p == CHAR_HYPHEN && width <= windowWidth && StringLength(text) + 1 < sizeof(gStringVar4))
+            lastBreak = p;
+        if (width > windowWidth && lastBreak != NULL && lastBreak >= lineStart)
+        {
+            if (*lastBreak == CHAR_HYPHEN)
+            {
+                memmove(lastBreak + 2, lastBreak + 1, StringLength(lastBreak + 1) + 1);
+                lastBreak++;
+            }
+            *lastBreak = CHAR_NEWLINE;
+            lineStart = lastBreak + 1;
+            p = lastBreak;
+            lastBreak = NULL;
+            width = 0;
+            lineCount++;
+        }
+    }
+
+    return lineCount;
+}
+
 static void PrintTextOnWindow(u8 windowId, const u8 *string, u8 x, u8 y, u8 lineSpacing, u8 colorId)
 {
     PrintTextOnWindowWithFont(windowId, string, x, y, lineSpacing, colorId, FONT_NORMAL);
@@ -2886,7 +2933,7 @@ static void PrintInfoPageText(void)
     {
         PrintMonOTName();
         PrintMonOTID();
-        PrintMonAbilityName();
+//        PrintMonAbilityName();
         PrintMonAbilityDescription();
         BufferMonTrainerMemo();
         PrintMonTrainerMemo();
@@ -2905,7 +2952,7 @@ static void Task_PrintInfoPage(u8 taskId)
         PrintMonOTID();
         break;
     case 3:
-        PrintMonAbilityName();
+//        PrintMonAbilityName();
         break;
     case 4:
         PrintMonAbilityDescription();
@@ -2949,16 +2996,35 @@ static void PrintMonOTID(void)
     }
 }
 
-static void PrintMonAbilityName(void)
-{
-    u16 ability = GetAbilityBySpecies(sMonSummaryScreen->summary.species, sMonSummaryScreen->summary.abilityNum);
-    PrintTextOnWindowWithFont(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), gAbilityNames[ability], 0, 1, 0, 1, FONT_NORMAL);
-}
+//static void PrintMonAbilityName(void)
+//{
+//    u16 ability = GetAbilityBySpecies(sMonSummaryScreen->summary.species, sMonSummaryScreen->summary.abilityNum);
+//    PrintTextOnWindowWithFont(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), gAbilityNames[ability], 0, 1, 0, 1, FONT_NORMAL);
+//}
 
 static void PrintMonAbilityDescription(void)
 {
+    static const u8 sSeparator[] = _(" - ");
     u16 ability = GetAbilityBySpecies(sMonSummaryScreen->summary.species, sMonSummaryScreen->summary.abilityNum);
-    PrintTextOnWindowWithFont(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), gAbilityDescriptionPointers[ability], 0, 17, 0, 0, FONT_NORMAL);
+    u8 windowId = AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY);
+    u8 fontId = FONT_SMALL;
+    u8 *dst;
+    u32 windowWidth = WindowWidthPx(windowId);
+
+    for (;;)
+    {
+        dst = StringCopy(gStringVar4, gAbilityNames[ability]);
+        dst = WriteColorChangeControlCode(dst, 0, sTextColors[0][1]);
+        dst = WriteColorChangeControlCode(dst, 1, sTextColors[0][2]);
+        dst = StringCopy(dst, sSeparator);
+        StringCopy(dst, gAbilityDescriptionPointers[ability]);
+
+        if (WrapSummaryText(gStringVar4, fontId, windowWidth) <= 3 || fontId == FONT_SMALL_NARROW)
+            break;
+        fontId = FONT_SMALL_NARROW;
+    }
+
+    PrintTextOnWindowWithFont(windowId, gStringVar4, 0, 0, fontId == FONT_SMALL_NARROW, 2, fontId);
 }
 
 static void BufferMonTrainerMemo(void)
@@ -3015,7 +3081,7 @@ static void BufferMonTrainerMemo(void)
 
 static void PrintMonTrainerMemo(void)
 {
-    PrintTextOnWindowWithFont(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_MEMO), gStringVar4, 0, 1, 0, 0, FONT_NORMAL);
+    PrintTextOnWindowWithFont(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_MEMO), gStringVar4, 0, 0, 0, 0, FONT_SMALL);
 }
 
 static void BufferNatureString(void)
@@ -3511,13 +3577,28 @@ static void PrintMoveDetails(u16 move)
     {
         if (sMonSummaryScreen->currPageIndex == PSS_PAGE_BATTLE_MOVES)
         {
+            u8 *p;
+            u32 lineCount = 0;
+
             PrintMovePowerAndAccuracy(move);
-            PrintTextOnWindowWithFont(windowId, gMoveDescriptionPointers[move - 1], 6, 1, 0, 0, FONT_NORMAL);
+            StringCopy(gStringVar4, gMoveDescriptionPointers[move - 1]);
+            WrapSummaryText(gStringVar4, FONT_SMALL_NARROW, WindowWidthPx(windowId) - 7);
+            for (p = gStringVar4; *p != EOS; p++)
+            {
+                if (*p == EXT_CTRL_CODE_BEGIN)
+                    p += GetExtCtrlCodeLength(p[1]);
+                else if (*p == CHAR_NEWLINE && ++lineCount == 3)
+                {
+                    *p = EOS;
+                    break;
+                }
+            }
+            PrintTextOnWindowWithFont(windowId, gStringVar4, 5, 0, 1, 0, FONT_SMALL_NARROW);
             DisplayCategory(move);
         }
         else
         {
-            PrintTextOnWindowWithFont(windowId, gContestEffectDescriptionPointers[gContestMoves[move].effect], 6, 1, 0, 0, FONT_NORMAL);
+            PrintTextOnWindowWithFont(windowId, gContestEffectDescriptionPointers[gContestMoves[move].effect], 5, 1, 0, 0, FONT_NORMAL);
         }
         PutWindowTilemap(windowId);
     }

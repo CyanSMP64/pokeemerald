@@ -5,1464 +5,1099 @@ static const u8 sPlaceholderDescription[] = _(
     "Not implemented yet.");
 
 static const u8 sPoundDescription[] = _(
-    "Pounds the foe with\n"
-    "forelegs or tail.");
+    "The target is physically pounded with a long tail, a foreleg, or the like.");
 
 static const u8 sKarateChopDescription[] = _(
-    "A chopping attack with a\n"
-    "high critical-hit ratio.");
+    "The target is attacked with a sharp chop. Critical hits land more easily.");
 
 static const u8 sDoubleSlapDescription[] = _(
-    "Repeatedly slaps the foe\n"
-    "2 to 5 times.");
+    "The target is slapped repeatedly, back and forth, two to five times in a row.");
 
 static const u8 sCometPunchDescription[] = _(
-    "Repeatedly punches the foe\n"
-    "2 to 5 times.");
+    "The target is hit with a flurry of punches that strike two to five times in a row.");
 
 static const u8 sMegaPunchDescription[] = _(
-    "A strong punch thrown with\n"
-    "incredible power.");
+    "The target is slugged by a punch thrown with muscle-packed power.");
 
 static const u8 sPayDayDescription[] = _(
-    "Throws coins at the foe.\n"
-    "Money is recovered after.");
+    "Coins are hurled at the target to inflict damage. Money is earned after the battle.");
 
 static const u8 sFirePunchDescription[] = _(
-    "A fiery punch that may burn\n"
-    "the foe.");
+    "The target is attacked with a fiery punch. This may also leave the target with a burn.");
 
 static const u8 sIcePunchDescription[] = _(
-    "An icy punch that may\n"
-    "freeze the foe.");
+    "The target is attacked with an icy punch. This may also leave the target frozen.");
 
 static const u8 sThunderPunchDescription[] = _(
-    "An electrified punch that\n"
-    "may paralyze the foe.");
+    "The target is attacked with an electrified punch. This may also leave the target with paralysis.");
 
 static const u8 sScratchDescription[] = _(
-    "Scratches the foe with\n"
-    "sharp claws.");
+    "Hard, pointed, sharp claws rake the target to inflict damage.");
 
 static const u8 sViceGripDescription[] = _(
-    "Grips the foe with large and\n"
-    "powerful pincers.");
+    "The target is gripped and squeezed from both sides to inflict damage.");
 
 static const u8 sGuillotineDescription[] = _(
-    "A powerful pincer attack\n"
-    "that may cause fainting.");
+    "A vicious tearing attack with big pincers. The target faints instantly if this attack hits.");
 
 static const u8 sRazorWindDescription[] = _(
-    "A 2-turn move that strikes\n"
-    "the foe on the 2nd turn.");
+    "Blades of wind hit opposing Pokémon on the second turn. Critical hits land more easily.");
 
 static const u8 sSwordsDanceDescription[] = _(
-    "A fighting dance that\n"
-    "sharply raises Attack.");
+    "A frenetic dance to uplift the fighting spirit. This sharply boosts the user's Attack stat.");
 
 static const u8 sCutDescription[] = _(
-    "Cuts the foe with sharp\n"
-    "scythes, claws, etc.");
+    "The target is cut with a scythe, a claw, or the like to inflict damage.");
 
 static const u8 sGustDescription[] = _(
-    "Strikes the foe with a gust\n"
-    "of wind whipped up by wings.");
+    "A gust of wind is whipped up by wings and launched at the target to inflict damage.");
 
 static const u8 sWingAttackDescription[] = _(
-    "Strikes the foe with wings\n"
-    "spread wide.");
+    "The target is struck with large, imposing wings spread wide to inflict damage.");
 
 static const u8 sWhirlwindDescription[] = _(
-    "Blows away the foe with\n"
-    "wind and ends the battle.");
+    "The target is blown away and switched. In the wild, a battle against a single Pokémon ends.");
 
 static const u8 sFlyDescription[] = _(
-    "Flies up on the first turn,\n"
-    "then strikes the next turn.");
+    "The user flies up into the sky on the first turn, then attacks on the next turn.");
 
 static const u8 sBindDescription[] = _(
-    "Binds and squeezes the foe\n"
-    "for 2 to 5 turns.");
+    "A long body, tentacles, or the like are used to bind and squeeze the target for 4 to 5 turns.");
 
 static const u8 sSlamDescription[] = _(
-    "Slams the foe with a long\n"
-    "tail, vine, etc.");
+    "The target is slammed with a long tail, vines, or the like to inflict damage.");
 
 static const u8 sVineWhipDescription[] = _(
-    "Strikes the foe with\n"
-    "slender, whiplike vines.");
+    "The target is struck with slender, whiplike vines to inflict damage.");
 
 static const u8 sStompDescription[] = _(
-    "Stomps the enemy with a big\n"
-    "foot. May cause flinching.");
+    "The user attacks by stomping on the target with a big foot. This may also make the target flinch.");
 
 static const u8 sDoubleKickDescription[] = _(
-    "A double-kicking attack\n"
-    "that strikes the foe twice.");
+    "The user attacks by kicking the target twice in a row using two feet.");
 
 static const u8 sMegaKickDescription[] = _(
-    "An extremely powerful kick\n"
-    "with intense force.");
+    "The target is attacked by a kick launched with muscle-packed power.");
 
 static const u8 sJumpKickDescription[] = _(
-    "A strong jumping kick. May\n"
-    "miss and hurt the kicker.");
+    "The user jumps up high, then strikes with a kick. If the kick misses, the user hurts itself.");
 
 static const u8 sRollingKickDescription[] = _(
-    "A fast kick delivered from\n"
-    "a rapid spin.");
+    "The user lashes out with a quick, spinning kick. This may also make the target flinch.");
 
 static const u8 sSandAttackDescription[] = _(
-    "Reduces the foe's accuracy\n"
-    "by hurling sand in its face.");
+    "Sand is hurled in the target's face, lowering the target's accuracy.");
 
 static const u8 sHeadbuttDescription[] = _(
-    "A ramming attack that may\n"
-    "cause flinching.");
+    "The user sticks out its head and rams straight forward. This may also make the target flinch.");
 
 static const u8 sHornAttackDescription[] = _(
-    "Jabs the foe with sharp\n"
-    "horns.");
+    "The target is jabbed with a sharply pointed horn to inflict damage.");
 
 static const u8 sFuryAttackDescription[] = _(
-    "Jabs the foe 2 to 5 times\n"
-    "with sharp horns, etc.");
+    "The target is jabbed repeatedly with a horn or beak two to five times in a row.");
 
 static const u8 sHornDrillDescription[] = _(
-    "A one-hit KO attack that\n"
-    "uses a horn like a drill.");
+    "The target is stabbed with a horn rotating like a drill. The target faints instantly if it hits.");
 
 static const u8 sTackleDescription[] = _(
-    "Charges the foe with a full-\n"
-    "body tackle.");
+    "A physical attack in which the user charges and slams into the target with its whole body.");
 
 static const u8 sBodySlamDescription[] = _(
-    "A full-body slam that may\n"
-    "cause paralysis.");
+    "The user drops onto the target with its full body weight. It may also leave the target paralyzed.");
 
 static const u8 sWrapDescription[] = _(
-    "Wraps and squeezes the foe\n"
-    "2 to 5 times with vines, etc.");
+    "A long body, vines, or the like are used to wrap and squeeze the target for four to five turns.");
 
 static const u8 sTakeDownDescription[] = _(
-    "A reckless charge attack\n"
-    "that also hurts the user.");
+    "A reckless full-body charge attack that also damages the user a little.");
 
 static const u8 sThrashDescription[] = _(
-    "A rampage of 2 to 3 turns\n"
-    "that confuses the user.");
+    "The user rampages and attacks for two to three turns. The user then becomes confused.");
 
 static const u8 sDoubleEdgeDescription[] = _(
-    "A life-risking tackle that\n"
-    "also hurts the user.");
+    "A reckless, life-risking tackle. This also damages the user quite a lot.");
 
 static const u8 sTailWhipDescription[] = _(
-    "Wags the tail to lower the\n"
-    "foe's Defense.");
+    "The user wags its tail cutely, making the targets less wary. This lowers their Defense stats.");
 
 static const u8 sPoisonStingDescription[] = _(
-    "A toxic attack with barbs,\n"
-    "etc., that may poison.");
+    "The user stabs the target with a poisonous stinger. This may also poison the target.");
 
 static const u8 sTwineedleDescription[] = _(
-    "Stingers on the forelegs\n"
-    "jab the foe twice.");
+    "The target is stabbed twice by a pair of stingers. This may also poison the target.");
 
 static const u8 sPinMissileDescription[] = _(
-    "Sharp pins are fired to\n"
-    "strike 2 to 5 times.");
+    "The user attacks by shooting sharp spikes at the target. This move hits 2 to 5 times in a row.");
 
 static const u8 sLeerDescription[] = _(
-    "Frightens the foe with a\n"
-    "leer to lower Defense.");
+    "The user gives opposing Pokémon an intimidating leer that lowers their Defense stats.");
 
 static const u8 sBiteDescription[] = _(
-    "Bites with vicious fangs.\n"
-    "May cause flinching.");
+    "The target is bitten with viciously sharp fangs. This may also make the target flinch.");
 
 static const u8 sGrowlDescription[] = _(
-    "Growls cutely to reduce the\n"
-    "foe's Attack.");
+    "The user growls in a cute way, making the targets less wary. This lowers their Attack stats.");
 
 static const u8 sRoarDescription[] = _(
-    "Makes the foe flee to end\n"
-    "the battle.");
+    "The target is scared off and switched. In the wild, a battle against a single Pokémon ends.");
 
 static const u8 sSingDescription[] = _(
-    "A soothing song lulls the\n"
-    "foe into a deep slumber.");
+    "A soothing lullaby is sung in a beautiful voice that puts the target to sleep.");
 
 static const u8 sSupersonicDescription[] = _(
-    "Emits bizarre sound waves\n"
-    "that may confuse the foe.");
+    "The user generates odd sound waves from its body that confuse the target.");
 
 static const u8 sSonicBoomDescription[] = _(
-    "Launches shock waves that\n"
-    "always inflict 20 HP damage.");
+    "The target is hit with a destructive shock wave that always inflicts 20 HP damage.");
 
 static const u8 sDisableDescription[] = _(
-    "Psychically disables one of\n"
-    "the foe's moves.");
+    "For four turns, the target will be unable to use whichever move it last used.");
 
 static const u8 sAcidDescription[] = _(
-    "Sprays a hide-melting acid.\n"
-    "May lower Defense.");
+    "The targets are attacked with a spray of harsh acid. This may also lower their Sp. Def stats.");
 
 static const u8 sEmberDescription[] = _(
-    "A weak fire attack that may\n"
-    "inflict a burn.");
+    "The target is attacked with small flames. This may also leave the target with a burn.");
 
 static const u8 sFlamethrowerDescription[] = _(
-    "A powerful fire attack that\n"
-    "may inflict a burn.");
+    "The target is scorched with an intense blast of fire. This may also leave the target with a burn.");
 
 static const u8 sMistDescription[] = _(
-    "Creates a mist that stops\n"
-    "reduction of abilities.");
+    "The user cloaks its body with a white mist that prevents stat reductions for five turns.");
 
 static const u8 sWaterGunDescription[] = _(
-    "Squirts water to attack\n"
-    "the foe.");
+    "The target is blasted with a forceful shot of water.");
 
 static const u8 sHydroPumpDescription[] = _(
-    "Blasts water at high power\n"
-    "to strike the foe.");
+    "The target is blasted by a huge volume of water launched under great pressure.");
 
 static const u8 sSurfDescription[] = _(
-    "Creates a huge wave, then\n"
-    "crashes it down on the foe.");
+    "The user attacks everything around it by swamping its surroundings with a giant wave.");
 
 static const u8 sIceBeamDescription[] = _(
-    "Blasts the foe with an icy\n"
-    "beam that may freeze it.");
+    "The target is struck with an icy-cold beam of energy. This may also leave the target frozen.");
 
 static const u8 sBlizzardDescription[] = _(
-    "Hits the foe with an icy\n"
-    "storm that may freeze it.");
+    "A howling blizzard is summoned to strike opposing Pokémon. This may also leave them frozen.");
 
 static const u8 sPsybeamDescription[] = _(
-    "Fires a peculiar ray that\n"
-    "may confuse the foe.");
+    "The target is attacked with a peculiar ray. This may also confuse the target.");
 
 static const u8 sBubbleBeamDescription[] = _(
-    "Forcefully sprays bubbles\n"
-    "that may lower Speed.");
+    "A spray of bubbles is forcefully ejected at the target. This may also lower its Speed stat.");
 
 static const u8 sAuroraBeamDescription[] = _(
-    "Fires a rainbow-colored\n"
-    "beam that may lower Attack.");
+    "The target is hit with a rainbow-colored beam. This may also lower the target's Attack stat.");
 
 static const u8 sHyperBeamDescription[] = _(
-    "Powerful, but leaves the\n"
-    "user immobile the next turn.");
+    "The target is attacked with a powerful beam. The user can't move on the next turn.");
 
 static const u8 sPeckDescription[] = _(
-    "Attacks the foe with a\n"
-    "jabbing beak, etc.");
+    "The target is jabbed with a sharply pointed beak or horn to inflict damage.");
 
 static const u8 sDrillPeckDescription[] = _(
-    "A corkscrewing attack with\n"
-    "the beak acting as a drill.");
+    "A corkscrewing attack that strikes the target with a sharp beak acting as a drill.");
 
 static const u8 sSubmissionDescription[] = _(
-    "A reckless body slam that\n"
-    "also hurts the user.");
+    "The user grabs the target and recklessly dives for the ground. It also hurts the user slightly.");
 
 static const u8 sLowKickDescription[] = _(
-    "A kick that inflicts more\n"
-    "damage on heavier foes.");
+    "A powerful low kick that makes the target fall over. It inflicts more damage on heavier targets.");
 
 static const u8 sCounterDescription[] = _(
-    "Retaliates any physical hit\n"
-    "with double the power.");
+    "A retaliation move that counters any physical attack, inflicting double the damage taken.");
 
 static const u8 sSeismicTossDescription[] = _(
-    "Inflicts damage identical\n"
-    "to the user's level.");
+    "The target is thrown using the power of gravity. It inflicts damage equal to the user's level.");
 
 static const u8 sStrengthDescription[] = _(
-    "Builds enormous power,\n"
-    "then slams the foe.");
+    "The target is slugged with a punch thrown at maximum power.");
 
 static const u8 sAbsorbDescription[] = _(
-    "An attack that absorbs\n"
-    "half the damage inflicted.");
+    "A nutrient-draining attack. The user's HP is restored by half the damage taken by the target.");
 
 static const u8 sMegaDrainDescription[] = _(
-    "An attack that absorbs\n"
-    "half the damage inflicted.");
+    "A nutrient-draining attack. The user's HP is restored by half the damage taken by the target.");
 
 static const u8 sLeechSeedDescription[] = _(
-    "Plants a seed on the foe to\n"
-    "steal HP on every turn.");
+    "A seed is planted on the target. It steals some HP from the target every turn.");
 
 static const u8 sGrowthDescription[] = _(
-    "Forces the body to grow\n"
-    "and heightens Sp. Atk.");
+    "The user's body grows all at once, boosting the Attack and Sp. Atk stats.");
 
 static const u8 sRazorLeafDescription[] = _(
-    "Cuts the enemy with leaves.\n"
-    "High critical-hit ratio.");
+    "Sharp-edged leaves are launched to slash at opposing Pokémon. Critical hits land more easily.");
 
 static const u8 sSolarBeamDescription[] = _(
-    "Absorbs light in one turn,\n"
-    "then attacks next turn.");
+    "The user gathers light on the first turn, then blasts a bundled beam on the next turn.");
 
 static const u8 sPoisonPowderDescription[] = _(
-    "Scatters a toxic powder\n"
-    "that may poison the foe.");
+    "The user scatters a cloud of poisonous dust that poisons the target.");
 
 static const u8 sStunSporeDescription[] = _(
-    "Scatters a powder that may\n"
-    "paralyze the foe.");
+    "The user scatters a cloud of numbing powder that paralyzes the target.");
 
 static const u8 sSleepPowderDescription[] = _(
-    "Scatters a powder that may\n"
-    "cause the foe to sleep.");
+    "The user scatters a cloud of soporific dust that puts the target to sleep.");
 
 static const u8 sPetalDanceDescription[] = _(
-    "A rampage of 2 to 3 turns\n"
-    "that confuses the user.");
+    "The user attacks by scattering petals for two to three turns. The user then becomes confused.");
 
 static const u8 sStringShotDescription[] = _(
-    "Binds the foe with string\n"
-    "to reduce its Speed.");
+    "The user blows silk from its mouth that binds opposing Pokémon and harshly lowers their Speed stats.");
 
 static const u8 sDragonRageDescription[] = _(
-    "Launches shock waves that\n"
-    "always inflict 40 HP damage.");
+    "The target is stricken by a shock wave of pure rage. This attack always inflicts 40 HP damage.");
 
 static const u8 sFireSpinDescription[] = _(
-    "Traps the foe in a ring of\n"
-    "fire for 2 to 5 turns.");
+    "The user traps the target inside a fierce vortex of fire that inflicts damage for 4 to 5 turns.");
 
 static const u8 sThunderShockDescription[] = _(
-    "An electrical attack that\n"
-    "may paralyze the foe.");
+    "The user attacks the target with a jolt of electricity. This may also leave the target paralyzed.");
 
 static const u8 sThunderboltDescription[] = _(
-    "A strong electrical attack\n"
-    "that may paralyze the foe.");
+    "The user attacks the target with a strong electric blast. This may also leave the target paralyzed.");
 
 static const u8 sThunderWaveDescription[] = _(
-    "A weak jolt of electricity\n"
-    "that paralyzes the foe.");
+    "The user launches a weak jolt of electricity that paralyzes the target.");
 
 static const u8 sThunderDescription[] = _(
-    "A lightning attack that may\n"
-    "cause paralysis.");
+    "A wicked thunderbolt is dropped on the target to inflict damage. It may also paralyze the target.");
 
 static const u8 sRockThrowDescription[] = _(
-    "Throws small rocks to\n"
-    "strike the foe.");
+    "The user picks up and throws a small rock at the target to inflict damage.");
 
 static const u8 sEarthquakeDescription[] = _(
-    "A powerful quake, but has\n"
-    "no effect on flying foes.");
+    "The user sets off an earthquake that strikes every Pokémon around it.");
 
 static const u8 sFissureDescription[] = _(
-    "A one-hit KO move that\n"
-    "drops the foe in a fissure.");
+    "The user opens up a fissure in the ground and drops the target in. It faints instantly if it hits.");
 
 static const u8 sDigDescription[] = _(
-    "Digs underground the first\n"
-    "turn and strikes next turn.");
+    "The user burrows into the ground on the first turn, then attacks on the next turn.");
 
 static const u8 sToxicDescription[] = _(
-    "Poisons the foe with an\n"
-    "intensifying toxin.");
+    "A move that leaves the target badly poisoned. Its poison damage worsens every turn.");
 
 static const u8 sConfusionDescription[] = _(
-    "A psychic attack that may\n"
-    "cause confusion.");
+    "The target is hit by a weak telekinetic force. This may also confuse the target.");
 
 static const u8 sPsychicDescription[] = _(
-    "A powerful psychic attack\n"
-    "that may lower Sp. Def.");
+    "The target is hit by a strong telekinetic force. This may also lower the target's Sp. Def stat.");
 
 static const u8 sHypnosisDescription[] = _(
-    "A hypnotizing move that\n"
-    "may induce sleep.");
+    "The user employs hypnotic suggestion to make the target fall asleep.");
 
 static const u8 sMeditateDescription[] = _(
-    "Meditates in a peaceful\n"
-    "fashion to raise Attack.");
+    "The user meditates to awaken the power deep within its body and raise its Attack stat.");
 
 static const u8 sAgilityDescription[] = _(
-    "Relaxes the body to sharply\n"
-    "boost Speed.");
+    "The user relaxes and lightens its body to move faster. This sharply boosts its Speed stat.");
 
 static const u8 sQuickAttackDescription[] = _(
-    "An extremely fast attack\n"
-    "that always strikes first.");
+    "The user lunges at the target to inflict damage, moving at blinding speed. It is sure to strike first.");
 
 static const u8 sRageDescription[] = _(
-    "Raises the user's Attack\n"
-    "every time it is hit.");
+    "As long as this move is in use, it gains attack power each time the user is hit in battle.");
 
 static const u8 sTeleportDescription[] = _(
-    "A psychic move for fleeing\n"
-    "from battle instantly.");
+    "The user switches places with another party Pokémon. If a wild Pokémon uses this move, it flees.");
 
 static const u8 sNightShadeDescription[] = _(
-    "Inflicts damage identical\n"
-    "to the user's level.");
+    "The user makes the target see a frightening mirage. It inflicts damage equal to the user's level.");
 
 static const u8 sMimicDescription[] = _(
-    "Copies a move used by the\n"
-    "foe during one battle.");
+    "The user copies the target's last move. The move can be used until the Pokémon is switched out.");
 
 static const u8 sScreechDescription[] = _(
-    "Emits a screech to sharply\n"
-    "reduce the foe's Defense.");
+    "An earsplitting screech harshly lowers the target's Defense stat.");
 
 static const u8 sDoubleTeamDescription[] = _(
-    "Creates illusory copies to\n"
-    "raise evasiveness.");
+    "By moving rapidly, the user makes illusory copies of itself to boost its evasiveness.");
 
 static const u8 sRecoverDescription[] = _(
-    "Recovers up to half the\n"
-    "user's maximum HP.");
+    "The user regenerates its cells, restoring its own HP by up to half its max HP.");
 
 static const u8 sHardenDescription[] = _(
-    "Stiffens the body's \n"
-    "muscles to raise Defense.");
+    "The user stiffens all the muscles in its body to boost its Defense stat.");
 
 static const u8 sMinimizeDescription[] = _(
-    "Minimizes the user's size\n"
-    "to raise evasiveness.");
+    "The user compresses its body to make itself look smaller, which sharply boosts its evasiveness.");
 
 static const u8 sSmokescreenDescription[] = _(
-    "Lowers the foe's accuracy\n"
-    "using smoke, ink, etc.");
+    "The user releases an obscuring cloud of smoke or ink. This lowers the target's accuracy.");
 
 static const u8 sConfuseRayDescription[] = _(
-    "A sinister ray that\n"
-    "confuses the foe.");
+    "The target is exposed to a sinister ray that causes confusion.");
 
 static const u8 sWithdrawDescription[] = _(
-    "Withdraws the body into its\n"
-    "hard shell to raise Defense.");
+    "The user withdraws its body into its hard shell, boosting its Defense stat.");
 
 static const u8 sDefenseCurlDescription[] = _(
-    "Curls up to conceal weak\n"
-    "spots and raise Defense.");
+    "The user curls up and boosts its Defense stat.");
 
 static const u8 sBarrierDescription[] = _(
-    "Creates a barrier that\n"
-    "sharply raises Defense.");
+    "The user throws up a sturdy wall that sharply raises its Defense stat.");
 
 static const u8 sLightScreenDescription[] = _(
-    "Creates a wall of light that\n"
-    "lowers Sp. Atk damage.");
+    "A wondrous wall of light is put up to reduce damage from special moves for five turns.");
 
 static const u8 sHazeDescription[] = _(
-    "Creates a black haze that\n"
-    "eliminates all stat changes.");
+    "The user creates a haze that eliminates every stat change on the entire field.");
 
 static const u8 sReflectDescription[] = _(
-    "Creates a wall of light that\n"
-    "weakens physical attacks.");
+    "A wondrous wall of light is put up to reduce damage from physical moves for five turns.");
 
 static const u8 sFocusEnergyDescription[] = _(
-    "Focuses power to raise the\n"
-    "critical-hit ratio.");
+    "The user takes a deep breath and focuses so that critical hits land more easily.");
 
 static const u8 sBideDescription[] = _(
-    "Endures attack for 2\n"
-    "turns to retaliate double.");
+    "The user endures attacks for two turns, then strikes back to cause double the damage taken.");
 
 static const u8 sMetronomeDescription[] = _(
-    "Waggles a finger to use any\n"
-    "Pokémon move at random.");
+    "The user waggles a finger and stimulates its brain into randomly using nearly any move.");
 
 static const u8 sMirrorMoveDescription[] = _(
-    "Counters the foe's attack\n"
-    "with the same move.");
+    "The user counters the target by mimicking the target's last move.");
 
 static const u8 sSelfDestructDescription[] = _(
-    "Inflicts severe damage but\n"
-    "makes the user faint.");
+    "The user blows up to inflict damage on all Pokémon. The user faints upon using this move.");
 
 static const u8 sEggBombDescription[] = _(
-    "An egg is forcibly hurled at\n"
-    "the foe.");
+    "A large egg is hurled at the target with maximum force to inflict damage.");
 
 static const u8 sLickDescription[] = _(
-    "Licks with a long tongue to\n"
-    "injure. May also paralyze.");
+    "The target is licked with a long tongue, causing damage. This may also leave the target paralyzed.");
 
 static const u8 sSmogDescription[] = _(
-    "An exhaust-gas attack\n"
-    "that may also poison.");
+    "The target is attacked with a discharge of filthy gases. This may also poison the target.");
 
 static const u8 sSludgeDescription[] = _(
-    "Sludge is hurled to inflict\n"
-    "damage. May also poison.");
+    "The user hurls unsanitary sludge at the target to inflict damage. This may also poison the target.");
 
 static const u8 sBoneClubDescription[] = _(
-    "Clubs the foe with a bone.\n"
-    "May cause flinching.");
+    "The user clubs the target with a bone. This may also make the target flinch.");
 
 static const u8 sFireBlastDescription[] = _(
-    "Incinerates everything it\n"
-    "strikes. May cause a burn.");
+    "The target is attacked with an intense blast of all-consuming fire. It may also burn the target.");
 
 static const u8 sWaterfallDescription[] = _(
-    "Charges the foe with speed\n"
-    "to climb waterfalls.");
+    "The user charges at the target and may make it flinch.");
 
 static const u8 sClampDescription[] = _(
-    "Traps and squeezes the\n"
-    "foe for 2 to 5 turns.");
+    "The target is clamped and squeezed by the user's very thick and sturdy shell for 4 to 5 turns.");
 
 static const u8 sSwiftDescription[] = _(
-    "Sprays star-shaped rays\n"
-    "that never miss.");
+    "Star-shaped rays are shot at opposing Pokémon. This attack never misses.");
 
 static const u8 sSkullBashDescription[] = _(
-    "Tucks in the head, then\n"
-    "attacks on the next turn.");
+    "The user tucks in its head to raise its Defense stat, then rams the target on the next turn.");
 
 static const u8 sSpikeCannonDescription[] = _(
-    "Launches sharp spikes that\n"
-    "strike 2 to 5 times.");
+    "Sharp spikes are shot at the target in rapid succession. They hit two to five times in a row.");
 
 static const u8 sConstrictDescription[] = _(
-    "Constricts to inflict pain.\n"
-    "May lower Speed.");
+    "The target is attacked with long, creeping tentacles or vines. This may also lower its Speed stat.");
 
 static const u8 sAmnesiaDescription[] = _(
-    "Forgets about something\n"
-    "and sharply raises Sp. Def.");
+    "The user temporarily empties its mind to forget its concerns. This sharply boosts its Sp. Def stat.");
 
 static const u8 sKinesisDescription[] = _(
-    "Distracts the foe.\n"
-    "May lower accuracy.");
+    "The user distracts the target by bending a spoon. This lowers the target's accuracy.");
 
 static const u8 sSoftBoiledDescription[] = _(
-    "Recovers up to half the\n"
-    "user's maximum HP.");
+    "The user restores its own HP by up to half its max HP.");
 
 static const u8 sHiJumpKickDescription[] = _(
-    "A jumping knee kick. If it\n"
-    "misses, the user is hurt.");
+    "The target is attacked with a knee kick from a jump. If it misses, the user is hurt instead.");
 
 static const u8 sGlareDescription[] = _(
-    "Intimidates and frightens\n"
-    "the foe into paralysis.");
+    "The user intimidates the target with the pattern on its belly to cause paralysis.");
 
 static const u8 sDreamEaterDescription[] = _(
-    "Takes one half the damage\n"
-    "inflicted on a sleeping foe.");
+    "The user eats the dreams of a sleeping target. It absorbs half the damage caused to heal HP.");
 
 static const u8 sPoisonGasDescription[] = _(
-    "Envelops the foe in a toxic\n"
-    "gas that may poison.");
+    "A cloud of poison gas is sprayed in the faces of opposing Pokémon, poisoning those it hits.");
 
 static const u8 sBarrageDescription[] = _(
-    "Hurls round objects at the\n"
-    "foe 2 to 5 times.");
+    "Round objects are hurled at the target to strike two to five times in a row.");
 
 static const u8 sLeechLifeDescription[] = _(
-    "An attack that steals half\n"
-    "the damage inflicted.");
+    "The user drains the target's blood. The user's HP is restored by half the damage inflicted.");
 
 static const u8 sLovelyKissDescription[] = _(
-    "Demands a kiss with a scary\n"
-    "face that induces sleep.");
+    "With a scary face, the user tries to kiss the target. The target falls asleep if it succeeds.");
 
 static const u8 sSkyAttackDescription[] = _(
-    "Searches out weak spots,\n"
-    "then strikes the next turn.");
+    "A second-turn attack move where critical hits land more easily. It may also make the target flinch.");
 
 static const u8 sTransformDescription[] = _(
-    "Alters the user's cells to\n"
-    "become a copy of the foe.");
+    "The user transforms into a copy of the target, right down to having the same move set.");
 
 static const u8 sBubbleDescription[] = _(
-    "An attack using bubbles.\n"
-    "May lower the foe's Speed.");
+    "A spray of countless bubbles is jetted at the targets. This may also lower their Speed stat.");
 
 static const u8 sDizzyPunchDescription[] = _(
-    "A rhythmic punch that may\n"
-    "confuse the foe.");
+    "The target is hit with rhythmically launched punches. This may also confuse the target.");
 
 static const u8 sSporeDescription[] = _(
-    "Scatters a cloud of spores\n"
-    "that always induce sleep.");
+    "The user scatters bursts of spores that induce sleep.");
 
 static const u8 sFlashDescription[] = _(
-    "Looses a powerful blast of\n"
-    "light that cuts accuracy.");
+    "The user flashes a bright light that cuts the target's accuracy.");
 
 static const u8 sPsywaveDescription[] = _(
-    "Attacks with a psychic\n"
-    "wave of varying intensity.");
+    "The target is attacked with an odd psychic wave. The attack varies in intensity.");
 
 static const u8 sSplashDescription[] = _(
-    "It's just a splash...\n"
-    "Has no effect whatsoever.");
+    "The user just flops and splashes around to no effect at all…");
 
 static const u8 sAcidArmorDescription[] = _(
-    "Liquifies the user's body\n"
-    "to sharply raise Defense.");
+    "The user alters its cells to liquefy itself, sharply boosting its Defense stat.");
 
 static const u8 sCrabhammerDescription[] = _(
-    "Hammers with a pincer. Has a\n"
-    "high critical-hit ratio.");
+    "The target is hammered with a large pincer. Critical hits land more easily.");
 
 static const u8 sExplosionDescription[] = _(
-    "Inflicts severe damage but\n"
-    "makes the user faint.");
+    "The user blows up to inflict severe damage on all Pokémon. The user faints upon using this move.");
 
 static const u8 sFurySwipesDescription[] = _(
-    "Rakes the foe with sharp\n"
-    "claws, etc., 2 to 5 times.");
+    "The target is raked with sharp claws or scythes quickly two to five times in a row.");
 
 static const u8 sBonemerangDescription[] = _(
-    "Throws a bone boomerang\n"
-    "that strikes twice.");
+    "The user throws the bone it holds. The bone loops around to hit the target twice--coming and going.");
 
 static const u8 sRestDescription[] = _(
-    "The user sleeps for 2 turns,\n"
-    "restoring HP and status.");
+    "The user sleeps for two turns. This fully restores the user's HP and cures any status conditions.");
 
 static const u8 sRockSlideDescription[] = _(
-    "Large boulders are hurled.\n"
-    "May cause flinching.");
+    "Large boulders are hurled at the targets to inflict damage. This may also make the targets flinch.");
 
 static const u8 sHyperFangDescription[] = _(
-    "Attacks with sharp fangs.\n"
-    "May cause flinching.");
+    "The user bites hard on the target with its sharp front fangs. This may also make the target flinch.");
 
 static const u8 sSharpenDescription[] = _(
-    "Reduces the polygon count\n"
-    "and raises Attack.");
+    "The user makes its edges more jagged, which raises its Attack stat.");
 
 static const u8 sConversionDescription[] = _(
-    "Changes the user's type\n"
-    "into a known move's type.");
+    "The user changes its type to become the same type as the first of its known moves.");
 
 static const u8 sTriAttackDescription[] = _(
-    "Fires three types of beams\n"
-    "at the same time.");
+    "The user strikes with three beams. This may also burn, freeze, or paralyze the target.");
 
 static const u8 sSuperFangDescription[] = _(
-    "Attacks with sharp fangs\n"
-    "and cuts half the foe's HP.");
+    "The user chomps hard on the target with its front fangs. This cuts the target's HP in half.");
 
 static const u8 sSlashDescription[] = _(
-    "Slashes with claws, etc. Has\n"
-    "a high critical-hit ratio.");
+    "The target is attacked with a slash of claws or blades. Critical hits land more easily.");
 
 static const u8 sSubstituteDescription[] = _(
-    "Creates a decoy using 1/4\n"
-    "of the user's maximum HP.");
+    "The user creates a copy of itself using some of its own HP. The copy serves as the user's decoy.");
 
 static const u8 sStruggleDescription[] = _(
-    "Used only if all PP are gone.\n"
-    "Also hurts the user a little.");
+    "An attack used in desperation only if the user has no PP. It also damages the user a little.");
 
 static const u8 sSketchDescription[] = _(
-    "Copies the foe's last move\n"
-    "permanently.");
+    "It enables the user to learn the move last used by the target. Once used, Sketch disappears.");
 
 static const u8 sTripleKickDescription[] = _(
-    "Kicks the foe 3 times in a\n"
-    "row with rising intensity.");
+    "A consecutive three-kick attack that becomes more powerful with each successful hit.");
 
 static const u8 sThiefDescription[] = _(
-    "While attacking, it may\n"
-    "steal the foe's held item.");
+    "The user attacks and steals the target's item simultaneously if the user isn't holding an item.");
 
 static const u8 sSpiderWebDescription[] = _(
-    "Ensnares the foe to stop it\n"
-    "from fleeing or switching.");
+    "The user ensnares the target with thin, gooey silk so it can't flee from battle.");
 
 static const u8 sMindReaderDescription[] = _(
-    "Senses the foe's action to\n"
-    "ensure the next move's hit.");
+    "The user senses the target's movements with its mind to ensure its next attack does not miss.");
 
 static const u8 sNightmareDescription[] = _(
-    "Inflicts 1/4 damage on a\n"
-    "sleeping foe every turn.");
+    "A sleeping target sees a nightmare that inflicts some damage every turn.");
 
 static const u8 sFlameWheelDescription[] = _(
-    "A fiery charge attack that\n"
-    "may inflict a burn.");
+    "The user cloaks itself in fire and charges at the target. This may also leave the target with a burn.");
 
 static const u8 sSnoreDescription[] = _(
-    "A loud attack that can be\n"
-    "used only while asleep.");
+    "This attack can be used only if the user is asleep. The harsh noise may make the target flinch.");
 
 static const u8 sCurseDescription[] = _(
-    "A move that functions\n"
-    "differently for GHOSTS.");
+    "A move that has different effects depending on whether the user is a Ghost type or not.");
 
 static const u8 sFlailDescription[] = _(
-    "Inflicts more damage when\n"
-    "the user's HP is down.");
+    "The user flails about aimlessly to attack. The less HP the user has, the greater the move's power.");
 
 static const u8 sConversion2Description[] = _(
-    "Makes the user resistant\n"
-    "to the last attack's type.");
+    "The user changes its type to make itself resistant to the type of the move the target used last.");
 
 static const u8 sAeroblastDescription[] = _(
-    "Launches a vacuumed blast.\n"
-    "High critical-hit ratio.");
+    "A vortex of air is shot at the target to inflict damage. Critical hits land more easily.");
 
 static const u8 sCottonSporeDescription[] = _(
-    "Spores cling to the foe,\n"
-    "sharply reducing Speed.");
+    "The user releases cotton-like spores that cling to the targets, harshly lowering their Speed.");
 
 static const u8 sReversalDescription[] = _(
-    "Inflicts more damage when\n"
-    "the user's HP is down.");
+    "An all-out attack that becomes more powerful the less HP the user has.");
 
 static const u8 sSpiteDescription[] = _(
-    "Spitefully cuts the PP\n"
-    "of the foe's last move.");
+    "The user unleashes its grudge on the move last used by the target by cutting 4 PP from it.");
 
 static const u8 sPowderSnowDescription[] = _(
-    "Blasts the foe with a snowy\n"
-    "gust. May cause freezing.");
+    "The user attacks with a chilling gust of powdery snow. This may also freeze opposing Pokémon.");
 
 static const u8 sProtectDescription[] = _(
-    "Evades attack, but may fail\n"
-    "if used in succession.");
+    "Enables the user to evade all attacks. Its chance of failing rises if it is used in succession.");
 
 static const u8 sMachPunchDescription[] = _(
-    "A punch is thrown at wicked\n"
-    "speed to strike first.");
+    "The user throws a punch at blinding speed. This move always goes first.");
 
 static const u8 sScaryFaceDescription[] = _(
-    "Frightens with a scary face\n"
-    "to sharply reduce Speed.");
+    "The user frightens the target with a scary face to harshly lower its Speed stat.");
 
 static const u8 sFaintAttackDescription[] = _(
-    "Draws the foe close, then\n"
-    "strikes without fail.");
+    "The user approaches the target disarmingly, then throws a sucker punch. This attack never misses.");
 
 static const u8 sSweetKissDescription[] = _(
-    "Demands a kiss with a cute\n"
-    "look. May cause confusion.");
+    "The user kisses the target with a sweet, angelic cuteness that causes confusion.");
 
 static const u8 sBellyDrumDescription[] = _(
-    "Maximizes Attack while\n"
-    "sacrificing HP.");
+    "The user maximizes its Attack stat but loses HP equal to half its max HP.");
 
 static const u8 sSludgeBombDescription[] = _(
-    "Sludge is hurled to inflict\n"
-    "damage. May also poison.");
+    "The user hurls unsanitary sludge at the target to inflict damage. This may also poison the target.");
 
 static const u8 sMudSlapDescription[] = _(
-    "Hurls mud in the foe's face\n"
-    "to reduce its accuracy.");
+    "The user hurls mud in the target's face to inflict damage and lower its accuracy.");
 
 static const u8 sOctazookaDescription[] = _(
-    "Fires a lump of ink to\n"
-    "damage and cut accuracy.");
+    "The user attacks by spraying ink in the target's face. This may also lower the target's accuracy.");
 
 static const u8 sSpikesDescription[] = _(
-    "Sets spikes that hurt a \n"
-    "foe switching in.");
+    "The user lays a trap of spikes at the opposing team's feet. The trap hurts Pokémon switching in.");
 
 static const u8 sZapCannonDescription[] = _(
-    "Powerful and sure to cause\n"
-    "paralysis, but inaccurate.");
+    "The user fires an electric blast like a cannon to inflict damage and cause paralysis.");
 
 static const u8 sForesightDescription[] = _(
-    "Negates the foe's efforts\n"
-    "to heighten evasiveness.");
+    "Enables a Ghost-type to be hit by any type of move. It also enables an evasive target to be hit.");
 
 static const u8 sDestinyBondDescription[] = _(
-    "If the user faints, the foe\n"
-    "is also made to faint.");
+    "If the user is knocked out after using this move, the Pokémon that knocked it out will also faint.");
 
 static const u8 sPerishSongDescription[] = _(
-    "Any Pokémon hearing this\n"
-    "song faints in 3 turns.");
+    "Any Pokémon that hears this song faints in three turns, unless it switches out of battle.");
 
 static const u8 sIcyWindDescription[] = _(
-    "A chilling attack that\n"
-    "lowers the foe's Speed.");
+    "The user attacks with a gust of chilled air. This also lowers opposing Pokémon's Speed stats.");
 
 static const u8 sDetectDescription[] = _(
-    "Evades attack, but may fail\n"
-    "if used in succession.");
+    "Enables the user to evade all attacks. Its chance of failing rises if it is used in succession.");
 
 static const u8 sBoneRushDescription[] = _(
-    "Strikes the foe with a bone\n"
-    "in hand 2 to 5 times.");
+    "The user attacks by striking the target with a hard bone. This move hits two to five times in a row.");
 
 static const u8 sLockOnDescription[] = _(
-    "Locks on to the foe to\n"
-    "ensure the next move hits.");
+    "The user takes sure aim at the target. This ensures the next attack does not miss the target.");
 
 static const u8 sOutrageDescription[] = _(
-    "A rampage of 2 to 3 turns\n"
-    "that confuses the user.");
+    "The user rampages and attacks for two to three turns. The user then becomes confused.");
 
 static const u8 sSandstormDescription[] = _(
-    "Causes a sandstorm that\n"
-    "rages for several turns.");
+    "A 5-turn sandstorm is summoned to damage all combatants except Rock, Ground, and Steel types.");
 
 static const u8 sGigaDrainDescription[] = _(
-    "An attack that steals half\n"
-    "the damage inflicted.");
+    "A nutrient-draining attack. The user's HP is restored by half the damage taken by the target.");
 
 static const u8 sEndureDescription[] = _(
-    "Endures any attack for\n"
-    "1 turn, leaving at least 1HP.");
+    "The user endures any attack with 1 HP. Its chance of failing rises if used in succession.");
 
 static const u8 sCharmDescription[] = _(
-    "Charms the foe and sharply\n"
-    "reduces its Attack.");
+    "The user charmingly gazes at the target, making it less wary. This harshly lowers its Attack stat.");
 
 static const u8 sRolloutDescription[] = _(
-    "An attack lasting 5 turns\n"
-    "with rising intensity.");
+    "The user continually rolls into the target over five turns. It becomes stronger for each hit.");
 
 static const u8 sFalseSwipeDescription[] = _(
-    "An attack that leaves the\n"
-    "foe with at least 1 HP.");
+    "An attack that prevents the target from fainting. The target is left with at least 1 HP.");
 
 static const u8 sSwaggerDescription[] = _(
-    "Confuses the foe, but also\n"
-    "sharply raises Attack.");
+    "The user enrages and confuses the target, but it also sharply boosts the target's Attack stat.");
 
 static const u8 sMilkDrinkDescription[] = _(
-    "Recovers up to half the\n"
-    "user's maximum HP.");
+    "The user restores its own HP by up to half its max HP.");
 
 static const u8 sSparkDescription[] = _(
-    "An electrified tackle that\n"
-    "may paralyze the foe.");
+    "The user attacks the target with an electrically charged tackle. It may also paralyze the target.");
 
 static const u8 sFuryCutterDescription[] = _(
-    "An attack that intensifies\n"
-    "on each successive hit.");
+    "The target is slashed with scythes or claws. Its power increases on each successive hit.");
 
 static const u8 sSteelWingDescription[] = _(
-    "Strikes the foe with hard\n"
-    "wings spread wide.");
+    "The target is hit with wings of steel. This may also boost the user's Defense stat.");
 
 static const u8 sMeanLookDescription[] = _(
-    "Fixes the foe with a mean\n"
-    "look that prevents escape.");
+    "The user pins the target with a dark, arresting look. The target becomes unable to flee.");
 
 static const u8 sAttractDescription[] = _(
-    "Makes the opposite gender\n"
-    "less likely to attack.");
+    "If it is the opposite gender, the target becomes infatuated and less likely to attack.");
 
 static const u8 sSleepTalkDescription[] = _(
-    "Uses an available move\n"
-    "randomly while asleep.");
+    "While it is asleep, the user randomly uses one of the moves it knows.");
 
 static const u8 sHealBellDescription[] = _(
-    "Chimes soothingly to heal\n"
-    "all status abnormalities.");
+    "The user makes a soothing bell chime to cure the status conditions of all party Pokémon.");
 
 static const u8 sReturnDescription[] = _(
-    "An attack that increases\n"
-    "in power with friendship.");
+    "This full-power attack grows more powerful the more the user likes its Trainer.");
 
 static const u8 sPresentDescription[] = _(
-    "A gift in the form of a\n"
-    "bomb. May restore HP.");
+    "The user attacks by giving a gift with a hidden trap. It restores HP sometimes, however.");
 
 static const u8 sFrustrationDescription[] = _(
-    "An attack that is stronger\n"
-    "if the Trainer is disliked.");
+    "This full-power attack grows more powerful the less the user likes its Trainer.");
 
 static const u8 sSafeguardDescription[] = _(
-    "A mystical force prevents\n"
-    "all status problems.");
+    "The user creates a protective field that prevents status conditions for five turns.");
 
 static const u8 sPainSplitDescription[] = _(
-    "Adds the user and foe's HP,\n"
-    "then shares them equally.");
+    "The user adds its HP to the target's HP, then equally shares the combined HP with the target.");
 
 static const u8 sSacredFireDescription[] = _(
-    "A mystical fire attack that\n"
-    "may inflict a burn.");
+    "The target is razed with a mystical fire of great intensity. This may also burn the target.");
 
 static const u8 sMagnitudeDescription[] = _(
-    "A ground-shaking attack\n"
-    "of random intensity.");
+    "The user attacks everything around it with a ground-shaking quake. Its power varies.");
 
 static const u8 sDynamicPunchDescription[] = _(
-    "Powerful and sure to cause\n"
-    "confusion, but inaccurate.");
+    "The user punches the target with full concentrated power. This also confuses the target.");
 
 static const u8 sMegahornDescription[] = _(
-    "A brutal ramming attack\n"
-    "using out-thrust horns.");
+    "Using its tough and impressive horn, the user rams into the target with no letup.");
 
 static const u8 sDragonBreathDescription[] = _(
-    "Strikes the foe with an\n"
-    "incredible blast of breath.");
+    "The user exhales a mighty gust that inflicts damage. This may also paralyze the target.");
 
 static const u8 sBatonPassDescription[] = _(
-    "Switches out the user while\n"
-    "keeping effects in play.");
+    "The user switches places with a party Pokémon in waiting and passes along any stat changes.");
 
 static const u8 sEncoreDescription[] = _(
-    "Makes the foe repeat its\n"
-    "last move over 2 to 6 turns.");
+    "The user compels the target to keep using the move it encored for three turns.");
 
 static const u8 sPursuitDescription[] = _(
-    "Inflicts bad damage if used\n"
-    "on a foe switching out.");
+    "The power of this attack move is doubled if it's used on a target that's switching out of battle.");
 
 static const u8 sRapidSpinDescription[] = _(
-    "Spins the body at high\n"
-    "speed to strike the foe.");
+    "A spin attack that can also eliminate such moves as Bind, Wrap, Leech Seed, and Spikes.");
 
 static const u8 sSweetScentDescription[] = _(
-    "Allures the foe to reduce\n"
-    "evasiveness.");
+    "The user releases a scent that harshly lowers opposing Pokémon's evasiveness.");
 
 static const u8 sIronTailDescription[] = _(
-    "Attacks with a rock-hard\n"
-    "tail. May lower Defense.");
+    "The target is slammed with a steel-hard tail. This may also lower the target's Defense stat.");
 
 static const u8 sMetalClawDescription[] = _(
-    "A claw attack that may\n"
-    "raise the user's Attack.");
+    "The target is raked with steel claws. This may also boost the user's Attack stat.");
 
 static const u8 sVitalThrowDescription[] = _(
-    "Makes the user's move last,\n"
-    "but it never misses.");
+    "The user attacks last. In return, this throw move never misses.");
 
 static const u8 sMorningSunDescription[] = _(
-    "Restores HP. The amount\n"
-    "varies with the weather.");
+    "The user restores its own HP. The amount of HP regained varies with the weather.");
 
 static const u8 sSynthesisDescription[] = _(
-    "Restores HP. The amount\n"
-    "varies with the weather.");
+    "The user restores its own HP. The amount of HP regained varies with the weather.");
 
 static const u8 sMoonlightDescription[] = _(
-    "Restores HP. The amount\n"
-    "varies with the weather.");
+    "The user restores its own HP. The amount of HP regained varies with the weather.");
 
 static const u8 sHiddenPowerDescription[] = _(
-    "The effectiveness varies\n"
-    "with the user.");
+    "A unique attack that varies in type depending on the Pokémon using it.");
 
 static const u8 sCrossChopDescription[] = _(
-    "A double-chopping attack.\n"
-    "High critical-hit ratio.");
+    "The user delivers a double chop with its forearms crossed. Critical hits land more easily.");
 
 static const u8 sTwisterDescription[] = _(
-    "Whips up a vicious twister\n"
-    "to tear at the foe.");
+    "The user whips up a vicious tornado to tear at the targets. This may also make them flinch.");
 
 static const u8 sRainDanceDescription[] = _(
-    "Boosts the power of Water-\n"
-    "type moves for 5 turns.");
+    "The user summons a heavy rain that falls for five turns, powering up Water-type attacks.");
 
 static const u8 sSunnyDayDescription[] = _(
-    "Boosts the power of Fire-\n"
-    "type moves for 5 turns.");
+    "The user intensifies the sun for five turns, powering up Fire-type attacks.");
 
 static const u8 sCrunchDescription[] = _(
-    "Crunches with sharp fangs.\n"
-    "May lower Sp. Def.");
+    "The user crunches up the target with sharp fangs. This may also lower the target's Defense stat.");
 
 static const u8 sMirrorCoatDescription[] = _(
-    "Counters the foe's special\n"
-    "attack at double the power.");
+    "A retaliation move that counters any special attack, inflicting double the damage taken.");
 
 static const u8 sPsychUpDescription[] = _(
-    "Copies the foe's effect(s)\n"
-    "and gives to the user.");
+    "The user hypnotizes itself into copying any stat change made by the target.");
 
 static const u8 sExtremeSpeedDescription[] = _(
-    "An extremely fast and\n"
-    "powerful attack.");
+    "The user charges the target at blinding speed. This move always goes first.");
 
 static const u8 sAncientPowerDescription[] = _(
-    "An attack that may raise\n"
-    "all stats.");
+    "The user attacks with a prehistoric power. This may also boost all the user's stats.");
 
 static const u8 sShadowBallDescription[] = _(
-    "Hurls a black blob that may\n"
-    "lower the foe's Sp. Def.");
+    "The user hurls a shadowy blob at the target. This may also lower the target's Sp. Def stat.");
 
 static const u8 sFutureSightDescription[] = _(
-    "Heightens inner power to\n"
-    "strike 2 turns later.");
+    "Two turns after this move is used, a hunk of psychic energy attacks the target.");
 
 static const u8 sRockSmashDescription[] = _(
-    "A rock-crushing attack\n"
-    "that may lower Defense.");
+    "The user attacks with a punch. This may also lower the target's Defense stat.");
 
 static const u8 sWhirlpoolDescription[] = _(
-    "Traps and hurts the foe in\n"
-    "a whirlpool for 2 to 5 turns.");
+    "The user traps the target in a violent swirling whirlpool for four to five turns.");
 
 static const u8 sBeatUpDescription[] = _(
-    "Summons party Pokémon to\n"
-    "join in the attack.");
+    "The user gets all party Pokémon to attack the target. The more party Pokémon, the more damage.");
 
 static const u8 sFakeOutDescription[] = _(
-    "A 1st-turn, 1st-strike move\n"
-    "that causes flinching.");
+    "This attack hits first and makes the target flinch. It works only on the first turn.");
 
 static const u8 sUproarDescription[] = _(
-    "Causes an uproar for 2 to 5\n"
-    "turns and prevents sleep.");
+    "The user attacks in an uproar for three turns. During that time, no Pokémon can fall asleep.");
 
 static const u8 sStockpileDescription[] = _(
-    "Charges up power for up to\n"
-    "3 turns.");
+    "The user stores power and boosts its Defense and Sp. Def stats. This move can be used three times.");
 
 static const u8 sSpitUpDescription[] = _(
-    "Releases stockpiled power\n"
-    "(the more the better).");
+    "The power stored using the move Stockpile is released at once in an attack.");
 
 static const u8 sSwallowDescription[] = _(
-    "Absorbs stockpiled power\n"
-    "and restores HP.");
+    "The power stored using the move Stockpile is absorbed by the user to heal its HP.");
 
 static const u8 sHeatWaveDescription[] = _(
-    "Exhales a hot breath on the\n"
-    "foe. May inflict a burn.");
+    "The user attacks by exhaling hot breath on opposing Pokémon. This may also leave them with a burn.");
 
 static const u8 sHailDescription[] = _(
-    "Summons a hailstorm that\n"
-    "strikes every turn.");
+    "The user summons a hailstorm lasting five turns. It damages all Pokémon except Ice types.");
 
 static const u8 sTormentDescription[] = _(
-    "Torments the foe and stops\n"
-    "successive use of a move.");
+    "The user torments and enrages the target, making it incapable of repeating the same move twice.");
 
 static const u8 sFlatterDescription[] = _(
-    "Confuses the foe, but\n"
-    "raises its Sp. Atk.");
+    "Flattery is used to confuse the target. However, this also boosts the target's Sp. Atk stat.");
 
 static const u8 sWillOWispDescription[] = _(
-    "Inflicts a burn on the foe\n"
-    "with intense fire.");
+    "The user shoots a sinister flame at the target to inflict a burn.");
 
 static const u8 sMementoDescription[] = _(
-    "The user faints and lowers\n"
-    "the foe's abilities.");
+    "The user faints. In return, the target's Attack and Sp. Atk stats are harshly lowered.");
 
 static const u8 sFacadeDescription[] = _(
-    "Boosts Attack when burned,\n"
-    "paralyzed, or poisoned.");
+    "This move's power is doubled if the user is poisoned, burned, or paralyzed.");
 
 static const u8 sFocusPunchDescription[] = _(
-    "A powerful loyalty attack.\n"
-    "The user flinches if hit.");
+    "The user focuses its mind before launching a punch. It fails if the user is hit before using the move.");
 
 static const u8 sSmellingSaltDescription[] = _(
-    "Powerful against paralyzed\n"
-    "foes, but also heals them.");
+    "This attack deals double damage on a paralyzed target, but it also cures the target's paralysis.");
 
 static const u8 sFollowMeDescription[] = _(
-    "Draws attention to make\n"
-    "foes attack only the user.");
+    "The user draws attention to itself, making all targets take aim only at the user.");
 
 static const u8 sNaturePowerDescription[] = _(
-    "The type of attack varies\n"
-    "depending on the location.");
+    "This attack makes use of nature's power. Its effects vary depending on the user's environment.");
 
 static const u8 sChargeDescription[] = _(
-    "Charges power to boost the\n"
-    "electric move used next.");
+    "The user boosts the power of the Electric move it uses next. This also boosts the user's Sp. Def.");
 
 static const u8 sTauntDescription[] = _(
-    "Taunts the foe into only\n"
-    "using attack moves.");
+    "The target is taunted into a rage that allows it to use only attack moves for three turns.");
 
 static const u8 sHelpingHandDescription[] = _(
-    "Boosts the power of the\n"
-    "recipient's moves.");
+    "The user assists an ally by boosting the power of that ally's attack.");
 
 static const u8 sTrickDescription[] = _(
-    "Tricks the foe into trading\n"
-    "held items.");
+    "The user catches the target off guard and swaps the target's held item with its own.");
 
 static const u8 sRolePlayDescription[] = _(
-    "Mimics the target and\n"
-    "copies its special ability.");
+    "The user mimics the target completely, copying the target's Ability.");
 
 static const u8 sWishDescription[] = _(
-    "A wish that restores HP.\n"
-    "It takes time to work.");
+    "One turn after this move is used, the target's HP is restored by half the user's max HP.");
 
 static const u8 sAssistDescription[] = _(
-    "Attacks randomly with one\n"
-    "of the partner's moves.");
+    "The user hurriedly and randomly uses a move among those known by ally Pokémon.");
 
 static const u8 sIngrainDescription[] = _(
-    "Lays roots that restore HP.\n"
-    "The user can't switch out.");
+    "The user lays roots that restore its own HP every turn. Because it's rooted, it can't switch out.");
 
 static const u8 sSuperpowerDescription[] = _(
-    "Boosts strength sharply,\n"
-    "but lowers abilities.");
+    "The user attacks the target with great power. This also lowers the user's Attack and Defense stats.");
 
 static const u8 sMagicCoatDescription[] = _(
-    "Reflects special effects\n"
-    "back to the attacker.");
+    "A barrier reflects back to the target moves like Leech Seed and moves that damage status.");
 
 static const u8 sRecycleDescription[] = _(
-    "Recycles a used item for\n"
-    "one more use.");
+    "The user recycles a held item that has been used in battle so it can be used again.");
 
 static const u8 sRevengeDescription[] = _(
-    "An attack that gains power\n"
-    "if injured by the foe.");
+    "This attack move's power is doubled if the user has been hurt by the opponent in the same turn.");
 
 static const u8 sBrickBreakDescription[] = _(
-    "Destroys barriers such as\n"
-    "REFLECT and causes damage.");
+    "The user attacks with a swift chop. It can also break barriers, such as Light Screen and Reflect.");
 
 static const u8 sYawnDescription[] = _(
-    "Lulls the foe into yawning,\n"
-    "then sleeping next turn.");
+    "The user lets loose a huge yawn that lulls the target into falling asleep on the next turn.");
 
 static const u8 sKnockOffDescription[] = _(
-    "Knocks down the foe's held\n"
-    "item to prevent its use.");
+    "The user slaps down the target's held item, making it unusable for that battle.");
 
 static const u8 sEndeavorDescription[] = _(
-    "Gains power if the user's HP\n"
-    "is lower than the foe's HP.");
+    "The user inflicts damage by cutting down the target's HP to roughly equal the user's HP.");
 
 static const u8 sEruptionDescription[] = _(
-    "The higher the user's HP,\n"
-    "the more damage caused.");
+    "The user attacks the targets with explosive fury. The lower the user's HP, the lower the power.");
 
 static const u8 sSkillSwapDescription[] = _(
-    "The user swaps special\n"
-    "abilities with the target.");
+    "The user employs its psychic power to exchange Abilities with the target.");
 
 static const u8 sImprisonDescription[] = _(
-    "Prevents foes from using\n"
-    "moves known by the user.");
+    "If opposing Pokémon know any move also known by the user, they are prevented from using it.");
 
 static const u8 sRefreshDescription[] = _(
-    "Heals poisoning, paralysis,\n"
-    "or a burn.");
+    "The user rests to cure itself of poisoning, a burn, or paralysis.");
 
 static const u8 sGrudgeDescription[] = _(
-    "If the user faints, deletes\n"
-    "all PP of foe's last move.");
+    "If the user faints, the user's grudge fully depletes the PP of the move that knocked it out.");
 
 static const u8 sSnatchDescription[] = _(
-    "Steals the effects of the\n"
-    "move the target uses next.");
+    "The user steals the effects of any attempts to use a healing or stat-changing move.");
 
 static const u8 sSecretPowerDescription[] = _(
-    "An attack with effects\n"
-    "that vary by location.");
+    "The additional effects of this attack depend upon where it was used.");
 
 static const u8 sDiveDescription[] = _(
-    "Dives underwater the first\n"
-    "turn and strikes next turn.");
+    "The user dives on the first turn, then floats up and attacks on the next turn.");
 
 static const u8 sArmThrustDescription[] = _(
-    "Straight-arm punches that\n"
-    "strike the foe 2 to 5 times.");
+    "The user lets loose a flurry of open-palmed arm thrusts that hit two to five times in a row.");
 
 static const u8 sCamouflageDescription[] = _(
-    "Alters the Pokémon's type\n"
-    "depending on the location.");
+    "The user's type changes depending on its environment, such as at water's edge, or in a cave.");
 
 static const u8 sTailGlowDescription[] = _(
-    "Flashes a light that sharply\n"
-    "raises Sp. Atk.");
+    "The user stares at flashing lights to focus its mind, drastically boosting its Sp. Atk.");
 
 static const u8 sLusterPurgeDescription[] = _(
-    "Attacks with a burst of\n"
-    "light. May lower Sp. Def.");
+    "The user lets loose a damaging burst of light. This may also lower the target's Sp. Def stat.");
 
 static const u8 sMistBallDescription[] = _(
-    "Attacks with a flurry of\n"
-    "down. May lower Sp. Atk.");
+    "A mist-like flurry of down envelops and damages the target. It may lower the target's Sp. Atk.");
 
 static const u8 sFeatherDanceDescription[] = _(
-    "Envelops the foe with down\n"
-    "to sharply reduce Attack.");
+    "The user covers the target's body with a mass of down that harshly lowers its Attack stat.");
 
 static const u8 sTeeterDanceDescription[] = _(
-    "Confuses all Pokémon on\n"
-    "the scene.");
+    "The user performs a wobbly dance that confuses every Pokémon around it.");
 
 static const u8 sBlazeKickDescription[] = _(
-    "A kick with a high critical-\n"
-    "hit ratio. May cause a burn.");
+    "The user launches a kick that lands a critical hit more easily. This may also burn the target.");
 
 static const u8 sMudSportDescription[] = _(
-    "Covers the user in mud to\n"
-    "raise electrical resistance.");
+    "The user kicks up mud on the battlefield. This weakens Electric-type moves for 5 turns.");
 
 static const u8 sIceBallDescription[] = _(
-    "A 5-turn attack that gains\n"
-    "power on successive hits.");
+    "The user attacks the target for five turns. The move's power increases each time it hits.");
 
 static const u8 sNeedleArmDescription[] = _(
-    "Attacks with thorny arms.\n"
-    "May cause flinching.");
+    "The user attacks by wildly swinging its thorny arms. This may also make the target flinch.");
 
 static const u8 sSlackOffDescription[] = _(
-    "Slacks off and restores\n"
-    "half the maximum HP.");
+    "The user slacks off, restoring its own HP by up to half its max HP.");
 
 static const u8 sHyperVoiceDescription[] = _(
-    "A loud attack that uses\n"
-    "sound waves to injure.");
+    "The user attacks by letting loose a horribly loud, resounding cry.");
 
 static const u8 sPoisonFangDescription[] = _(
-    "A sharp-fanged attack.\n"
-    "May badly poison the foe.");
+    "The user bites the target with toxic fangs. This may also leave the target badly poisoned.");
 
 static const u8 sCrushClawDescription[] = _(
-    "Tears at the foe with sharp\n"
-    "claws. May lower Defense.");
+    "The user slashes the target with hard and sharp claws. It may also lower the target's Defense stat.");
 
 static const u8 sBlastBurnDescription[] = _(
-    "Powerful, but leaves the\n"
-    "user immobile the next turn.");
+    "The target is razed by a fiery explosion. The user can't move on the next turn.");
 
 static const u8 sHydroCannonDescription[] = _(
-    "Powerful, but leaves the\n"
-    "user immobile the next turn.");
+    "The target is hit with a watery blast. The user can't move on the next turn.");
 
 static const u8 sMeteorMashDescription[] = _(
-    "Fires a meteor-like punch.\n"
-    "May raise Attack.");
+    "The target is hit with a hard punch fired like a meteor. This may also boost the user’s Attack.");
 
 static const u8 sAstonishDescription[] = _(
-    "An attack that may shock\n"
-    "the foe into flinching.");
+    "The user attacks the target by crying out in a startling fashion. This may make the target flinch.");
 
 static const u8 sWeatherBallDescription[] = _(
-    "The move's type and power\n"
-    "change with the weather.");
+    "This move's type and power change depending on the weather at the time the move is used.");
 
 static const u8 sAromatherapyDescription[] = _(
-    "Heals all status problems\n"
-    "with a soothing scent.");
+    "The user releases a soothing scent that heals all status conditions in the user's party.");
 
 static const u8 sFakeTearsDescription[] = _(
-    "Feigns crying to sharply\n"
-    "lower the foe's Sp. Def.");
+    "The user feigns crying to fluster the target. This harshly lowers the target's Sp. Def stat.");
 
 static const u8 sAirCutterDescription[] = _(
-    "Hacks with razorlike wind.\n"
-    "High critical-hit ratio.");
+    "The user launches razor-like wind to slash opposing Pokémon. Critical hits land more easily.");
 
 static const u8 sOverheatDescription[] = _(
-    "Allows a full-power attack,\n"
-    "but sharply lowers Sp. Atk.");
+    "The user attacks the target at full power. The attack's recoil harshly lowers the user's Sp. Atk.");
 
 static const u8 sOdorSleuthDescription[] = _(
-    "Negates the foe's efforts\n"
-    "to heighten evasiveness.");
+    "Enables a Ghost-type to be hit by any type of move. It also enables an evasive target to be hit.");
 
 static const u8 sRockTombDescription[] = _(
-    "Stops the foe from moving\n"
-    "with rocks and cuts Speed.");
+    "Boulders are hurled at the target. This lowers the target's Speed by preventing its movement.");
 
 static const u8 sSilverWindDescription[] = _(
-    "A powdery attack that may\n"
-    "raise abilities.");
+    "The target is attacked with powdery scales blown by the wind. It may raise all the user's stats.");
 
 static const u8 sMetalSoundDescription[] = _(
-    "Emits a horrible screech\n"
-    "that sharply lowers Sp. Def.");
+    "A horrible sound like scraping metal harshly lowers the target's Sp. Def stat.");
 
 static const u8 sGrassWhistleDescription[] = _(
-    "Lulls the foe into sleep\n"
-    "with a pleasant melody.");
+    "The user plays a pleasant melody that lulls the target into a deep sleep.");
 
 static const u8 sTickleDescription[] = _(
-    "Makes the foe laugh to\n"
-    "lower Attack and Defense.");
+    "The user tickles the target into laughing, lowering its Attack and Defense stats.");
 
 static const u8 sCosmicPowerDescription[] = _(
-    "Raises Defense and Sp. Def\n"
-    "with a mystic power.");
+    "The user absorbs a mystical power from space to boost its Defense and Sp. Def stats.");
 
 static const u8 sWaterSpoutDescription[] = _(
-    "Inflicts more damage if the\n"
-    "user's HP is high.");
+    "The user spouts water to damage opposing Pokémon. The lower the user's HP, the lower the power.");
 
 static const u8 sSignalBeamDescription[] = _(
-    "A strange beam attack that\n"
-    "may confuse the foe.");
+    "The user attacks with a sinister beam of light. This may also confuse the target.");
 
 static const u8 sShadowPunchDescription[] = _(
-    "An unavoidable punch that\n"
-    "is thrown from shadows.");
+    "The user throws a punch from the shadows. This attack never misses.");
 
 static const u8 sExtrasensoryDescription[] = _(
-    "Attacks with a peculiar\n"
-    "power. May cause flinching.");
+    "The user attacks with an odd, unseeable power. This may also make the target flinch.");
 
 static const u8 sSkyUppercutDescription[] = _(
-    "An uppercut thrown as if\n"
-    "leaping into the sky.");
+    "The user attacks the target with an uppercut thrown skyward with force.");
 
 static const u8 sSandTombDescription[] = _(
-    "Traps and hurts the foe in\n"
-    "quicksand for 2 to 5 turns.");
+    "The user traps the target inside a harshly raging sandstorm for four to five turns.");
 
 static const u8 sSheerColdDescription[] = _(
-    "A chilling attack that\n"
-    "causes fainting if it hits.");
+    "The target faints instantly. This move is less likely to hit if used by Pokémon other than Ice types.");
 
 static const u8 sMuddyWaterDescription[] = _(
-    "Attacks with muddy water.\n"
-    "May lower accuracy.");
+    "The user attacks by shooting muddy water at opposing Pokémon. This may lower their accuracy.");
 
 static const u8 sBulletSeedDescription[] = _(
-    "Shoots 2 to 5 seeds in a row\n"
-    "to strike the foe.");
+    "The user forcefully shoots seeds at the target two to five times in a row.");
 
 static const u8 sAerialAceDescription[] = _(
-    "An extremely speedy and\n"
-    "unavoidable attack.");
+    "The user confounds the target with speed, then slashes. This attack never misses.");
 
 static const u8 sIcicleSpearDescription[] = _(
-    "Attacks the foe by firing\n"
-    "2 to 5 icicles in a row.");
+    "The user launches sharp icicles at the target two to five times in a row.");
 
 static const u8 sIronDefenseDescription[] = _(
-    "Hardens the body's surface\n"
-    "to sharply raise Defense.");
+    "The user hardens its body's surface like iron, sharply boosting its Defense stat.");
 
 static const u8 sBlockDescription[] = _(
-    "Blocks the foe's way to\n"
-    "prevent escape.");
+    "The user blocks the target's way with arms spread wide to prevent the target from fleeing.");
 
 static const u8 sHowlDescription[] = _(
-    "Howls to raise the spirit\n"
-    "and raises allies' Attack.");
+    "The user howls loudly to rouse itself and its allies. This boosts their Attack stats.");
 
 static const u8 sDragonClawDescription[] = _(
-    "Slashes the foe with sharp\n"
-    "claws.");
+    "The user slashes the target with huge, sharp claws to inflict damage.");
 
 static const u8 sFrenzyPlantDescription[] = _(
-    "Powerful, but leaves the\n"
-    "user immobile the next turn.");
+    "The user slams the target with an enormous tree. The user can't move on the next turn.");
 
 static const u8 sBulkUpDescription[] = _(
-    "Bulks up the body to boost\n"
-    "both Attack and Defense.");
+    "The user tenses its muscles to bulk up its body, boosting its Attack and Defense stats.");
 
 static const u8 sBounceDescription[] = _(
-    "Bounces up, then down the\n"
-    "next turn. May paralyze.");
+    "The user bounces up high, then drops on the target on the second turn. It may paralyze the target.");
 
 static const u8 sMudShotDescription[] = _(
-    "Hurls mud at the foe and\n"
-    "reduces Speed.");
+    "The user attacks by hurling a blob of mud at the target. It also lowers the target's Speed stat.");
 
 static const u8 sPoisonTailDescription[] = _(
-    "Has a high critical-hit\n"
-    "ratio. May also poison.");
+    "The user hits the target with its tail. This may poison the target. Critical hits land more easily.");
 
 static const u8 sCovetDescription[] = _(
-    "Cutely begs to obtain an\n"
-    "item held by the foe.");
+    "The user endearingly approaches the target, then steals the target's held item.");
 
 static const u8 sVoltTackleDescription[] = _(
-    "A life-risking tackle that\n"
-    "slightly hurts the user.");
+    "The user electrifies itself, then charges. This also damages the user and may paralyze the target.");
 
 static const u8 sMagicalLeafDescription[] = _(
-    "Attacks with a strange leaf\n"
-    "that cannot be evaded.");
+    "The user scatters curious leaves that chase the target. This attack never misses.");
 
 static const u8 sWaterSportDescription[] = _(
-    "The user becomes soaked to\n"
-    "raise resistance to fire.");
+    "The user soaks the battlefield with water. This weakens Fire-type moves for five turns.");
 
 static const u8 sCalmMindDescription[] = _(
-    "Raises Sp. Atk and Sp. Def\n"
-    "by focusing the mind.");
+    "The user quietly focuses its mind and calms its spirit to boost its Sp. Atk and Sp. Def stats.");
 
 static const u8 sLeafBladeDescription[] = _(
-    "Slashes with a sharp leaf.\n"
-    "High critical-hit ratio.");
+    "The user handles a sharp leaf like a sword and cuts the target. Critical hits land more easily.");
 
 static const u8 sDragonDanceDescription[] = _(
-    "A mystical dance that ups\n"
-    "Attack and Speed.");
+    "The user vigorously performs a mystic, powerful dance that boosts its Attack and Speed.");
 
 static const u8 sRockBlastDescription[] = _(
-    "Hurls boulders at the foe\n"
-    "2 to 5 times in a row.");
+    "The user attacks by hurling hard rocks at the target. This move hits two to five times in a row.");
 
 static const u8 sShockWaveDescription[] = _(
-    "A fast and unavoidable\n"
-    "electric attack.");
+    "The user strikes the target with a quick jolt of electricity. This attack never misses.");
 
 static const u8 sWaterPulseDescription[] = _(
-    "Attacks with ultrasonic\n"
-    "waves. May confuse the foe.");
+    "The user attacks the target with a pulsing blast of water. This may also confuse the target.");
 
 static const u8 sDoomDesireDescription[] = _(
-    "Summons strong sunlight to\n"
-    "attack 2 turns later.");
+    "Two turns after this move is used, a concentrated bundle of light blasts the target.");
 
 static const u8 sPsychoBoostDescription[] = _(
-    "Allows a full-power attack,\n"
-    "but sharply lowers Sp. Atk.");
+    "The user attacks the target at full power. The attack's recoil harshly lowers the user's Sp. Atk.");
 
 static const u8 sAirSlashDescription[] = _(
-    "Attacks with a blade of\n"
-    "air. May cause flinching.");
+    "The user attacks with a blade of air that slices even the sky. This may also make the target flinch.");
 
 static const u8 sShadowSneakDescription[] = _(
-    "Extends the user's shadow\n"
-    "to strike first.");
+    "The user extends its shadow and attacks the target from behind. This move always goes first.");
 
 static const u8 sLeafStormDescription[] = _(
-    "Whips up a storm of leaves,\n"
-    "Harshly lowers Sp. Atk.");
+    "The user whips up a storm of leaves around the target. This harshly lowers the user's Sp. Atk stat.");
 
 static const u8 sStruggleBugDescription[] = _(
-    "Resisting, the user attacks\n"
-    "the foe. Lowers Sp. Atk.");
+    "The user attacks by struggling against opposing Pokémon. This also lowers their Sp. Atk stats.");
 
 static const u8 sDisarmingVoiceDescription[] = _(
-    "Lets out a charming cry\n"
-    "that cannot be evaded.");
+    "Letting out a charming cry, the user does emotional damage to the targets. This attack never misses.");
 
 static const u8 sDrainingKissDescription[] = _(
-    "An attack that absorbs over\n"
-    "half the damage inflicted.");
+    "The user steals the target's HP with a kiss. Over half the damage dealt is restored to the user.");
 
 static const u8 sPlayRoughDescription[] = _(
-    "Plays rough with the foe.\n"
-    "May lower Attack.");
+    "The user attacks by playing rough with the target. This may also lower the target's Attack stat.");
 
 static const u8 sFairyWindDescription[] = _(
-    "Stirs up a fairy wind to\n"
-    "strike the foe.");
+    "The user attacks by stirring up a fairy wind to strike the target.");
 
 static const u8 sMoonblastDescription[] = _(
-    "Attacks with the power of\n"
-    "the moon. May lower Sp. Atk.");
+    "Borrowing the power of the moon, the user attacks the target. This may lower the target's Sp. Atk.");
 
 static const u8 sPlayNiceDescription[] = _(
-    "Befriends the foe, lowering\n"
-    "its Attack without fail.");
+    "The user befriends the target, who loses its will to fight. This lowers the target's Attack stat.");
 
 static const u8 sDazzlingGleamDescription[] = _(
-    "Damages foes by emitting\n"
-    "a bright flash.");
+    "The user damages opposing Pokémon by emitting a powerful flash.");
 
 // MOVE_NONE is ignored in this table. Make sure to always subtract 1 before getting the right pointer.
 const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
