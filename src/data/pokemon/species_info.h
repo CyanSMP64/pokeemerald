@@ -29848,7 +29848,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .friendship = 100,
         .growthRate = GROWTH_SLOW,
         .eggGroups = { EGG_GROUP_UNDISCOVERED, EGG_GROUP_UNDISCOVERED},
-        .abilities = {ABILITY_FLASH_FIRE, ABILITY_FLASH_FIRE, ABILITY_FLAME_BODY},
+        .abilities = {ABILITY_WATER_COMPACTION, ABILITY_WATER_COMPACTION, ABILITY_WATER_COMPACTION},
         .bodyColor = BODY_COLOR_RED,
         .noFlip = FALSE,
         .formChangeTable = NULL,
@@ -30063,7 +30063,6 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .formChangeTable = NULL,
     },
 
-    // TODO: Handle Commander Ability for PID based forms
     [SPECIES_TATSUGIRI_MEGA] = 
     { \
         .baseHP        = 68, \
@@ -30081,7 +30080,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .friendship = 50, \
         .growthRate = GROWTH_MEDIUM_SLOW, \
         .eggGroups = { EGG_GROUP_WATER_2, EGG_GROUP_WATER_2}, \
-        .abilities = {ABILITY_COMMANDER, ABILITY_COMMANDER, ABILITY_STORM_DRAIN}, \
+        .abilities = {ABILITY_SPECIAL_ORDER, ABILITY_SPECIAL_ORDER, ABILITY_SPECIAL_ORDER}, \
         .bodyColor = BODY_COLOR_PINK, \
         .noFlip = TRUE, \
         .formChangeTable = NULL,
