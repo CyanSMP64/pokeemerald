@@ -1,12 +1,23 @@
 #include "global.h"
+#include "mux_sample_declarations.h"
 #include "gba/m4a_internal.h"
+#include "config/music_expansion_v3.h"
 
 extern const u8 gCgb3Vol[];
 
 #define BSS_CODE __attribute__((section(".bss.code")))
 
+#if MUX_DEBUG_DIRECTSOUND
+BSS_CODE ALIGNED(4) char SoundMainRAM_Buffer[0xb30] = {0};
+#else
 BSS_CODE ALIGNED(4) char SoundMainRAM_Buffer[0xafc] = {0};
-BSS_CODE ALIGNED(4) u32 hq_buffer_ptr[0xe0] = {0};
+#endif
+BSS_CODE ALIGNED(4) u32 hq_buffer_ptr[MUX_SAMPLE_RATE * 16] = {0};
+
+#if MUX_DEBUG_DIRECTSOUND
+u8 gNumActiveDirectSoundVoices;
+u8 gPeakActiveDirectSoundVoices;
+#endif
 
 COMMON_DATA struct SoundInfo gSoundInfo = {0};
 COMMON_DATA struct PokemonCrySong gPokemonCrySongs[MAX_POKEMON_CRIES] = {0};
@@ -123,9 +134,9 @@ void m4aSoundInit(void)
     SoundInit(&gSoundInfo);
     MPlayExtender(gCgbChans);
     m4aSoundMode(SOUND_MODE_DA_BIT_8
-               | SOUND_MODE_FREQ_13379
+               | SOUND_MODE_FREQ_MUX
                | (12 << SOUND_MODE_MASVOL_SHIFT)
-               | (5 << SOUND_MODE_MAXCHN_SHIFT));
+               | (MUX_MAX_DIRECTSOUND_VOICES << SOUND_MODE_MAXCHN_SHIFT));
 
     for (i = 0; i < NUM_MUSIC_PLAYERS; i++)
     {
@@ -443,7 +454,7 @@ void SoundInit(struct SoundInfo *soundInfo)
 
     soundInfo->MPlayJumpTable = gMPlayJumpTable;
 
-    SampleFreqSet(SOUND_MODE_FREQ_13379);
+    SampleFreqSet(SOUND_MODE_FREQ_MUX);
 
     soundInfo->ident = ID_NUMBER;
 }

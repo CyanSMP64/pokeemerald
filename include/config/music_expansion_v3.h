@@ -1,7 +1,23 @@
 #ifndef GUARD_CONFIG_MUSIC_EXPANSION_V3_H
 #define GUARD_CONFIG_MUSIC_EXPANSION_V3_H
 
-// Song definitions. By default, I have disabled the songs that go unused in vanilla Pokémon Emerald
+// Debug
+#define MUX_DEBUG_DIRECTSOUND 1
+
+
+// Other configuration options
+
+// Sample rate: Playback rate in Hz/955.64
+// For example:
+//    Vanilla Pokémon Emerald uses 14 (13379 Hz)
+//    Pokémon Mystery Dungeon: Red Rescue Team uses 19 (18157 Hz)
+//    DS games use ~34.25 (32728 Hz)
+// Values higher than 49 are not supported, nor are values that are not factors of 17556
+// Choose from: 1, 2, 3, 4, 6, 7, 11, 12, 14, 19, 21, 22, 28, 33, 38, 42, 44
+#define MUX_SAMPLE_RATE 14
+
+
+// Song definitions. By default, songs that go unreferenced in vanilla Pokémon Emerald are disabled.
 
 // Ruby / Sapphire sound effects
 #define MUX_SE_USE_ITEM               TRUE

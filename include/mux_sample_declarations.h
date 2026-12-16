@@ -8,6 +8,14 @@
 
 #include "config/music_expansion_v3.h"
 
+#if (MUX_SAMPLE_RATE * 112 <= 1584)
+    #define MUX_PCM_DMA_BUF_SIZE (MUX_SAMPLE_RATE * 112)
+#else
+    #define MUX_PCM_DMA_BUF_SIZE ((1584 / (MUX_SAMPLE_RATE * 16)) * (MUX_SAMPLE_RATE * 16))
+#endif
+
+#define MUX_MAX_DIRECTSOUND_VOICES 2 // minimum set to 2 for cries
+
 #if MUX_SE_USE_ITEM == TRUE
     #undef MUX_GRP_RS_SFX_1
         #define MUX_GRP_RS_SFX_1 TRUE
@@ -59,6 +67,10 @@
 #endif
 
 #if MUX_SE_BIKE_BELL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_BICYCLE_BELL                                   // bicycle bell
         #define MUX_SMP_BICYCLE_BELL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -66,6 +78,10 @@
 #endif
 
 #if MUX_SE_NOT_EFFECTIVE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_1
@@ -73,6 +89,10 @@
 #endif
 
 #if MUX_SE_EFFECTIVE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_1
@@ -80,6 +100,10 @@
 #endif
 
 #if MUX_SE_SUPER_EFFECTIVE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_1
@@ -87,6 +111,10 @@
 #endif
 
 #if MUX_SE_BALL_OPEN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_1
@@ -94,6 +122,10 @@
 #endif
 
 #if MUX_SE_FAINT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_1
@@ -106,6 +138,10 @@
 #endif
 
 #if MUX_SE_SLIDING_DOOR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_BICYCLE_BELL                                   // bicycle bell
         #define MUX_SMP_BICYCLE_BELL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -118,6 +154,10 @@
 #endif
 
 #if MUX_SE_BANG == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -140,6 +180,10 @@
 #endif
 
 #if MUX_SE_CONTEST_PLACE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_TIMPANI                                // timpani
         #define MUX_SMP_SC88PRO_TIMPANI TRUE
     #undef MUX_SMP_SC88PRO_STRING_ENSEMBLE_60                     // strings c4
@@ -149,6 +193,10 @@
 #endif
 
 #if MUX_SE_A == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_12                                     // voice a
         #define MUX_SMP_UNKNOWN_12 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -156,6 +204,10 @@
 #endif
 
 #if MUX_SE_I == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_13                                     // voice i
         #define MUX_SMP_UNKNOWN_13 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -163,6 +215,10 @@
 #endif
 
 #if MUX_SE_U == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_14                                     // voice u
         #define MUX_SMP_UNKNOWN_14 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -170,6 +226,10 @@
 #endif
 
 #if MUX_SE_E == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_15                                     // voice e
         #define MUX_SMP_UNKNOWN_15 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -177,6 +237,10 @@
 #endif
 
 #if MUX_SE_O == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_16                                     // voice o
         #define MUX_SMP_UNKNOWN_16 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -184,6 +248,10 @@
 #endif
 
 #if MUX_SE_N == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_17                                     // voice n
         #define MUX_SMP_UNKNOWN_17 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -236,6 +304,10 @@
 #endif
 
 #if MUX_SE_ICE_STAIRS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_GLOCKENSPIEL                           // glockenspiel
         #define MUX_SMP_SC88PRO_GLOCKENSPIEL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -243,6 +315,10 @@
 #endif
 
 #if MUX_SE_ICE_BREAK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_GLOCKENSPIEL                           // glockenspiel
         #define MUX_SMP_SC88PRO_GLOCKENSPIEL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -255,6 +331,10 @@
 #endif
 
 #if MUX_SE_FALL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -262,6 +342,10 @@
 #endif
 
 #if MUX_SE_UNLOCK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_1                                      // door
         #define MUX_SMP_UNKNOWN_1 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -284,6 +368,10 @@
 #endif
 
 #if MUX_SE_ROTATING_GATE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_PIZZICATO_STRINGS                      // pizzicato
         #define MUX_SMP_SC88PRO_PIZZICATO_STRINGS TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -291,6 +379,10 @@
 #endif
 
 #if MUX_SE_TRUCK_MOVE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_2                                      // truck
         #define MUX_SMP_UNKNOWN_2 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -298,6 +390,10 @@
 #endif
 
 #if MUX_SE_TRUCK_STOP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_2                                      // truck
         #define MUX_SMP_UNKNOWN_2 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -310,6 +406,10 @@
 #endif
 
 #if MUX_SE_TRUCK_DOOR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_1                                      // door
         #define MUX_SMP_UNKNOWN_1 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -317,6 +417,10 @@
 #endif
 
 #if MUX_SE_BERRY_BLENDER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_3                                      // motor
         #define MUX_SMP_UNKNOWN_3 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -329,6 +433,10 @@
 #endif
 
 #if MUX_SE_SAVE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -336,6 +444,10 @@
 #endif
 
 #if MUX_SE_BALL_BOUNCE_1 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -343,6 +455,10 @@
 #endif
 
 #if MUX_SE_BALL_BOUNCE_2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -350,6 +466,10 @@
 #endif
 
 #if MUX_SE_BALL_BOUNCE_3 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -357,6 +477,10 @@
 #endif
 
 #if MUX_SE_BALL_BOUNCE_4 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -364,6 +488,10 @@
 #endif
 
 #if MUX_SE_BALL_TRADE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_1
@@ -371,6 +499,10 @@
 #endif
 
 #if MUX_SE_BALL_THROW == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -378,6 +510,10 @@
 #endif
 
 #if MUX_SE_NOTE_C == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_XYLOPHONE                              // xylophone
         #define MUX_SMP_SC88PRO_XYLOPHONE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -385,6 +521,10 @@
 #endif
 
 #if MUX_SE_NOTE_D == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_XYLOPHONE                              // xylophone
         #define MUX_SMP_SC88PRO_XYLOPHONE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -392,6 +532,10 @@
 #endif
 
 #if MUX_SE_NOTE_E == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_XYLOPHONE                              // xylophone
         #define MUX_SMP_SC88PRO_XYLOPHONE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -399,6 +543,10 @@
 #endif
 
 #if MUX_SE_NOTE_F == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_XYLOPHONE                              // xylophone
         #define MUX_SMP_SC88PRO_XYLOPHONE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -406,6 +554,10 @@
 #endif
 
 #if MUX_SE_NOTE_G == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_XYLOPHONE                              // xylophone
         #define MUX_SMP_SC88PRO_XYLOPHONE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -413,6 +565,10 @@
 #endif
 
 #if MUX_SE_NOTE_A == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_XYLOPHONE                              // xylophone
         #define MUX_SMP_SC88PRO_XYLOPHONE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -420,6 +576,10 @@
 #endif
 
 #if MUX_SE_NOTE_B == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_XYLOPHONE                              // xylophone
         #define MUX_SMP_SC88PRO_XYLOPHONE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -427,6 +587,10 @@
 #endif
 
 #if MUX_SE_NOTE_C_HIGH == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_XYLOPHONE                              // xylophone
         #define MUX_SMP_SC88PRO_XYLOPHONE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -434,6 +598,10 @@
 #endif
 
 #if MUX_SE_PUDDLE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_BUBBLES                                // bubble
         #define MUX_SMP_SC88PRO_BUBBLES TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -441,6 +609,10 @@
 #endif
 
 #if MUX_SE_BRIDGE_WALK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_5                                      // rock
         #define MUX_SMP_UNKNOWN_5 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -448,6 +620,10 @@
 #endif
 
 #if MUX_SE_ITEMFINDER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_1
@@ -455,6 +631,10 @@
 #endif
 
 #if MUX_SE_DING_DONG == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_1
@@ -462,6 +642,10 @@
 #endif
 
 #if MUX_SE_BALLOON_RED == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_SMP_SC88PRO_BUBBLES                                // bubble
@@ -471,6 +655,10 @@
 #endif
 
 #if MUX_SE_BALLOON_BLUE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_SMP_SC88PRO_BUBBLES                                // bubble
@@ -480,6 +668,10 @@
 #endif
 
 #if MUX_SE_BALLOON_YELLOW == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_SMP_SC88PRO_BUBBLES                                // bubble
@@ -489,6 +681,10 @@
 #endif
 
 #if MUX_SE_BREAKABLE_DOOR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_9                                      // bomb
         #define MUX_SMP_UNKNOWN_9 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -496,6 +692,10 @@
 #endif
 
 #if MUX_SE_MUD_BALL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_5                                      // rock
         #define MUX_SMP_UNKNOWN_5 TRUE
     #undef MUX_SMP_UNKNOWN_7                                      // wave
@@ -510,6 +710,10 @@
 #endif
 
 #if MUX_SE_ESCALATOR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_8                                      // creak
         #define MUX_SMP_UNKNOWN_8 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -517,6 +721,10 @@
 #endif
 
 #if MUX_SE_THUNDERSTORM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -524,6 +732,10 @@
 #endif
 
 #if MUX_SE_THUNDERSTORM_STOP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -531,6 +743,10 @@
 #endif
 
 #if MUX_SE_DOWNPOUR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -538,6 +754,10 @@
 #endif
 
 #if MUX_SE_DOWNPOUR_STOP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -545,6 +765,10 @@
 #endif
 
 #if MUX_SE_RAIN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -552,6 +776,10 @@
 #endif
 
 #if MUX_SE_RAIN_STOP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -559,6 +787,10 @@
 #endif
 
 #if MUX_SE_THUNDER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
         #define MUX_SMP_UNKNOWN_4 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -566,6 +798,10 @@
 #endif
 
 #if MUX_SE_THUNDER2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
         #define MUX_SMP_UNKNOWN_4 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -573,6 +809,10 @@
 #endif
 
 #if MUX_SE_ELEVATOR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_8                                      // creak
         #define MUX_SMP_UNKNOWN_8 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -585,6 +825,10 @@
 #endif
 
 #if MUX_SE_EXP_MAX == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
         #define MUX_SMP_SC88PRO_HARP TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -592,6 +836,10 @@
 #endif
 
 #if MUX_SE_ROULETTE_BALL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_11                                     // ball roll
         #define MUX_SMP_UNKNOWN_11 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -599,6 +847,10 @@
 #endif
 
 #if MUX_SE_ROULETTE_BALL2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_11                                     // ball roll
         #define MUX_SMP_UNKNOWN_11 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -606,6 +858,10 @@
 #endif
 
 #if MUX_SE_TAILLOW_WING_FLAP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -613,6 +869,10 @@
 #endif
 
 #if MUX_SE_SHOP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_1
@@ -620,6 +880,10 @@
 #endif
 
 #if MUX_SE_CONTEST_HEART == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -627,6 +891,10 @@
 #endif
 
 #if MUX_SE_CONTEST_CURTAIN_RISE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_3                                      // motor
         #define MUX_SMP_UNKNOWN_3 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -634,6 +902,10 @@
 #endif
 
 #if MUX_SE_CONTEST_CURTAIN_FALL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_3                                      // motor
         #define MUX_SMP_UNKNOWN_3 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -641,6 +913,10 @@
 #endif
 
 #if MUX_SE_CONTEST_ICON_CHANGE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -648,6 +924,10 @@
 #endif
 
 #if MUX_SE_CONTEST_ICON_CLEAR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -655,6 +935,10 @@
 #endif
 
 #if MUX_SE_CONTEST_MONS_TURN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -662,6 +946,10 @@
 #endif
 
 #if MUX_SE_SHINY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
         #define MUX_SMP_SC88PRO_HARP TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -674,6 +962,10 @@
 #endif
 
 #if MUX_SE_MUGSHOT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -681,6 +973,10 @@
 #endif
 
 #if MUX_SE_APPLAUSE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_10                                     // crowd
         #define MUX_SMP_UNKNOWN_10 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -688,6 +984,10 @@
 #endif
 
 #if MUX_SE_VEND == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_1                                      // door
         #define MUX_SMP_UNKNOWN_1 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -695,6 +995,10 @@
 #endif
 
 #if MUX_SE_ORB == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_3                                      // motor
         #define MUX_SMP_UNKNOWN_3 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -712,6 +1016,10 @@
 #endif
 
 #if MUX_SE_POKENAV_ON == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_1
@@ -719,6 +1027,10 @@
 #endif
 
 #if MUX_SE_POKENAV_OFF == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_1
@@ -726,6 +1038,10 @@
 #endif
 
 #if MUX_SE_DEX_SEARCH == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_1
@@ -733,6 +1049,10 @@
 #endif
 
 #if MUX_SE_EGG_HATCH == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
         #define MUX_SMP_UNKNOWN_4 TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -746,6 +1066,10 @@
 #endif
 
 #if MUX_SE_BALL_TRAY_ENTER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -753,6 +1077,10 @@
 #endif
 
 #if MUX_SE_BALL_TRAY_BALL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -765,6 +1093,10 @@
 #endif
 
 #if MUX_SE_GLASS_FLUTE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_GLOCKENSPIEL                           // glockenspiel
         #define MUX_SMP_SC88PRO_GLOCKENSPIEL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -772,6 +1104,10 @@
 #endif
 
 #if MUX_SE_M_THUNDERBOLT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
         #define MUX_SMP_UNKNOWN_4 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -779,6 +1115,10 @@
 #endif
 
 #if MUX_SE_M_THUNDERBOLT2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
         #define MUX_SMP_UNKNOWN_4 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -786,6 +1126,10 @@
 #endif
 
 #if MUX_SE_M_HARDEN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_GLOCKENSPIEL                           // glockenspiel
         #define MUX_SMP_SC88PRO_GLOCKENSPIEL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -793,6 +1137,10 @@
 #endif
 
 #if MUX_SE_M_NIGHTMARE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_GLOCKENSPIEL                           // glockenspiel
         #define MUX_SMP_SC88PRO_GLOCKENSPIEL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -800,6 +1148,10 @@
 #endif
 
 #if MUX_SE_M_VITAL_THROW == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
@@ -809,6 +1161,10 @@
 #endif
 
 #if MUX_SE_M_VITAL_THROW2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_TIMPANI                                // timpani
         #define MUX_SMP_SC88PRO_TIMPANI TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -816,6 +1172,10 @@
 #endif
 
 #if MUX_SE_M_BUBBLE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_BUBBLES                                // bubble
         #define MUX_SMP_SC88PRO_BUBBLES TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -823,6 +1183,10 @@
 #endif
 
 #if MUX_SE_M_BUBBLE2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
         #define MUX_SMP_SC88PRO_RND_SNARE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -830,6 +1194,10 @@
 #endif
 
 #if MUX_SE_M_BUBBLE3 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_BUBBLES                                // bubble
         #define MUX_SMP_SC88PRO_BUBBLES TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -837,6 +1205,10 @@
 #endif
 
 #if MUX_SE_M_RAIN_DANCE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -844,6 +1216,10 @@
 #endif
 
 #if MUX_SE_M_CUT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
@@ -855,6 +1231,10 @@
 #endif
 
 #if MUX_SE_M_STRING_SHOT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -862,6 +1242,10 @@
 #endif
 
 #if MUX_SE_M_STRING_SHOT2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_2                                      // truck
         #define MUX_SMP_UNKNOWN_2 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -869,6 +1253,10 @@
 #endif
 
 #if MUX_SE_M_ROCK_THROW == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_5                                      // rock
         #define MUX_SMP_UNKNOWN_5 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -876,6 +1264,10 @@
 #endif
 
 #if MUX_SE_M_GUST == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -883,6 +1275,10 @@
 #endif
 
 #if MUX_SE_M_GUST2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -890,6 +1286,10 @@
 #endif
 
 #if MUX_SE_M_DOUBLE_SLAP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
@@ -899,6 +1299,10 @@
 #endif
 
 #if MUX_SE_M_DOUBLE_TEAM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -906,6 +1310,10 @@
 #endif
 
 #if MUX_SE_M_RAZOR_WIND == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
@@ -915,6 +1323,10 @@
 #endif
 
 #if MUX_SE_M_ICY_WIND == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_GLOCKENSPIEL                           // glockenspiel
         #define MUX_SMP_SC88PRO_GLOCKENSPIEL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -922,6 +1334,10 @@
 #endif
 
 #if MUX_SE_M_THUNDER_WAVE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
         #define MUX_SMP_UNKNOWN_4 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -929,6 +1345,10 @@
 #endif
 
 #if MUX_SE_M_COMET_PUNCH == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_TIMPANI                                // timpani
         #define MUX_SMP_SC88PRO_TIMPANI TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -936,6 +1356,10 @@
 #endif
 
 #if MUX_SE_M_MEGA_KICK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -943,6 +1367,10 @@
 #endif
 
 #if MUX_SE_M_MEGA_KICK2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_TIMPANI                                // timpani
         #define MUX_SMP_SC88PRO_TIMPANI TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -950,6 +1378,10 @@
 #endif
 
 #if MUX_SE_M_CRABHAMMER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_BUBBLES                                // bubble
         #define MUX_SMP_SC88PRO_BUBBLES TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -957,6 +1389,10 @@
 #endif
 
 #if MUX_SE_M_JUMP_KICK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -964,6 +1400,10 @@
 #endif
 
 #if MUX_SE_M_FLAME_WHEEL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_6                                      // fire
         #define MUX_SMP_UNKNOWN_6 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -971,6 +1411,10 @@
 #endif
 
 #if MUX_SE_M_FLAME_WHEEL2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_6                                      // fire
         #define MUX_SMP_UNKNOWN_6 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -978,6 +1422,10 @@
 #endif
 
 #if MUX_SE_M_FLAMETHROWER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_6                                      // fire
         #define MUX_SMP_UNKNOWN_6 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -985,6 +1433,10 @@
 #endif
 
 #if MUX_SE_M_FIRE_PUNCH == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_TIMPANI                                // timpani
         #define MUX_SMP_SC88PRO_TIMPANI TRUE
     #undef MUX_SMP_UNKNOWN_6                                      // fire
@@ -994,6 +1446,10 @@
 #endif
 
 #if MUX_SE_M_TOXIC == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_BUBBLES                                // bubble
         #define MUX_SMP_SC88PRO_BUBBLES TRUE
     #undef MUX_SMP_TRINITY_30303_MEGA_BASS                        // mega bass
@@ -1003,6 +1459,10 @@
 #endif
 
 #if MUX_SE_M_SACRED_FIRE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_6                                      // fire
         #define MUX_SMP_UNKNOWN_6 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1010,6 +1470,10 @@
 #endif
 
 #if MUX_SE_M_SACRED_FIRE2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_6                                      // fire
         #define MUX_SMP_UNKNOWN_6 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1017,6 +1481,10 @@
 #endif
 
 #if MUX_SE_M_EMBER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_6                                      // fire
         #define MUX_SMP_UNKNOWN_6 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1024,6 +1492,10 @@
 #endif
 
 #if MUX_SE_M_TAKE_DOWN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1031,6 +1503,10 @@
 #endif
 
 #if MUX_SE_M_BLIZZARD == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1038,6 +1514,10 @@
 #endif
 
 #if MUX_SE_M_BLIZZARD2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1045,6 +1525,10 @@
 #endif
 
 #if MUX_SE_M_SCRATCH == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
         #define MUX_SMP_UNKNOWN_4 TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -1054,6 +1538,10 @@
 #endif
 
 #if MUX_SE_M_VICEGRIP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_1                                      // door
         #define MUX_SMP_UNKNOWN_1 TRUE
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
@@ -1063,6 +1551,10 @@
 #endif
 
 #if MUX_SE_M_WING_ATTACK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1070,6 +1562,10 @@
 #endif
 
 #if MUX_SE_M_FLY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1077,6 +1573,10 @@
 #endif
 
 #if MUX_SE_M_SAND_ATTACK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_5                                      // rock
         #define MUX_SMP_UNKNOWN_5 TRUE
     #undef MUX_SMP_UNKNOWN_7                                      // wave
@@ -1086,6 +1586,10 @@
 #endif
 
 #if MUX_SE_M_RAZOR_WIND2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1093,6 +1597,10 @@
 #endif
 
 #if MUX_SE_M_BITE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_UNKNOWN_5                                      // rock
@@ -1102,6 +1610,10 @@
 #endif
 
 #if MUX_SE_M_HEADBUTT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1109,6 +1621,10 @@
 #endif
 
 #if MUX_SE_M_SURF == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1116,6 +1632,10 @@
 #endif
 
 #if MUX_SE_M_HYDRO_PUMP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1123,6 +1643,10 @@
 #endif
 
 #if MUX_SE_M_WHIRLPOOL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1130,6 +1654,10 @@
 #endif
 
 #if MUX_SE_M_HORN_ATTACK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
         #define MUX_SMP_UNKNOWN_4 TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -1141,6 +1669,10 @@
 #endif
 
 #if MUX_SE_M_TAIL_WHIP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_3                                      // motor
         #define MUX_SMP_UNKNOWN_3 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1148,6 +1680,10 @@
 #endif
 
 #if MUX_SE_M_MIST == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1155,6 +1691,10 @@
 #endif
 
 #if MUX_SE_M_POISON_POWDER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
         #define MUX_SMP_UNKNOWN_4 TRUE
     #undef MUX_SMP_UNKNOWN_7                                      // wave
@@ -1164,6 +1704,10 @@
 #endif
 
 #if MUX_SE_M_BIND == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_8                                      // creak
         #define MUX_SMP_UNKNOWN_8 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1171,6 +1715,10 @@
 #endif
 
 #if MUX_SE_M_DRAGON_RAGE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_6                                      // fire
         #define MUX_SMP_UNKNOWN_6 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1178,6 +1726,10 @@
 #endif
 
 #if MUX_SE_M_SING == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_TRINITY_30303_MEGA_BASS                        // mega bass
         #define MUX_SMP_TRINITY_30303_MEGA_BASS TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1185,6 +1737,10 @@
 #endif
 
 #if MUX_SE_M_PERISH_SONG == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_TRINITY_30303_MEGA_BASS                        // mega bass
         #define MUX_SMP_TRINITY_30303_MEGA_BASS TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1192,6 +1748,10 @@
 #endif
 
 #if MUX_SE_M_PAY_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
         #define MUX_SMP_SC88PRO_TUBULAR_BELL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1199,6 +1759,10 @@
 #endif
 
 #if MUX_SE_M_DIG == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_5                                      // rock
         #define MUX_SMP_UNKNOWN_5 TRUE
     #undef MUX_SMP_UNKNOWN_7                                      // wave
@@ -1208,6 +1772,10 @@
 #endif
 
 #if MUX_SE_M_DIZZY_PUNCH == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1215,6 +1783,10 @@
 #endif
 
 #if MUX_SE_M_SELF_DESTRUCT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_9                                      // bomb
         #define MUX_SMP_UNKNOWN_9 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1222,6 +1794,10 @@
 #endif
 
 #if MUX_SE_M_EXPLOSION == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_9                                      // bomb
         #define MUX_SMP_UNKNOWN_9 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1229,6 +1805,10 @@
 #endif
 
 #if MUX_SE_M_ABSORB_2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
         #define MUX_SMP_SC88PRO_HARP TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1236,6 +1816,10 @@
 #endif
 
 #if MUX_SE_M_ABSORB == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
         #define MUX_SMP_SC88PRO_RND_SNARE TRUE
     #undef MUX_SMP_UNKNOWN_8                                      // creak
@@ -1245,6 +1829,10 @@
 #endif
 
 #if MUX_SE_M_SCREECH == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
         #define MUX_SMP_SC88PRO_TUBULAR_BELL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1252,6 +1840,10 @@
 #endif
 
 #if MUX_SE_M_BUBBLE_BEAM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_PIZZICATO_STRINGS                      // pizzicato
         #define MUX_SMP_SC88PRO_PIZZICATO_STRINGS TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1259,6 +1851,10 @@
 #endif
 
 #if MUX_SE_M_BUBBLE_BEAM2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_PIZZICATO_STRINGS                      // pizzicato
         #define MUX_SMP_SC88PRO_PIZZICATO_STRINGS TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1266,6 +1862,10 @@
 #endif
 
 #if MUX_SE_M_SUPERSONIC == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_GLOCKENSPIEL                           // glockenspiel
         #define MUX_SMP_SC88PRO_GLOCKENSPIEL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1273,6 +1873,10 @@
 #endif
 
 #if MUX_SE_M_BELLY_DRUM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_TIMPANI                                // timpani
         #define MUX_SMP_SC88PRO_TIMPANI TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1280,6 +1884,10 @@
 #endif
 
 #if MUX_SE_M_METRONOME == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_TRINITY_30303_MEGA_BASS                        // mega bass
         #define MUX_SMP_TRINITY_30303_MEGA_BASS TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1287,6 +1895,10 @@
 #endif
 
 #if MUX_SE_M_BONEMERANG == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
         #define MUX_SMP_SC88PRO_RND_SNARE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1294,6 +1906,10 @@
 #endif
 
 #if MUX_SE_M_LICK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_TRINITY_30303_MEGA_BASS                        // mega bass
         #define MUX_SMP_TRINITY_30303_MEGA_BASS TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1301,6 +1917,10 @@
 #endif
 
 #if MUX_SE_M_PSYBEAM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_TRINITY_BIG_BONED                              // big boned
         #define MUX_SMP_TRINITY_BIG_BONED TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1308,6 +1928,10 @@
 #endif
 
 #if MUX_SE_M_FAINT_ATTACK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_TRINITY_BIG_BONED                              // big boned
         #define MUX_SMP_TRINITY_BIG_BONED TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1315,6 +1939,10 @@
 #endif
 
 #if MUX_SE_M_SWORDS_DANCE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_SMP_SC88PRO_GLOCKENSPIEL                           // glockenspiel
@@ -1324,6 +1952,10 @@
 #endif
 
 #if MUX_SE_M_LEER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
         #define MUX_SMP_UNKNOWN_4 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1331,6 +1963,10 @@
 #endif
 
 #if MUX_SE_M_SWAGGER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1338,6 +1974,10 @@
 #endif
 
 #if MUX_SE_M_SWAGGER2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_PIZZICATO_STRINGS                      // pizzicato
         #define MUX_SMP_SC88PRO_PIZZICATO_STRINGS TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1345,6 +1985,10 @@
 #endif
 
 #if MUX_SE_M_HEAL_BELL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
         #define MUX_SMP_SC88PRO_TUBULAR_BELL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1352,6 +1996,10 @@
 #endif
 
 #if MUX_SE_M_CONFUSE_RAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1359,6 +2007,10 @@
 #endif
 
 #if MUX_SE_M_SNORE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_SMP_UNKNOWN_8                                      // creak
@@ -1368,6 +2020,10 @@
 #endif
 
 #if MUX_SE_M_BRICK_BREAK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_9                                      // bomb
         #define MUX_SMP_UNKNOWN_9 TRUE
     #undef MUX_SMP_SC88PRO_GLOCKENSPIEL                           // glockenspiel
@@ -1377,6 +2033,10 @@
 #endif
 
 #if MUX_SE_M_GIGA_DRAIN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_BUBBLES                                // bubble
         #define MUX_SMP_SC88PRO_BUBBLES TRUE
     #undef MUX_SMP_UNKNOWN_7                                      // wave
@@ -1386,6 +2046,10 @@
 #endif
 
 #if MUX_SE_M_PSYBEAM2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_TRINITY_30303_MEGA_BASS                        // mega bass
         #define MUX_SMP_TRINITY_30303_MEGA_BASS TRUE
     #undef MUX_SMP_TRINITY_BIG_BONED                              // big boned
@@ -1395,6 +2059,10 @@
 #endif
 
 #if MUX_SE_M_SOLAR_BEAM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1402,6 +2070,10 @@
 #endif
 
 #if MUX_SE_M_PETAL_DANCE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
         #define MUX_SMP_SC88PRO_HARP TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1409,6 +2081,10 @@
 #endif
 
 #if MUX_SE_M_TELEPORT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_TRINITY_BIG_BONED                              // big boned
         #define MUX_SMP_TRINITY_BIG_BONED TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1416,6 +2092,10 @@
 #endif
 
 #if MUX_SE_M_MINIMIZE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_TRINITY_BIG_BONED                              // big boned
         #define MUX_SMP_TRINITY_BIG_BONED TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1423,6 +2103,10 @@
 #endif
 
 #if MUX_SE_M_SKETCH == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_TRINITY_30303_MEGA_BASS                        // mega bass
         #define MUX_SMP_TRINITY_30303_MEGA_BASS TRUE
     #undef MUX_SMP_UNKNOWN_8                                      // creak
@@ -1432,6 +2116,10 @@
 #endif
 
 #if MUX_SE_M_SWIFT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1439,6 +2127,10 @@
 #endif
 
 #if MUX_SE_M_REFLECT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1446,6 +2138,10 @@
 #endif
 
 #if MUX_SE_M_BARRIER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1453,6 +2149,10 @@
 #endif
 
 #if MUX_SE_M_DETECT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_GLOCKENSPIEL                           // glockenspiel
         #define MUX_SMP_SC88PRO_GLOCKENSPIEL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1460,6 +2160,10 @@
 #endif
 
 #if MUX_SE_M_LOCK_ON == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_CLOSE_HIHAT                            // close hi-hat
         #define MUX_SMP_UNKNOWN_CLOSE_HIHAT TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1467,6 +2171,10 @@
 #endif
 
 #if MUX_SE_M_MOONLIGHT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
         #define MUX_SMP_SC88PRO_HARP TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1474,6 +2182,10 @@
 #endif
 
 #if MUX_SE_M_CHARM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_TRINITY_30303_MEGA_BASS                        // mega bass
         #define MUX_SMP_TRINITY_30303_MEGA_BASS TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1481,6 +2193,10 @@
 #endif
 
 #if MUX_SE_M_CHARGE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
         #define MUX_SMP_UNKNOWN_4 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1488,6 +2204,10 @@
 #endif
 
 #if MUX_SE_M_STRENGTH == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_5                                      // rock
         #define MUX_SMP_UNKNOWN_5 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1495,6 +2215,10 @@
 #endif
 
 #if MUX_SE_M_HYPER_BEAM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
         #define MUX_SMP_UNKNOWN_4 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1502,6 +2226,10 @@
 #endif
 
 #if MUX_SE_M_WATERFALL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1509,6 +2237,10 @@
 #endif
 
 #if MUX_SE_M_REVERSAL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
@@ -1518,6 +2250,10 @@
 #endif
 
 #if MUX_SE_M_ACID_ARMOR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_BUBBLES                                // bubble
         #define MUX_SMP_SC88PRO_BUBBLES TRUE
     #undef MUX_SMP_TRINITY_30303_MEGA_BASS                        // mega bass
@@ -1527,6 +2263,10 @@
 #endif
 
 #if MUX_SE_M_SANDSTORM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_SYNTH_SNARE                            // bang
         #define MUX_SMP_UNKNOWN_SYNTH_SNARE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1534,6 +2274,10 @@
 #endif
 
 #if MUX_SE_M_TRI_ATTACK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SLAP_BASS                              // slap bass
         #define MUX_SMP_SC88PRO_SLAP_BASS TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1541,6 +2285,10 @@
 #endif
 
 #if MUX_SE_M_TRI_ATTACK2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_4                                      // thunder
         #define MUX_SMP_UNKNOWN_4 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1548,6 +2296,10 @@
 #endif
 
 #if MUX_SE_M_ENCORE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_TR909_HAND_CLAP                        // hand clap
         #define MUX_SMP_SC88PRO_TR909_HAND_CLAP TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1555,6 +2307,10 @@
 #endif
 
 #if MUX_SE_M_ENCORE2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_10                                     // crowd
         #define MUX_SMP_UNKNOWN_10 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1562,6 +2318,10 @@
 #endif
 
 #if MUX_SE_M_BATON_PASS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_SMP_TRINITY_BIG_BONED                              // big boned
@@ -1571,6 +2331,10 @@
 #endif
 
 #if MUX_SE_M_MILK_DRINK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1578,6 +2342,10 @@
 #endif
 
 #if MUX_SE_M_ATTRACT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
         #define MUX_SMP_SC88PRO_HARP TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1585,6 +2353,10 @@
 #endif
 
 #if MUX_SE_M_ATTRACT2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_FRENCH_HORN_72                         // french horn c5
         #define MUX_SMP_SC88PRO_FRENCH_HORN_72 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1592,6 +2364,10 @@
 #endif
 
 #if MUX_SE_M_MORNING_SUN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
         #define MUX_SMP_SC88PRO_HARP TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1599,6 +2375,10 @@
 #endif
 
 #if MUX_SE_M_FLATTER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_9                                      // bomb
         #define MUX_SMP_UNKNOWN_9 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1606,6 +2386,10 @@
 #endif
 
 #if MUX_SE_M_SAND_TOMB == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1613,6 +2397,10 @@
 #endif
 
 #if MUX_SE_M_GRASSWHISTLE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_ACCORDION                              // accordion
         #define MUX_SMP_SC88PRO_ACCORDION TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1620,6 +2408,10 @@
 #endif
 
 #if MUX_SE_M_SPIT_UP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNUSED_SC55_TOM                                // tom
         #define MUX_SMP_UNUSED_SC55_TOM TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1627,6 +2419,10 @@
 #endif
 
 #if MUX_SE_M_DIVE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_7                                      // wave
         #define MUX_SMP_UNKNOWN_7 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1634,6 +2430,10 @@
 #endif
 
 #if MUX_SE_M_EARTHQUAKE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_5                                      // rock
         #define MUX_SMP_UNKNOWN_5 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1641,6 +2441,10 @@
 #endif
 
 #if MUX_SE_M_TWISTER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1648,6 +2452,10 @@
 #endif
 
 #if MUX_SE_M_SWEET_SCENT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_SMP_SC88PRO_FRENCH_HORN_72                         // french horn c5
@@ -1657,6 +2465,10 @@
 #endif
 
 #if MUX_SE_M_YAWN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_FRENCH_HORN_72                         // french horn c5
         #define MUX_SMP_SC88PRO_FRENCH_HORN_72 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1664,6 +2476,10 @@
 #endif
 
 #if MUX_SE_M_SKY_UPPERCUT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_WIND                                   // wind
         #define MUX_SMP_SC88PRO_WIND TRUE
     #undef MUX_SMP_UNKNOWN_9                                      // bomb
@@ -1673,6 +2489,10 @@
 #endif
 
 #if MUX_SE_M_STAT_INCREASE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1680,6 +2500,10 @@
 #endif
 
 #if MUX_SE_M_HEAT_WAVE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_6                                      // fire
         #define MUX_SMP_UNKNOWN_6 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1687,6 +2511,10 @@
 #endif
 
 #if MUX_SE_M_UPROAR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_10                                     // crowd
         #define MUX_SMP_UNKNOWN_10 TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1694,6 +2522,10 @@
 #endif
 
 #if MUX_SE_M_HAIL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_GLOCKENSPIEL                           // glockenspiel
         #define MUX_SMP_SC88PRO_GLOCKENSPIEL TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1701,6 +2533,10 @@
 #endif
 
 #if MUX_SE_M_COSMIC_POWER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
         #define MUX_SMP_SC88PRO_HARP TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1708,6 +2544,10 @@
 #endif
 
 #if MUX_SE_M_TEETER_DANCE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_TRINITY_30303_MEGA_BASS                        // mega bass
         #define MUX_SMP_TRINITY_30303_MEGA_BASS TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1715,6 +2555,10 @@
 #endif
 
 #if MUX_SE_M_STAT_DECREASE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SQUARE_WAVE                            // psg plus
         #define MUX_SMP_SC88PRO_SQUARE_WAVE TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1722,6 +2566,10 @@
 #endif
 
 #if MUX_SE_M_HAZE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_TRINITY_BIG_BONED                              // big boned
         #define MUX_SMP_TRINITY_BIG_BONED TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1729,6 +2577,10 @@
 #endif
 
 #if MUX_SE_M_HYPER_BEAM2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_TRINITY_BIG_BONED                              // big boned
         #define MUX_SMP_TRINITY_BIG_BONED TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1751,6 +2603,10 @@
 #endif
 
 #if MUX_SE_RG_CARD_OPEN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
         #define MUX_SMP_SC88PRO_HARP TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1758,6 +2614,10 @@
 #endif
 
 #if MUX_SE_RG_BAG_CURSOR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_ETHNIC_FLAVOURS_OHTSUZUMI                      // wood attack 1
         #define MUX_SMP_ETHNIC_FLAVOURS_OHTSUZUMI TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1765,6 +2625,10 @@
 #endif
 
 #if MUX_SE_RG_BAG_POCKET == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_OPEN_LOW_CONGA                         // low conga
         #define MUX_SMP_SC88PRO_OPEN_LOW_CONGA TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1772,6 +2636,10 @@
 #endif
 
 #if MUX_SE_RG_BALL_CLICK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_TR909_HAND_CLAP                        // hand clap
         #define MUX_SMP_SC88PRO_TR909_HAND_CLAP TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1779,6 +2647,10 @@
 #endif
 
 #if MUX_SE_RG_SHOP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_REGISTER_NOISE                                 // shop
         #define MUX_SMP_REGISTER_NOISE TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1786,6 +2658,10 @@
 #endif
 
 #if MUX_SE_RG_SS_ANNE_HORN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_UNKNOWN_18                                     // ship horn
         #define MUX_SMP_UNKNOWN_18 TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1793,6 +2669,10 @@
 #endif
 
 #if MUX_SE_RG_HELP_OPEN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_NYLON_STR_GUITAR                       // acoustic guitar
         #define MUX_SMP_SC88PRO_NYLON_STR_GUITAR TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1800,6 +2680,10 @@
 #endif
 
 #if MUX_SE_RG_HELP_CLOSE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_NYLON_STR_GUITAR                       // acoustic guitar
         #define MUX_SMP_SC88PRO_NYLON_STR_GUITAR TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1807,6 +2691,10 @@
 #endif
 
 #if MUX_SE_RG_HELP_ERROR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_NYLON_STR_GUITAR                       // acoustic guitar
         #define MUX_SMP_SC88PRO_NYLON_STR_GUITAR TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1814,6 +2702,10 @@
 #endif
 
 #if MUX_SE_RG_DEOXYS_MOVE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SD90_SPECIAL_SCREAM_DRIVE                      // harmonics
         #define MUX_SMP_SD90_SPECIAL_SCREAM_DRIVE TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1821,6 +2713,10 @@
 #endif
 
 #if MUX_SE_RG_POKE_JUMP_SUCCESS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
         #define MUX_SMP_SC88PRO_HARP TRUE
     #undef MUX_GRP_RS_SFX_2
@@ -1833,6 +2729,10 @@
 #endif
 
 #if MUX_SE_POKENAV_CALL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_XYLOPHONE                              // xylophone
         #define MUX_SMP_SC88PRO_XYLOPHONE TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1840,6 +2740,10 @@
 #endif
 
 #if MUX_SE_POKENAV_HANG_UP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_ETHNIC_FLAVOURS_OHTSUZUMI                      // wood attack 1
         #define MUX_SMP_ETHNIC_FLAVOURS_OHTSUZUMI TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1847,6 +2751,10 @@
 #endif
 
 #if MUX_SE_ARENA_TIMEUP1 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_TAIKO                                  // taiko
         #define MUX_SMP_SC88PRO_TAIKO TRUE
     #undef MUX_SMP_SD90_AMBIENT_TOM                               // tom1
@@ -1856,6 +2764,10 @@
 #endif
 
 #if MUX_SE_ARENA_TIMEUP2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_ETHNIC_FLAVOURS_OHTSUZUMI                      // wood attack 1
         #define MUX_SMP_ETHNIC_FLAVOURS_OHTSUZUMI TRUE
     #undef MUX_SMP_SC88PRO_TAIKO                                  // taiko
@@ -1867,6 +2779,10 @@
 #endif
 
 #if MUX_SE_PIKE_CURTAIN_CLOSE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SYNTH_BASS                             // synth bass
         #define MUX_SMP_SC88PRO_SYNTH_BASS TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1874,6 +2790,10 @@
 #endif
 
 #if MUX_SE_PIKE_CURTAIN_OPEN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_SYNTH_BASS                             // synth bass
         #define MUX_SMP_SC88PRO_SYNTH_BASS TRUE
     #undef MUX_GRP_FRLG_SFX
@@ -1886,6 +2806,10 @@
 #endif
 
 #if MUX_MUS_LITTLEROOT_TEST == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
         #define MUX_SMP_SC88PRO_TAMBOURINE TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_72                              // piano c5
@@ -1909,6 +2833,10 @@
 #endif
 
 #if MUX_MUS_GSC_ROUTE38 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_SYNTH_BASS                             // synth bass
@@ -1926,6 +2854,10 @@
 #endif
 
 #if MUX_MUS_CAUGHT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
@@ -1947,6 +2879,10 @@
 #endif
 
 #if MUX_MUS_VICTORY_WILD == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
@@ -1970,6 +2906,10 @@
 #endif
 
 #if MUX_MUS_VICTORY_GYM_LEADER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -2001,6 +2941,10 @@
 #endif
 
 #if MUX_MUS_VICTORY_LEAGUE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -2032,6 +2976,10 @@
 #endif
 
 #if MUX_MUS_C_COMM_CENTER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 3
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 3
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
         #define MUX_SMP_SC88PRO_PIANO1_60 TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_72                              // piano c5
@@ -2049,6 +2997,10 @@
 #endif
 
 #if MUX_MUS_GSC_PEWTER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -2066,6 +3018,10 @@
 #endif
 
 #if MUX_MUS_C_VS_LEGEND_BEAST == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 3
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 3
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_48                              // piano c3
         #define MUX_SMP_SC88PRO_PIANO1_48 TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
@@ -2093,6 +3049,10 @@
 #endif
 
 #if MUX_MUS_ROUTE101 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -2116,6 +3076,10 @@
 #endif
 
 #if MUX_MUS_ROUTE110 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -2145,6 +3109,10 @@
 #endif
 
 #if MUX_MUS_ROUTE120 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -2174,6 +3142,10 @@
 #endif
 
 #if MUX_MUS_PETALBURG == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -2201,6 +3173,10 @@
 #endif
 
 #if MUX_MUS_OLDALE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_PIZZICATO_STRINGS                      // pizzicato
         #define MUX_SMP_SC88PRO_PIZZICATO_STRINGS TRUE
     #undef MUX_SMP_SC88PRO_STRING_ENSEMBLE_60                     // strings c4
@@ -2224,6 +3200,10 @@
 #endif
 
 #if MUX_MUS_GYM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -2247,6 +3227,10 @@
 #endif
 
 #if MUX_MUS_SURF == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_PIZZICATO_STRINGS                      // pizzicato
         #define MUX_SMP_SC88PRO_PIZZICATO_STRINGS TRUE
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
@@ -2272,6 +3256,10 @@
 #endif
 
 #if MUX_MUS_PETALBURG_WOODS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_UNKNOWN_OPEN_HIHAT                             // open hi-hat
@@ -2295,6 +3283,10 @@
 #endif
 
 #if MUX_MUS_LEVEL_UP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 3
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 3
+    #endif
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
         #define MUX_SMP_SC88PRO_HARP TRUE
     #undef MUX_GRP_FANFARE
@@ -2302,6 +3294,10 @@
 #endif
 
 #if MUX_MUS_HEAL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 3
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 3
+    #endif
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
         #define MUX_SMP_SC88PRO_HARP TRUE
     #undef MUX_GRP_FANFARE
@@ -2309,6 +3305,10 @@
 #endif
 
 #if MUX_MUS_OBTAIN_BADGE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -2324,6 +3324,10 @@
 #endif
 
 #if MUX_MUS_OBTAIN_ITEM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
         #define MUX_SMP_SC88PRO_HARP TRUE
     #undef MUX_SMP_SC88PRO_TUBA_51                                // tuba c3
@@ -2333,6 +3337,10 @@
 #endif
 
 #if MUX_MUS_EVOLVED == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -2350,6 +3358,10 @@
 #endif
 
 #if MUX_MUS_OBTAIN_TMHM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_TUBA_39                                // tuba c2
@@ -2363,6 +3375,10 @@
 #endif
 
 #if MUX_MUS_LILYCOVE_MUSEUM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_48                              // piano c3
         #define MUX_SMP_SC88PRO_PIANO1_48 TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
@@ -2386,6 +3402,10 @@
 #endif
 
 #if MUX_MUS_ROUTE122 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -2411,6 +3431,10 @@
 #endif
 
 #if MUX_MUS_OCEANIC_MUSEUM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_48                              // piano c3
         #define MUX_SMP_SC88PRO_PIANO1_48 TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
@@ -2440,6 +3464,10 @@
 #endif
 
 #if MUX_MUS_EVOLUTION_INTRO == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_SC88PRO_TIMPANI                                // timpani
@@ -2449,6 +3477,10 @@
 #endif
 
 #if MUX_MUS_EVOLUTION == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_TIMPANI                                // timpani
@@ -2462,6 +3494,10 @@
 #endif
 
 #if MUX_MUS_MOVE_DELETED == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_XYLOPHONE                              // xylophone
         #define MUX_SMP_SC88PRO_XYLOPHONE TRUE
     #undef MUX_GRP_FANFARE
@@ -2469,6 +3505,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_GIRL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -2488,6 +3528,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_MALE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -2511,6 +3555,10 @@
 #endif
 
 #if MUX_MUS_ABANDONED_SHIP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
@@ -2542,6 +3590,10 @@
 #endif
 
 #if MUX_MUS_FORTREE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -2565,6 +3617,10 @@
 #endif
 
 #if MUX_MUS_BIRCH_LAB == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
         #define MUX_SMP_SC88PRO_TAMBOURINE TRUE
     #undef MUX_SMP_SC88PRO_FRETLESS_BASS                          // fretless bass
@@ -2586,6 +3642,10 @@
 #endif
 
 #if MUX_MUS_B_TOWER_RS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -2615,6 +3675,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_SWIMMER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -2638,6 +3702,10 @@
 #endif
 
 #if MUX_MUS_CAVE_OF_ORIGIN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
@@ -2663,6 +3731,10 @@
 #endif
 
 #if MUX_MUS_OBTAIN_BERRY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
         #define MUX_SMP_SC88PRO_PIANO1_60 TRUE
     #undef MUX_SMP_SC88PRO_XYLOPHONE                              // xylophone
@@ -2672,6 +3744,10 @@
 #endif
 
 #if MUX_MUS_AWAKEN_LEGEND == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_SC88PRO_TIMPANI                                // timpani
@@ -2691,6 +3767,10 @@
 #endif
 
 #if MUX_MUS_SLOTS_JACKPOT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -2712,6 +3792,10 @@
 #endif
 
 #if MUX_MUS_SLOTS_WIN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -2731,6 +3815,10 @@
 #endif
 
 #if MUX_MUS_TOO_BAD == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_MUTE_HIGH_CONGA                        // high conga
         #define MUX_SMP_SC88PRO_MUTE_HIGH_CONGA TRUE
     #undef MUX_SMP_SC88PRO_OPEN_LOW_CONGA                         // low conga
@@ -2744,6 +3832,10 @@
 #endif
 
 #if MUX_MUS_ROULETTE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -2759,6 +3851,10 @@
 #endif
 
 #if MUX_MUS_LINK_CONTEST_P1 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -2780,6 +3876,10 @@
 #endif
 
 #if MUX_MUS_LINK_CONTEST_P2 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -2801,6 +3901,10 @@
 #endif
 
 #if MUX_MUS_LINK_CONTEST_P3 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -2822,6 +3926,10 @@
 #endif
 
 #if MUX_MUS_LINK_CONTEST_P4 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -2837,6 +3945,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_RICH == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_48                              // piano c3
         #define MUX_SMP_SC88PRO_PIANO1_48 TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
@@ -2858,6 +3970,10 @@
 #endif
 
 #if MUX_MUS_VERDANTURF == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_48                              // piano c3
         #define MUX_SMP_SC88PRO_PIANO1_48 TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
@@ -2881,6 +3997,10 @@
 #endif
 
 #if MUX_MUS_RUSTBORO == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -2918,6 +4038,10 @@
 #endif
 
 #if MUX_MUS_POKE_CENTER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_72                              // piano c5
         #define MUX_SMP_SC88PRO_PIANO1_72 TRUE
     #undef MUX_SMP_SC88PRO_FRETLESS_BASS                          // fretless bass
@@ -2935,6 +4059,10 @@
 #endif
 
 #if MUX_MUS_ROUTE104 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 6
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -2972,6 +4100,10 @@
 #endif
 
 #if MUX_MUS_ROUTE119 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -3007,6 +4139,10 @@
 #endif
 
 #if MUX_MUS_CYCLING == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
         #define MUX_SMP_SC88PRO_TAMBOURINE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -3048,6 +4184,10 @@
 #endif
 
 #if MUX_MUS_POKE_MART == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -3081,6 +4221,10 @@
 #endif
 
 #if MUX_MUS_LITTLEROOT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
         #define MUX_SMP_SC88PRO_TAMBOURINE TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_72                              // piano c5
@@ -3104,6 +4248,10 @@
 #endif
 
 #if MUX_MUS_MT_CHIMNEY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3143,6 +4291,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_FEMALE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
         #define MUX_SMP_SC88PRO_PIANO1_60 TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_72                              // piano c5
@@ -3164,6 +4316,10 @@
 #endif
 
 #if MUX_MUS_LILYCOVE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_PIZZICATO_STRINGS                      // pizzicato
         #define MUX_SMP_SC88PRO_PIZZICATO_STRINGS TRUE
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
@@ -3187,6 +4343,10 @@
 #endif
 
 #if MUX_MUS_DESERT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3222,6 +4382,10 @@
 #endif
 
 #if MUX_MUS_HELP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3245,6 +4409,10 @@
 #endif
 
 #if MUX_MUS_UNDERWATER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3266,6 +4434,10 @@
 #endif
 
 #if MUX_MUS_VICTORY_TRAINER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3295,6 +4467,10 @@
 #endif
 
 #if MUX_MUS_TITLE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 6
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -3336,6 +4512,10 @@
 #endif
 
 #if MUX_MUS_INTRO == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
@@ -3377,6 +4557,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_MAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3404,6 +4588,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_INTENSE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3427,6 +4615,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_COOL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3450,6 +4642,10 @@
 #endif
 
 #if MUX_MUS_ROUTE113 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3469,6 +4665,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_AQUA == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3494,6 +4694,10 @@
 #endif
 
 #if MUX_MUS_FOLLOW_ME == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_NYLON_STR_GUITAR                       // acoustic guitar
@@ -3507,6 +4711,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_BRENDAN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3538,6 +4746,10 @@
 #endif
 
 #if MUX_MUS_EVER_GRANDE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
         #define MUX_SMP_SC88PRO_TUBULAR_BELL TRUE
     #undef MUX_SMP_SC88PRO_NYLON_STR_GUITAR                       // acoustic guitar
@@ -3553,6 +4765,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_SUSPICIOUS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORGAN2                                 // percussive organ
         #define MUX_SMP_SC88PRO_ORGAN2 TRUE
     #undef MUX_SMP_SC88PRO_PIZZICATO_STRINGS                      // pizzicato
@@ -3570,6 +4786,10 @@
 #endif
 
 #if MUX_MUS_VICTORY_AQUA_MAGMA == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3595,6 +4815,10 @@
 #endif
 
 #if MUX_MUS_CABLE_CAR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_SC88PRO_TRUMPET_72                             // trumpet c5
@@ -3610,6 +4834,10 @@
 #endif
 
 #if MUX_MUS_GAME_CORNER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3655,6 +4883,10 @@
 #endif
 
 #if MUX_MUS_DEWFORD == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3682,6 +4914,10 @@
 #endif
 
 #if MUX_MUS_SAFARI_ZONE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_MUTE_HIGH_CONGA                        // high conga
@@ -3699,6 +4935,10 @@
 #endif
 
 #if MUX_MUS_VICTORY_ROAD == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_TRINITY_CYMBAL_CRASH                           // splash
         #define MUX_SMP_TRINITY_CYMBAL_CRASH TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -3732,6 +4972,10 @@
 #endif
 
 #if MUX_MUS_AQUA_MAGMA_HIDEOUT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3751,6 +4995,10 @@
 #endif
 
 #if MUX_MUS_SAILING == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORGAN2                                 // percussive organ
         #define MUX_SMP_SC88PRO_ORGAN2 TRUE
     #undef MUX_SMP_SC88PRO_NYLON_STR_GUITAR                       // acoustic guitar
@@ -3766,6 +5014,10 @@
 #endif
 
 #if MUX_MUS_MT_PYRE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
@@ -3793,6 +5045,10 @@
 #endif
 
 #if MUX_MUS_SLATEPORT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3822,6 +5078,10 @@
 #endif
 
 #if MUX_MUS_MT_PYRE_EXTERIOR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 6
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3857,6 +5117,10 @@
 #endif
 
 #if MUX_MUS_SCHOOL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_48                              // piano c3
         #define MUX_SMP_SC88PRO_PIANO1_48 TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
@@ -3868,6 +5132,10 @@
 #endif
 
 #if MUX_MUS_HALL_OF_FAME == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
@@ -3897,6 +5165,10 @@
 #endif
 
 #if MUX_MUS_FALLARBOR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_GLOCKENSPIEL                           // glockenspiel
         #define MUX_SMP_SC88PRO_GLOCKENSPIEL TRUE
     #undef MUX_SMP_SC88PRO_NYLON_STR_GUITAR                       // acoustic guitar
@@ -3920,6 +5192,10 @@
 #endif
 
 #if MUX_MUS_SEALED_CHAMBER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
@@ -3945,6 +5221,10 @@
 #endif
 
 #if MUX_MUS_CONTEST_WINNER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -3968,6 +5248,10 @@
 #endif
 
 #if MUX_MUS_CONTEST == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -3995,6 +5279,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_MAGMA == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -4016,6 +5304,10 @@
 #endif
 
 #if MUX_MUS_INTRO_BATTLE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_UNKNOWN_CLOSE_HIHAT                            // close hi-hat
@@ -4053,6 +5345,10 @@
 #endif
 
 #if MUX_MUS_ABNORMAL_WEATHER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -4069,6 +5365,10 @@
 #endif
 
 #if MUX_MUS_SOOTOPOLIS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 3
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 3
+    #endif
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
         #define MUX_SMP_SC88PRO_TAMBOURINE TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
@@ -4090,6 +5390,10 @@
 #endif
 
 #if MUX_MUS_CONTEST_RESULTS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -4103,6 +5407,10 @@
 #endif
 
 #if MUX_MUS_HALL_OF_FAME_ROOM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_SLAP_BASS                              // slap bass
         #define MUX_SMP_SC88PRO_SLAP_BASS TRUE
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
@@ -4120,6 +5428,10 @@
 #endif
 
 #if MUX_MUS_TRICK_HOUSE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_MUTE_HIGH_CONGA                        // high conga
@@ -4159,6 +5471,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_TWINS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 6
+    #endif
     #undef MUX_SMP_SC88PRO_MUTE_HIGH_CONGA                        // high conga
         #define MUX_SMP_SC88PRO_MUTE_HIGH_CONGA TRUE
     #undef MUX_SMP_SC88PRO_OPEN_LOW_CONGA                         // low conga
@@ -4172,6 +5488,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_ELITE_FOUR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -4197,6 +5517,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_HIKER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_72                              // piano c5
@@ -4216,6 +5540,10 @@
 #endif
 
 #if MUX_MUS_CONTEST_LOBBY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_TRUMPET_60                             // trumpet c4
@@ -4233,6 +5561,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_INTERVIEWER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -4252,6 +5584,10 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_CHAMPION == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -4285,6 +5621,10 @@
 #endif
 
 #if MUX_MUS_CREDITS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_TRINITY_CYMBAL_CRASH                           // splash
@@ -4332,6 +5672,10 @@
 #endif
 
 #if MUX_MUS_END == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_NYLON_STR_GUITAR                       // acoustic guitar
         #define MUX_SMP_SC88PRO_NYLON_STR_GUITAR TRUE
     #undef MUX_GRP_END
@@ -4339,6 +5683,10 @@
 #endif
 
 #if MUX_MUS_B_FRONTIER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -4372,6 +5720,10 @@
 #endif
 
 #if MUX_MUS_B_ARENA == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_TAIKO                                  // taiko
         #define MUX_SMP_SC88PRO_TAIKO TRUE
     #undef MUX_SMP_SD90_AMBIENT_TOM                               // tom1
@@ -4395,6 +5747,10 @@
 #endif
 
 #if MUX_MUS_OBTAIN_B_POINTS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_SC88PRO_TIMPANI                                // timpani
@@ -4414,6 +5770,10 @@
 #endif
 
 #if MUX_MUS_REGISTER_MATCH_CALL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
         #define MUX_SMP_SC88PRO_TAMBOURINE TRUE
     #undef MUX_SMP_SD90_COWBELL                                   // cowbell
@@ -4431,6 +5791,10 @@
 #endif
 
 #if MUX_MUS_B_PYRAMID == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -4480,6 +5844,10 @@
 #endif
 
 #if MUX_MUS_B_PYRAMID_TOP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
         #define MUX_SMP_SC88PRO_TUBULAR_BELL TRUE
     #undef MUX_SMP_SC88PRO_HARP                                   // harp
@@ -4493,6 +5861,10 @@
 #endif
 
 #if MUX_MUS_B_PALACE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 6
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -4520,6 +5892,10 @@
 #endif
 
 #if MUX_MUS_RAYQUAZA_APPEARS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_CHURCH_ORGAN3_LOW                      // pipe organ 1
         #define MUX_SMP_SC88PRO_CHURCH_ORGAN3_LOW TRUE
     #undef MUX_SMP_SC88PRO_CHURCH_ORGAN3_HIGH                     // pipe organ 2
@@ -4529,6 +5905,10 @@
 #endif
 
 #if MUX_MUS_B_TOWER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -4560,6 +5940,10 @@
 #endif
 
 #if MUX_MUS_OBTAIN_SYMBOL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_TRINITY_CYMBAL_CRASH                           // splash
@@ -4579,6 +5963,10 @@
 #endif
 
 #if MUX_MUS_B_DOME == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 6
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -4604,6 +5992,10 @@
 #endif
 
 #if MUX_MUS_B_PIKE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_TAIKO                                  // taiko
         #define MUX_SMP_SC88PRO_TAIKO TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -4627,6 +6019,10 @@
 #endif
 
 #if MUX_MUS_B_FACTORY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SC88PRO_TR909_HAND_CLAP                        // hand clap
@@ -4666,6 +6062,10 @@
 #endif
 
 #if MUX_MUS_VS_RAYQUAZA == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
         #define MUX_SMP_SC88PRO_TUBULAR_BELL TRUE
     #undef MUX_SMP_SC88PRO_FINGERED_BASS                          // electric bass
@@ -4693,6 +6093,10 @@
 #endif
 
 #if MUX_MUS_VS_FRONTIER_BRAIN == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -4744,6 +6148,10 @@
 #endif
 
 #if MUX_MUS_VS_MEW == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_OPEN_LOW_CONGA                         // low conga
         #define MUX_SMP_SC88PRO_OPEN_LOW_CONGA TRUE
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
@@ -4775,6 +6183,10 @@
 #endif
 
 #if MUX_MUS_B_DOME_LOBBY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -4792,6 +6204,10 @@
 #endif
 
 #if MUX_MUS_VS_WILD == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
         #define MUX_SMP_SC88PRO_RND_SNARE TRUE
     #undef MUX_SMP_SC88PRO_FINGERED_BASS                          // electric bass
@@ -4821,6 +6237,10 @@
 #endif
 
 #if MUX_MUS_VS_AQUA_MAGMA == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
         #define MUX_SMP_SC88PRO_RND_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -4856,6 +6276,10 @@
 #endif
 
 #if MUX_MUS_VS_TRAINER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
         #define MUX_SMP_SC88PRO_RND_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -4893,6 +6317,10 @@
 #endif
 
 #if MUX_MUS_VS_GYM_LEADER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
         #define MUX_SMP_SC88PRO_RND_SNARE TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
@@ -4926,6 +6354,10 @@
 #endif
 
 #if MUX_MUS_VS_CHAMPION == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
         #define MUX_SMP_SC88PRO_RND_SNARE TRUE
     #undef MUX_SMP_TRINITY_CYMBAL_CRASH                           // splash
@@ -4961,6 +6393,10 @@
 #endif
 
 #if MUX_MUS_VS_REGI == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
         #define MUX_SMP_SC88PRO_RND_SNARE TRUE
     #undef MUX_SMP_UNUSED_SC55_TOM                                // tom
@@ -4986,6 +6422,10 @@
 #endif
 
 #if MUX_MUS_VS_KYOGRE_GROUDON == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
         #define MUX_SMP_SC88PRO_TUBULAR_BELL TRUE
     #undef MUX_SMP_SC88PRO_FINGERED_BASS                          // electric bass
@@ -5013,6 +6453,10 @@
 #endif
 
 #if MUX_MUS_VS_RIVAL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
         #define MUX_SMP_SC88PRO_RND_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -5048,6 +6492,10 @@
 #endif
 
 #if MUX_MUS_VS_ELITE_FOUR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
         #define MUX_SMP_SC88PRO_RND_SNARE TRUE
     #undef MUX_SMP_SC88PRO_TR909_HAND_CLAP                        // hand clap
@@ -5077,6 +6525,10 @@
 #endif
 
 #if MUX_MUS_VS_AQUA_MAGMA_LEADER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
         #define MUX_SMP_SC88PRO_RND_SNARE TRUE
     #undef MUX_SMP_SC88PRO_TR909_HAND_CLAP                        // hand clap
@@ -5106,6 +6558,10 @@
 #endif
 
 #if MUX_MUS_RG_FOLLOW_ME == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
@@ -5121,6 +6577,10 @@
 #endif
 
 #if MUX_MUS_RG_GAME_CORNER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_TRINITY_CYMBAL_CRASH                           // splash
@@ -5142,6 +6602,10 @@
 #endif
 
 #if MUX_MUS_RG_ROCKET_HIDEOUT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -5193,6 +6657,10 @@
 #endif
 
 #if MUX_MUS_RG_GYM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -5216,6 +6684,10 @@
 #endif
 
 #if MUX_MUS_RG_JIGGLYPUFF == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_ACCORDION                              // accordion
         #define MUX_SMP_SC88PRO_ACCORDION TRUE
     #undef MUX_GRP_RG_JIGGLYPUFF
@@ -5223,6 +6695,10 @@
 #endif
 
 #if MUX_MUS_RG_INTRO_FIGHT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 6
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -5250,6 +6726,10 @@
 #endif
 
 #if MUX_MUS_RG_TITLE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
@@ -5281,6 +6761,10 @@
 #endif
 
 #if MUX_MUS_RG_CINNABAR == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -5308,6 +6792,10 @@
 #endif
 
 #if MUX_MUS_RG_LAVENDER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_JINGLE_BELL                            // suzu
         #define MUX_SMP_SC88PRO_JINGLE_BELL TRUE
     #undef MUX_SMP_SC88PRO_TAIKO                                  // taiko
@@ -5340,6 +6828,10 @@
 #endif
 
 #if MUX_MUS_RG_CYCLING == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SD90_OPEN_TRIANGLE                             // triangle
         #define MUX_SMP_SD90_OPEN_TRIANGLE TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_72                              // piano c5
@@ -5367,6 +6859,10 @@
 #endif
 
 #if MUX_MUS_RG_ENCOUNTER_ROCKET == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -5396,6 +6892,10 @@
 #endif
 
 #if MUX_MUS_RG_ENCOUNTER_GIRL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
         #define MUX_SMP_SC88PRO_PIANO1_60 TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_72                              // piano c5
@@ -5415,6 +6915,10 @@
 #endif
 
 #if MUX_MUS_RG_ENCOUNTER_BOY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -5436,6 +6940,10 @@
 #endif
 
 #if MUX_MUS_RG_HALL_OF_FAME == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 6
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -5457,6 +6965,10 @@
 #endif
 
 #if MUX_MUS_RG_VIRIDIAN_FOREST == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SC88PRO_MUTE_HIGH_CONGA                        // high conga
@@ -5480,6 +6992,10 @@
 #endif
 
 #if MUX_MUS_RG_MT_MOON == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_TRINITY_CYMBAL_CRASH                           // splash
         #define MUX_SMP_TRINITY_CYMBAL_CRASH TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -5499,6 +7015,10 @@
 #endif
 
 #if MUX_MUS_RG_POKE_MANSION == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -5524,6 +7044,10 @@
 #endif
 
 #if MUX_MUS_RG_CREDITS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 6
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -5573,6 +7097,10 @@
 #endif
 
 #if MUX_MUS_RG_ROUTE1 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_TR909_HAND_CLAP                        // hand clap
         #define MUX_SMP_SC88PRO_TR909_HAND_CLAP TRUE
     #undef MUX_SMP_STEINWAY_B_PIANO                               // steinway piano
@@ -5584,6 +7112,10 @@
 #endif
 
 #if MUX_MUS_RG_ROUTE24 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -5609,6 +7141,10 @@
 #endif
 
 #if MUX_MUS_RG_ROUTE3 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_TRINITY_CYMBAL_CRASH                           // splash
@@ -5638,6 +7174,10 @@
 #endif
 
 #if MUX_MUS_RG_ROUTE11 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_TRINITY_CYMBAL_CRASH                           // splash
@@ -5671,6 +7211,10 @@
 #endif
 
 #if MUX_MUS_RG_VICTORY_ROAD == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SD90_AMBIENT_TOM                               // tom1
         #define MUX_SMP_SD90_AMBIENT_TOM TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -5698,6 +7242,10 @@
 #endif
 
 #if MUX_MUS_RG_VS_GYM_LEADER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -5749,6 +7297,10 @@
 #endif
 
 #if MUX_MUS_RG_VS_TRAINER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -5798,6 +7350,10 @@
 #endif
 
 #if MUX_MUS_RG_VS_WILD == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_OPEN_LOW_CONGA                         // low conga
         #define MUX_SMP_SC88PRO_OPEN_LOW_CONGA TRUE
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
@@ -5829,6 +7385,10 @@
 #endif
 
 #if MUX_MUS_RG_VS_CHAMPION == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -5882,6 +7442,10 @@
 #endif
 
 #if MUX_MUS_RG_PALLET == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SD90_CLASSICAL_DETUNED_EP1_LOW                 // electric piano c4
         #define MUX_SMP_SD90_CLASSICAL_DETUNED_EP1_LOW TRUE
     #undef MUX_SMP_SD90_CLASSICAL_DETUNED_EP1_HIGH                // electric piano c5
@@ -5897,6 +7461,10 @@
 #endif
 
 #if MUX_MUS_RG_OAK_LAB == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
         #define MUX_SMP_SC88PRO_TUBULAR_BELL TRUE
     #undef MUX_SMP_SC88PRO_NYLON_STR_GUITAR                       // acoustic guitar
@@ -5912,6 +7480,10 @@
 #endif
 
 #if MUX_MUS_RG_OAK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -5947,6 +7519,10 @@
 #endif
 
 #if MUX_MUS_RG_POKE_CENTER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SD90_CLASSICAL_DETUNED_EP1_HIGH                // electric piano c5
         #define MUX_SMP_SD90_CLASSICAL_DETUNED_EP1_HIGH TRUE
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
@@ -5964,6 +7540,10 @@
 #endif
 
 #if MUX_MUS_RG_SS_ANNE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -6009,6 +7589,10 @@
 #endif
 
 #if MUX_MUS_RG_SURF == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SD90_CLASSICAL_DETUNED_EP1_LOW                 // electric piano c4
         #define MUX_SMP_SD90_CLASSICAL_DETUNED_EP1_LOW TRUE
     #undef MUX_SMP_SD90_CLASSICAL_DETUNED_EP1_HIGH                // electric piano c5
@@ -6028,6 +7612,10 @@
 #endif
 
 #if MUX_MUS_RG_POKE_TOWER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_UNUSED_HEART_OF_ASIA_INDIAN_DRUM               // indian drum
         #define MUX_SMP_UNUSED_HEART_OF_ASIA_INDIAN_DRUM TRUE
     #undef MUX_SMP_SC88PRO_OPEN_LOW_CONGA                         // low conga
@@ -6067,6 +7655,10 @@
 #endif
 
 #if MUX_MUS_RG_SILPH == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -6102,6 +7694,10 @@
 #endif
 
 #if MUX_MUS_RG_FUCHSIA == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -6131,6 +7727,10 @@
 #endif
 
 #if MUX_MUS_RG_CELADON == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
         #define MUX_SMP_SC88PRO_TAMBOURINE TRUE
     #undef MUX_SMP_SD90_COWBELL                                   // cowbell
@@ -6158,6 +7758,10 @@
 #endif
 
 #if MUX_MUS_RG_VICTORY_TRAINER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
     #undef MUX_SMP_SC88PRO_RND_SNARE                              // snare
@@ -6187,6 +7791,10 @@
 #endif
 
 #if MUX_MUS_RG_VICTORY_WILD == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
@@ -6210,6 +7818,10 @@
 #endif
 
 #if MUX_MUS_RG_VICTORY_GYM_LEADER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -6241,6 +7853,10 @@
 #endif
 
 #if MUX_MUS_RG_VERMILLION == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 6
+    #endif
     #undef MUX_SMP_SC88PRO_OPEN_LOW_CONGA                         // low conga
         #define MUX_SMP_SC88PRO_OPEN_LOW_CONGA TRUE
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
@@ -6274,6 +7890,10 @@
 #endif
 
 #if MUX_MUS_RG_PEWTER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -6301,6 +7921,10 @@
 #endif
 
 #if MUX_MUS_RG_ENCOUNTER_RIVAL == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_OPEN_LOW_CONGA                         // low conga
         #define MUX_SMP_SC88PRO_OPEN_LOW_CONGA TRUE
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
@@ -6330,6 +7954,10 @@
 #endif
 
 #if MUX_MUS_RG_RIVAL_EXIT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_OPEN_LOW_CONGA                         // low conga
         #define MUX_SMP_SC88PRO_OPEN_LOW_CONGA TRUE
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
@@ -6357,6 +7985,10 @@
 #endif
 
 #if MUX_MUS_RG_DEX_RATING == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
         #define MUX_SMP_SC88PRO_TAMBOURINE TRUE
     #undef MUX_SMP_SC88PRO_JINGLE_BELL                            // suzu
@@ -6370,6 +8002,10 @@
 #endif
 
 #if MUX_MUS_RG_OBTAIN_KEY_ITEM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
         #define MUX_SMP_SC88PRO_TAMBOURINE TRUE
     #undef MUX_SMP_SC88PRO_JINGLE_BELL                            // suzu
@@ -6383,6 +8019,10 @@
 #endif
 
 #if MUX_MUS_RG_CAUGHT_INTRO == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 6
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -6410,6 +8050,10 @@
 #endif
 
 #if MUX_MUS_RG_PHOTO == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_72                              // piano c5
         #define MUX_SMP_SC88PRO_PIANO1_72 TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_84                              // piano c7
@@ -6423,6 +8067,10 @@
 #endif
 
 #if MUX_MUS_RG_GAME_FREAK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_48                              // piano c3
         #define MUX_SMP_SC88PRO_PIANO1_48 TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
@@ -6436,6 +8084,10 @@
 #endif
 
 #if MUX_MUS_RG_CAUGHT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_TAMBOURINE                             // tambourine
@@ -6457,6 +8109,10 @@
 #endif
 
 #if MUX_MUS_RG_NEW_GAME_INSTRUCT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_GRP_RG_NEW_GAME
@@ -6464,6 +8120,10 @@
 #endif
 
 #if MUX_MUS_RG_NEW_GAME_INTRO == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_TIMPANI                                // timpani
@@ -6481,6 +8141,10 @@
 #endif
 
 #if MUX_MUS_RG_NEW_GAME_EXIT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 6
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -6500,6 +8164,10 @@
 #endif
 
 #if MUX_MUS_RG_POKE_JUMP == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_TRINITY_CYMBAL_CRASH                           // splash
@@ -6519,6 +8187,10 @@
 #endif
 
 #if MUX_MUS_RG_UNION_ROOM == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_TRINITY_CYMBAL_CRASH                           // splash
@@ -6538,6 +8210,10 @@
 #endif
 
 #if MUX_MUS_RG_NET_CENTER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SD90_CLASSICAL_DETUNED_EP1_HIGH                // electric piano c5
         #define MUX_SMP_SD90_CLASSICAL_DETUNED_EP1_HIGH TRUE
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
@@ -6555,6 +8231,10 @@
 #endif
 
 #if MUX_MUS_RG_MYSTERY_GIFT == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -6568,6 +8248,10 @@
 #endif
 
 #if MUX_MUS_RG_BERRY_PICK == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
         #define MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH TRUE
     #undef MUX_SMP_TRINITY_CYMBAL_CRASH                           // splash
@@ -6589,6 +8273,10 @@
 #endif
 
 #if MUX_MUS_RG_SEVII_CAVE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_TRINITY_CYMBAL_CRASH                           // splash
         #define MUX_SMP_TRINITY_CYMBAL_CRASH TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -6608,6 +8296,10 @@
 #endif
 
 #if MUX_MUS_RG_TEACHY_TV_SHOW == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
@@ -6623,6 +8315,10 @@
 #endif
 
 #if MUX_MUS_RG_SEVII_ROUTE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 6
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -6658,6 +8354,10 @@
 #endif
 
 #if MUX_MUS_RG_SEVII_DUNGEON == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SC88PRO_MUTE_HIGH_CONGA                        // high conga
@@ -6681,6 +8381,10 @@
 #endif
 
 #if MUX_MUS_RG_SEVII_123 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
@@ -6708,6 +8412,10 @@
 #endif
 
 #if MUX_MUS_RG_SEVII_45 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -6727,6 +8435,10 @@
 #endif
 
 #if MUX_MUS_RG_SEVII_67 == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -6750,6 +8462,10 @@
 #endif
 
 #if MUX_MUS_RG_POKE_FLUTE == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_FLUTE                                  // flute
         #define MUX_SMP_SC88PRO_FLUTE TRUE
     #undef MUX_SMP_SD90_ENHANCED_DELAY_SHAKU                      // bamboo flute
@@ -6759,6 +8475,10 @@
 #endif
 
 #if MUX_MUS_RG_VS_DEOXYS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -6800,6 +8520,10 @@
 #endif
 
 #if MUX_MUS_RG_VS_MEWTWO == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_OPEN_LOW_CONGA                         // low conga
         #define MUX_SMP_SC88PRO_OPEN_LOW_CONGA TRUE
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
@@ -6831,6 +8555,10 @@
 #endif
 
 #if MUX_MUS_RG_VS_LEGEND == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_SC88PRO_OPEN_LOW_CONGA                         // low conga
         #define MUX_SMP_SC88PRO_OPEN_LOW_CONGA TRUE
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
@@ -6864,6 +8592,10 @@
 #endif
 
 #if MUX_MUS_RG_ENCOUNTER_GYM_LEADER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
+    #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
     #undef MUX_SMP_SD90_SOLO_SNARE                                // rimshot
@@ -6885,6 +8617,10 @@
 #endif
 
 #if MUX_MUS_RG_ENCOUNTER_DEOXYS == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_TUBULAR_BELL                           // tubular bells
         #define MUX_SMP_SC88PRO_TUBULAR_BELL TRUE
     #undef MUX_SMP_SD90_SPECIAL_SCREAM_DRIVE                      // harmonics
@@ -6898,6 +8634,10 @@
 #endif
 
 #if MUX_MUS_RG_TRAINER_TOWER == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
     #undef MUX_SMP_SC88PRO_ORCHESTRA_CYMBAL_CRASH                 // cymbal
@@ -6921,6 +8661,10 @@
 #endif
 
 #if MUX_MUS_RG_SLOW_PALLET == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 4
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 4
+    #endif
     #undef MUX_SMP_SD90_CLASSICAL_DETUNED_EP1_LOW                 // electric piano c4
         #define MUX_SMP_SD90_CLASSICAL_DETUNED_EP1_LOW TRUE
     #undef MUX_SMP_SD90_CLASSICAL_DETUNED_EP1_HIGH                // electric piano c5
@@ -6934,6 +8678,10 @@
 #endif
 
 #if MUX_MUS_RG_TEACHY_TV_MENU == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 2
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 2
+    #endif
     #undef MUX_SMP_SC88PRO_PIANO1_48                              // piano c3
         #define MUX_SMP_SC88PRO_PIANO1_48 TRUE
     #undef MUX_SMP_SC88PRO_PIANO1_60                              // piano c4
@@ -6943,10 +8691,19 @@
 #endif
 
 #if MUX_ENABLE_BARD_PHONEMES == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 1
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 1
+    #endif
     #undef MUX_SMP_PHONEMES                                       // all 51 english bard phonemes
         #define MUX_SMP_PHONEMES TRUE
     #undef MUX_GRP_BARD
         #define MUX_GRP_BARD TRUE
+#endif
+
+#if MUX_DEBUG_DIRECTSOUND
+    #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 12
 #endif
 
 #endif // MUX_SAMPLE_DECLARATIONS_H

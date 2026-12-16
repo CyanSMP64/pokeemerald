@@ -1,3 +1,5 @@
+#include "mux_sample_declarations.h"
+#include "config/music_expansion_v3.h"
 	.include "asm/macros.inc"
 	.include "constants/gba_constants.inc"
 	.include "constants/m4a_constants.inc"
@@ -156,7 +158,7 @@ lt_PCM_DMA_BUF_SIZE:      .word PCM_DMA_BUF_SIZE
 	.equ VAR_EXT_NOISE_SHAPE_RIGHT, 0xF      @ [byte] normally unused, used here for noise shaping
 	.equ VAR_DEF_PITCH_FAC, 0x18             @ [word] this value get's multiplied with the samplerate for the inter sample distance
 	.equ VAR_FIRST_CHN, 0x40                 @ [CHN struct] relative offset to channel array
-	.equ VAR_PCM_BUFFER, 0x400
+	.equ VAR_PCM_BUFFER, (VAR_FIRST_CHN + 0x40 * MUX_MAX_DIRECTSOUND_VOICES)
 
 	/* just some more defines */
 	.equ ARM_OP_LEN, 0x4
@@ -188,6 +190,11 @@ SoundMainRAM:
 	ldr r4, [sp, #ARG_PCM_STRUCT]           @ r4 = main work area pointer
 	ldr r0, [r4, #VAR_DEF_PITCH_FAC]        @ r0 = samplingrate pitch factor
 	mov r12, r0
+#if MUX_DEBUG_DIRECTSOUND
+	ldr r1, active_voice_count_init_literal
+	movs r0, #0
+	strb r0, [r1]
+#endif
 	ldrb r0, [r4, #VAR_MAX_CHN]
 	add r4, #VAR_FIRST_CHN                  @ r4 = Base channel Offset (Channel #0)
 
@@ -199,6 +206,11 @@ C_channel_state_loop:
 	movs r0, #0xC7                       @ check if any of the channel status flags is set
 	tst r0, r6                          @ check if none of the flags is set
 	beq C_skip_channel
+#if MUX_DEBUG_DIRECTSOUND
+	movs r0, #SOUND_CHANNEL_SF_STOP
+	tst r0, r6
+	bne C_stop_channel
+#endif
 	movs r7, #1
 	ldr r1, [r4, #o_SoundChannel_mplayInfo]
 	cmp r1, #0
@@ -428,6 +440,10 @@ C_sample_loop_setup_skip:
 	.align 2
 hq_buffer_literal:
 	.word hq_buffer_ptr
+#if MUX_DEBUG_DIRECTSOUND
+active_voice_count_init_literal:
+	.word gNumActiveDirectSoundVoices
+#endif
 
 	.arm
 	.align  2
@@ -983,12 +999,36 @@ C_mixing_epilogue:
 	.thumb_func
 
 C_end_channel_state_loop:
+#if MUX_DEBUG_DIRECTSOUND
+	ldrb r1, [r4, #o_SoundChannel_statusFlags]
+	movs r2, #0xC7
+	tst r1, r2
+	beq C_voice_count_done
+	ldr r1, active_voice_count_literal
+	ldrb r2, [r1]
+	add r2, #1
+	strb r2, [r1]
+	ldr r3, peak_voice_count_literal
+	ldrb r0, [r3]
+	cmp r2, r0
+	bls C_voice_count_done
+	strb r2, [r3]
+C_voice_count_done:
+#endif
 	ldr r0, [sp, #ARG_REMAIN_CHN]
 	sub r0, #1
 	ble C_main_mixer_return
 
 	add r4, #0x40
 	b C_channel_state_loop
+
+#if MUX_DEBUG_DIRECTSOUND
+	.align 2
+active_voice_count_literal:
+	.word gNumActiveDirectSoundVoices
+peak_voice_count_literal:
+	.word gPeakActiveDirectSoundVoices
+#endif
 
 C_main_mixer_return:
 	ldr r3, [sp, #ARG_PCM_STRUCT]

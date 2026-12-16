@@ -1,6 +1,7 @@
 #ifndef GUARD_GBA_M4A_INTERNAL_H
 #define GUARD_GBA_M4A_INTERNAL_H
 
+#include "mux_sample_declarations.h"
 #include "gba/gba.h"
 
 // ASCII encoding of 'Smsh' in reverse
@@ -28,6 +29,7 @@
 #define SOUND_MODE_FREQ_36314   0x000A0000
 #define SOUND_MODE_FREQ_40137   0x000B0000
 #define SOUND_MODE_FREQ_42048   0x000C0000
+#define SOUND_MODE_FREQ_MUX     0x000D0000 // custom rate
 #define SOUND_MODE_FREQ         0x000F0000
 #define SOUND_MODE_FREQ_SHIFT   16
 #define SOUND_MODE_DA_BIT_9     0x00800000
@@ -178,9 +180,9 @@ struct SoundChannel
     u16 xpc;
 };
 
-#define MAX_DIRECTSOUND_CHANNELS 5
+#define MAX_DIRECTSOUND_CHANNELS MUX_MAX_DIRECTSOUND_VOICES
 
-#define PCM_DMA_BUF_SIZE 1584 // size of Direct Sound buffer
+#define PCM_DMA_BUF_SIZE MUX_PCM_DMA_BUF_SIZE // size of Direct Sound buffer
 
 struct MusicPlayerInfo;
 

@@ -105,6 +105,7 @@ const u16 gPcmSamplesPerVBlankTable[] =
     608,
     672,
     704,
+    MUX_SAMPLE_RATE * 16,
 };
 
 const u8 gCgbScaleTable[] =
