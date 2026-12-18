@@ -2,7 +2,7 @@
 #define GUARD_CONFIG_MUSIC_EXPANSION_V3_H
 
 // Debug
-#define MUX_DEBUG_DIRECTSOUND 1
+#define MUX_DEBUG_DIRECTSOUND 0
 
 
 // Other configuration options

@@ -10,26 +10,45 @@
 @ begins. Therefore, the notes naturally map to the key split table without
 @ any extra offset calculation.
 
-keysplit piano, 36
-	split 0, 55
-	split 1, 70
-	split 2, 91
-	split 3, 108
 
-keysplit strings, 36
-	split 0, 69
-	split 1, 81
-	split 2, 108
 
-keysplit trumpet, 36
-	split 0, 66
-	split 1, 84
-	split 2, 108
+@ music expansion note: in order to save space, i made multiple
+@ keysplits share bytes, and rearranged them into octaves for legibility
 
-keysplit tuba, 24
-	split 0, 42
-	split 1, 108
+.set keysplit_41, . - 15	@ rs tuba
+.set keysplit_65, . - 39	@ rs french horn
+	@     C # D # E F # G # A # B
+	.byte       0,0,0,0,0,0,0,0,0
+	.byte 0,0,0,0,0,0,0,0,0,0,0,0
+	.byte 0,0,0,0,0,0,1,1,1,1,1,1
+	.byte 1,1,1,1,1,1,1,1,1,1,1,1
+	.byte 1,1,1,1,1,1,1,1,1,1,1,1
+	.byte 1,1,1,1,1,1,1,1,1,1,1,1
+	.byte 1,1,1
 
-keysplit french_horn, 36
-	split 0, 66
-	split 1, 108
+.set keysplit_68_80, . - 33	@ 12 @ rs strings
+	@     C # D # E F # G # A # B
+	.byte                   0,0,0
+	.byte 0,0,0,0,0,0,0,0,0,0,0,0
+	.byte 0,0,0,0,0,0,0,0,0,0,0,0
+	.byte 0,0,0,0,0,0,0,0,0,1,1,1
+	.byte 1,1,1,1,1,1,1,1,1,2,2,2
+	.byte 2,2,2,2,2,2,2,2,2,2,2,2
+	.byte 2,2,2,2,2,2,2,2,2
+
+.set keysplit_65_83, . - 43	@ 18 @ rs trumpet
+	@     C # D # E F # G # A # B
+	.byte               0,0,0,0,0
+	.byte 0,0,0,0,0,0,0,0,0,0,0,0
+	.byte 0,0,0,0,0,0,1,1,1,1,1,1
+	.byte 1,1,1,1,1,1,1,1,1,1,1,1
+	.byte 2,2,2,2,2,2,2,2,2,2
+
+.set keysplit_54_69_90, . - 36	@ 15|21 @ rs piano
+	@     C # D # E F # G # A # B
+	.byte 0,0,0,0,0,0,0,0,0,0,0,0
+	.byte 0,0,0,0,0,0,0,1,1,1,1,1
+	.byte 1,1,1,1,1,1,1,1,1,1,2,2
+	.byte 2,2,2,2,2,2,2,2,2,2,2,2
+	.byte 2,2,2,2,2,2,2,3,3,3,3,3
+	.byte 3,3,3,3,3,3,3,3,3,3
