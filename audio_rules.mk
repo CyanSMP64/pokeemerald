@@ -1,8 +1,11 @@
 # This file contains rules for making assemblies for most music in the game.
 
 CRY_SUBDIR := sound/direct_sound_samples/cries
-# todo: MUX sample quality configs
-MUX_SAMPLE_SUBDIR := sound/direct_sound_samples/music_expansion_q3
+
+MUX_SAMPLE_QUALITY := $(shell awk '/^#define MUX_SAMPLE_QUALITY[[:space:]]+/ { print $$3 }' include/config/music_expansion_v3.h)
+MUX_SAMPLE_SUBDIR := sound/direct_sound_samples/music_expansion_q$(MUX_SAMPLE_QUALITY)
+MUX_SAMPLE_NAMES := $(shell awk '/^[[:space:]]*MUX_SAMPLE\([[:alnum:]_]+\)/ { line = $$0; sub(/^[[:space:]]*MUX_SAMPLE\(/, "", line); sub(/\).*/, "", line); print line }' sound/direct_sound_data_mux.inc)
+$(DATA_ASM_BUILDDIR)/sound_data.o: $(addprefix $(MUX_SAMPLE_SUBDIR)/,$(addsuffix .bin,$(MUX_SAMPLE_NAMES)))
 
 MID_ASM_DIR := $(MID_SUBDIR)
 CRY_BIN_DIR := $(CRY_SUBDIR)

@@ -552,3 +552,27 @@
 .endif
 
     .include "sound/voicegroups/drumsets/rg_credits.inc"
+
+.if MUX_GRP_DP_BASIC == TRUE
+    .include "sound/voicegroups/music_expansion/dp_basic.inc"
+.endif
+
+.if MUX_GRP_DP_FIELD == TRUE
+    .include "sound/voicegroups/music_expansion/dp_field.inc"
+.endif
+
+.if MUX_GRP_DP_BATTLE == TRUE
+    .include "sound/voicegroups/music_expansion/dp_battle.inc"
+.endif
+
+.if MUX_GRP_DP_DUNGEON == TRUE
+    .include "sound/voicegroups/music_expansion/dp_dungeon.inc"
+.endif
+
+.if MUX_GRP_DP_OPEND == TRUE
+    .include "sound/voicegroups/music_expansion/dp_opend.inc"
+.endif
+
+.if MUX_GRP_DP_DEMO01 == TRUE
+    .include "sound/voicegroups/music_expansion/dp_demo01.inc"
+.endif

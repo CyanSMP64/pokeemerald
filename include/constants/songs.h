@@ -1513,6 +1513,14 @@
     #define PHONEME_ID_NONE             0xFF
 #endif
 
+// Diamond / Pearl / Platinum Music
+#if MUX_MUS_DP_TWINLEAF_TOWN_DAY == TRUE
+    #define MUS_DP_TWINLEAF_TOWN_DAY       530 // SEQ_TOWN01_D
+#endif
+#if MUX_MUS_DP_SANDGEM_TOWN_DAY == TRUE
+    #define MUS_DP_SANDGEM_TOWN_DAY        531 // SEQ_TOWN02_D
+#endif
+
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
 #define MUS_NONE                    0xFFFF

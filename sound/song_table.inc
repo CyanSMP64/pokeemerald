@@ -2502,6 +2502,16 @@ gSongTable::
 	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
 	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
 .endif
+.if MUX_MUS_DP_TWINLEAF_TOWN_DAY == TRUE
+	song mus_dp_twinleaf_town_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_SANDGEM_TOWN_DAY == TRUE
+	song mus_dp_sandgem_town_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
 
 	.align 2
 dummy_song_header:

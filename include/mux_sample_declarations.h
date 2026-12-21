@@ -4059,9 +4059,9 @@
 #endif
 
 #if MUX_MUS_ROUTE104 == TRUE
-    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
         #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 6
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
     #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
@@ -4467,9 +4467,9 @@
 #endif
 
 #if MUX_MUS_TITLE == TRUE
-    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
         #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 6
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
     #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
@@ -5078,9 +5078,9 @@
 #endif
 
 #if MUX_MUS_MT_PYRE_EXTERIOR == TRUE
-    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
         #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 6
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
     #endif
     #undef MUX_SMP_SC88PRO_RND_KICK                               // bass drum
         #define MUX_SMP_SC88PRO_RND_KICK TRUE
@@ -5471,9 +5471,9 @@
 #endif
 
 #if MUX_MUS_ENCOUNTER_TWINS == TRUE
-    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
         #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 6
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
     #endif
     #undef MUX_SMP_SC88PRO_MUTE_HIGH_CONGA                        // high conga
         #define MUX_SMP_SC88PRO_MUTE_HIGH_CONGA TRUE
@@ -5861,9 +5861,9 @@
 #endif
 
 #if MUX_MUS_B_PALACE == TRUE
-    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
         #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 6
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
     #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
@@ -5963,9 +5963,9 @@
 #endif
 
 #if MUX_MUS_B_DOME == TRUE
-    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
         #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 6
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
     #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
@@ -6695,9 +6695,9 @@
 #endif
 
 #if MUX_MUS_RG_INTRO_FIGHT == TRUE
-    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
         #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 6
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
     #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
@@ -6940,9 +6940,9 @@
 #endif
 
 #if MUX_MUS_RG_HALL_OF_FAME == TRUE
-    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
         #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 6
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
     #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
@@ -7044,9 +7044,9 @@
 #endif
 
 #if MUX_MUS_RG_CREDITS == TRUE
-    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
         #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 6
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
     #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
@@ -7853,9 +7853,9 @@
 #endif
 
 #if MUX_MUS_RG_VERMILLION == TRUE
-    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
         #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 6
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
     #endif
     #undef MUX_SMP_SC88PRO_OPEN_LOW_CONGA                         // low conga
         #define MUX_SMP_SC88PRO_OPEN_LOW_CONGA TRUE
@@ -8019,9 +8019,9 @@
 #endif
 
 #if MUX_MUS_RG_CAUGHT_INTRO == TRUE
-    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
         #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 6
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
     #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
@@ -8141,9 +8141,9 @@
 #endif
 
 #if MUX_MUS_RG_NEW_GAME_EXIT == TRUE
-    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
         #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 6
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
     #endif
     #undef MUX_SMP_SC88PRO_ORCHESTRA_SNARE                        // orchestral snare
         #define MUX_SMP_SC88PRO_ORCHESTRA_SNARE TRUE
@@ -8315,9 +8315,9 @@
 #endif
 
 #if MUX_MUS_RG_SEVII_ROUTE == TRUE
-    #if MUX_MAX_DIRECTSOUND_VOICES < 6
+    #if MUX_MAX_DIRECTSOUND_VOICES < 5
         #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 6
+        #define MUX_MAX_DIRECTSOUND_VOICES 5
     #endif
     #undef MUX_SMP_DRUM_AND_PERCUSSION_KICK                       // power kick
         #define MUX_SMP_DRUM_AND_PERCUSSION_KICK TRUE
@@ -8701,9 +8701,133 @@
         #define MUX_GRP_BARD TRUE
 #endif
 
+#if MUX_MUS_DP_TWINLEAF_TOWN_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 9
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 9
+    #endif
+    #undef MUX_SMP_DP_SD90_KICK                                   // sd90 kick
+        #define MUX_SMP_DP_SD90_KICK TRUE
+    #undef MUX_SMP_DP_TOM1                                        // tom1
+        #define MUX_SMP_DP_TOM1 TRUE
+    #undef MUX_SMP_DP_BONGO                                       // bongo
+        #define MUX_SMP_DP_BONGO TRUE
+    #undef MUX_SMP_DP_MUTE_CONGA                                  // mute conga
+        #define MUX_SMP_DP_MUTE_CONGA TRUE
+    #undef MUX_SMP_DP_HIGH_CONGA                                  // high conga
+        #define MUX_SMP_DP_HIGH_CONGA TRUE
+    #undef MUX_SMP_DP_TRIANGLE                                    // triangle
+        #define MUX_SMP_DP_TRIANGLE TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C3                           // steinway piano c3
+        #define MUX_SMP_DP_STEINWAY_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C4                           // steinway piano c4
+        #define MUX_SMP_DP_STEINWAY_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G4                           // steinway piano g4
+        #define MUX_SMP_DP_STEINWAY_PIANO_G4 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO_C4                           // electric piano c4
+        #define MUX_SMP_DP_ELECTRIC_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO_C5                           // electric piano c5
+        #define MUX_SMP_DP_ELECTRIC_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO2_C4                          // electric piano 2 c4
+        #define MUX_SMP_DP_ELECTRIC_PIANO2_C4 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO2_C5                          // electric piano 2 c5
+        #define MUX_SMP_DP_ELECTRIC_PIANO2_C5 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C4                               // vibraphone c4
+        #define MUX_SMP_DP_VIBRAPHONE_C4 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C5                               // vibraphone c5
+        #define MUX_SMP_DP_VIBRAPHONE_C5 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C6                               // vibraphone c6
+        #define MUX_SMP_DP_VIBRAPHONE_C6 TRUE
+    #undef MUX_SMP_DP_MARIMBA_C4                                  // marimba c4
+        #define MUX_SMP_DP_MARIMBA_C4 TRUE
+    #undef MUX_SMP_DP_MARIMBA_C5                                  // marimba c5
+        #define MUX_SMP_DP_MARIMBA_C5 TRUE
+    #undef MUX_SMP_DP_MARIMBA_C6                                  // marimba c6
+        #define MUX_SMP_DP_MARIMBA_C6 TRUE
+    #undef MUX_SMP_DP_TUBULAR_BELL_C5                             // tubular bell c5
+        #define MUX_SMP_DP_TUBULAR_BELL_C5 TRUE
+    #undef MUX_SMP_DP_TUBULAR_BELL_C6                             // tubular bell c6
+        #define MUX_SMP_DP_TUBULAR_BELL_C6 TRUE
+    #undef MUX_SMP_DP_TUBULAR_BELL_C7                             // tubular bell c7
+        #define MUX_SMP_DP_TUBULAR_BELL_C7 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_GS2                              // woody bass g#2
+        #define MUX_SMP_DP_WOODY_BASS_GS2 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_D3                               // woody bass d3
+        #define MUX_SMP_DP_WOODY_BASS_D3 TRUE
+    #undef MUX_SMP_DP_HARP_C4                                     // harp c4
+        #define MUX_SMP_DP_HARP_C4 TRUE
+    #undef MUX_SMP_DP_HARP_C5                                     // harp c5
+        #define MUX_SMP_DP_HARP_C5 TRUE
+    #undef MUX_SMP_DP_HARP_C6                                     // harp c6
+        #define MUX_SMP_DP_HARP_C6 TRUE
+    #undef MUX_SMP_DP_STRINGS_C3                                  // strings c3
+        #define MUX_SMP_DP_STRINGS_C3 TRUE
+    #undef MUX_SMP_DP_STRINGS_C4                                  // strings c4
+        #define MUX_SMP_DP_STRINGS_C4 TRUE
+    #undef MUX_SMP_DP_STRINGS_C5                                  // strings c5
+        #define MUX_SMP_DP_STRINGS_C5 TRUE
+    #undef MUX_SMP_DP_SY77_CLARINET_C4                            // sy77 clarinet c4
+        #define MUX_SMP_DP_SY77_CLARINET_C4 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_SANDGEM_TOWN_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 11
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 11
+    #endif
+    #undef MUX_SMP_DP_SD90_KICK                                   // sd90 kick
+        #define MUX_SMP_DP_SD90_KICK TRUE
+    #undef MUX_SMP_DP_RIM                                         // rim
+        #define MUX_SMP_DP_RIM TRUE
+    #undef MUX_SMP_DP_ORCHESTRAL_SNARE                            // orchestral snare
+        #define MUX_SMP_DP_ORCHESTRAL_SNARE TRUE
+    #undef MUX_SMP_DP_POWER_SNARE                                 // power snare
+        #define MUX_SMP_DP_POWER_SNARE TRUE
+    #undef MUX_SMP_DP_TOM1                                        // tom1
+        #define MUX_SMP_DP_TOM1 TRUE
+    #undef MUX_SMP_DP_CLOSED_HI_HAT1                              // closed hi-hat 1
+        #define MUX_SMP_DP_CLOSED_HI_HAT1 TRUE
+    #undef MUX_SMP_DP_PEDAL_HI_HAT                                // pedal hi-hat
+        #define MUX_SMP_DP_PEDAL_HI_HAT TRUE
+    #undef MUX_SMP_DP_OPEN_HI_HAT                                 // open hi-hat 1
+        #define MUX_SMP_DP_OPEN_HI_HAT TRUE
+    #undef MUX_SMP_DP_RIDE_CYMBAL                                 // ride cymbal
+        #define MUX_SMP_DP_RIDE_CYMBAL TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO2_C5                          // electric piano 2 c5
+        #define MUX_SMP_DP_ELECTRIC_PIANO2_C5 TRUE
+    #undef MUX_SMP_DP_MARIMBA_C4                                  // marimba c4
+        #define MUX_SMP_DP_MARIMBA_C4 TRUE
+    #undef MUX_SMP_DP_MARIMBA_C5                                  // marimba c5
+        #define MUX_SMP_DP_MARIMBA_C5 TRUE
+    #undef MUX_SMP_DP_MARIMBA_C6                                  // marimba c6
+        #define MUX_SMP_DP_MARIMBA_C6 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C3                                   // organ 1 c3
+        #define MUX_SMP_DP_ORGAN1_C3 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C4                                   // organ 1 c4
+        #define MUX_SMP_DP_ORGAN1_C4 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C5                                   // organ 1 c5
+        #define MUX_SMP_DP_ORGAN1_C5 TRUE
+    #undef MUX_SMP_DP_ORGAN5_C4                                   // organ 5 c4
+        #define MUX_SMP_DP_ORGAN5_C4 TRUE
+    #undef MUX_SMP_DP_FRETLESS_BASS_D2                            // fretless bass d2
+        #define MUX_SMP_DP_FRETLESS_BASS_D2 TRUE
+    #undef MUX_SMP_DP_STRINGS_C3                                  // strings c3
+        #define MUX_SMP_DP_STRINGS_C3 TRUE
+    #undef MUX_SMP_DP_STRINGS_C4                                  // strings c4
+        #define MUX_SMP_DP_STRINGS_C4 TRUE
+    #undef MUX_SMP_DP_STRINGS_C5                                  // strings c5
+        #define MUX_SMP_DP_STRINGS_C5 TRUE
+    #undef MUX_SMP_DP_FLUTE_C6                                    // flute c6
+        #define MUX_SMP_DP_FLUTE_C6 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
 #if MUX_DEBUG_DIRECTSOUND
     #undef MUX_MAX_DIRECTSOUND_VOICES
-        #define MUX_MAX_DIRECTSOUND_VOICES 12
+        #define MUX_MAX_DIRECTSOUND_VOICES 15
 #endif
 
 #endif // MUX_SAMPLE_DECLARATIONS_H

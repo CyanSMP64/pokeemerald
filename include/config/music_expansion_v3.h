@@ -5,19 +5,27 @@
 #define MUX_DEBUG_DIRECTSOUND 0
 
 
-// Other configuration options
+// Configuration options
 
-// Sample rate: Playback rate in Hz/955.64
-// For example:
-//    Vanilla Pokémon Emerald uses 14 (13379 Hz)
-//    Pokémon Mystery Dungeon: Red Rescue Team uses 19 (18157 Hz)
-//    DS games use ~34.25 (32728 Hz)
-// Values higher than 49 are not supported, nor are values that are not factors of 17556
-// Choose from: 1, 2, 3, 4, 6, 7, 11, 12, 14, 19, 21, 22, 28, 33, 38, 42, 44
+/* Sample rate: Playback rate in Hz/955.64
+  For example:
+     Vanilla Pokémon Emerald uses 14 (13379 Hz)
+     Pokémon Mystery Dungeon: Red Rescue Team uses 19 (18157 Hz)
+     DS games use ~34.25 (32728 Hz)
+  Values higher than 49 are not supported, nor are values that are not factors of 17556
+  Choose from: 1, 2, 3, 4, 6, 7, 11, 12, 14, 19, 21, 22, 28, 33, 38, 42, 44
+  Higher values provide better audio fidelity at the cost of CPU cycles and IWRAM */
 #define MUX_SAMPLE_RATE 14
 
+/* Sample quality (1-3)
+  3: Most samples remain at their source sample rate. Use this if ROM space is less of a concern for you.
+  2: Many samples have their sample rate reduced, taking care to preserve high ends where prominent
+        (e.g. hi-hats, cymbals). Sample rate is capped at 22050 Hz.
+  1: All samples have their sample rate capped at 13379 Hz. Use this if ROM space is a major concern for you. */
+#define MUX_SAMPLE_QUALITY 2
 
-// Song definitions. By default, songs that go unreferenced in vanilla Pokémon Emerald are disabled.
+
+// Song definitions. By default, songs that go unreferenced in vanilla Pokémon Emerald are set to FALSE.
 
 // Ruby / Sapphire sound effects
 #define MUX_SE_USE_ITEM               TRUE
@@ -508,4 +516,8 @@
 #define MUX_MUS_RG_SLOW_PALLET          FALSE
 #define MUX_MUS_RG_TEACHY_TV_MENU       FALSE
 
+// Diamond / Pearl / Platinum Music
+#define MUX_MUS_DP_TWINLEAF_TOWN_DAY    FALSE
+#define MUX_MUS_DP_SANDGEM_TOWN_DAY     FALSE
+  
 #endif // GUARD_CONFIG_MUSIC_EXPANSION_V3_H

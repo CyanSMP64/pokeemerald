@@ -2659,7 +2659,3 @@ DirectSoundWaveData_sd90_enhanced_delay_shaku::
 	.incbin "sound/direct_sound_samples/sd90_enhanced_delay_shaku.bin"
 .else
 .endif
-
-	.align 2
-DirectSoundSynthData_dummy::
-	camelot_synth_sound 3, 128, 0, 0, 0
