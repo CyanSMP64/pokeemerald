@@ -8825,9 +8825,1169 @@
         #define MUX_GRP_DP_FIELD TRUE
 #endif
 
+#if MUX_MUS_DP_FLOAROMA_TOWN_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 9
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 9
+    #endif
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C3                           // steinway piano c3
+        #define MUX_SMP_DP_STEINWAY_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C4                           // steinway piano c4
+        #define MUX_SMP_DP_STEINWAY_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G4                           // steinway piano g4
+        #define MUX_SMP_DP_STEINWAY_PIANO_G4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C5                           // steinway piano c5
+        #define MUX_SMP_DP_STEINWAY_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_F5                           // steinway piano f5
+        #define MUX_SMP_DP_STEINWAY_PIANO_F5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C6                           // steinway piano c6
+        #define MUX_SMP_DP_STEINWAY_PIANO_C6 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C7                           // steinway piano c7
+        #define MUX_SMP_DP_STEINWAY_PIANO_C7 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO2_C5                          // electric piano 2 c5
+        #define MUX_SMP_DP_ELECTRIC_PIANO2_C5 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_GS2                              // woody bass g#2
+        #define MUX_SMP_DP_WOODY_BASS_GS2 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_D3                               // woody bass d3
+        #define MUX_SMP_DP_WOODY_BASS_D3 TRUE
+    #undef MUX_SMP_DP_PIZZ_G4                                     // pizzicato g4
+        #define MUX_SMP_DP_PIZZ_G4 TRUE
+    #undef MUX_SMP_DP_PIZZ_G5                                     // pizzicato g5
+        #define MUX_SMP_DP_PIZZ_G5 TRUE
+    #undef MUX_SMP_DP_HARP_C4                                     // harp c4
+        #define MUX_SMP_DP_HARP_C4 TRUE
+    #undef MUX_SMP_DP_HARP_C5                                     // harp c5
+        #define MUX_SMP_DP_HARP_C5 TRUE
+    #undef MUX_SMP_DP_STRINGS_C3                                  // strings c3
+        #define MUX_SMP_DP_STRINGS_C3 TRUE
+    #undef MUX_SMP_DP_STRINGS_C4                                  // strings c4
+        #define MUX_SMP_DP_STRINGS_C4 TRUE
+    #undef MUX_SMP_DP_STRINGS_C5                                  // strings c5
+        #define MUX_SMP_DP_STRINGS_C5 TRUE
+    #undef MUX_SMP_DP_SY77_CLARINET_C4                            // sy77 clarinet c4
+        #define MUX_SMP_DP_SY77_CLARINET_C4 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_SOLACEON_TOWN_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 10
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 10
+    #endif
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G2                           // steinway piano g2
+        #define MUX_SMP_DP_STEINWAY_PIANO_G2 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C3                           // steinway piano c3
+        #define MUX_SMP_DP_STEINWAY_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C4                           // steinway piano c4
+        #define MUX_SMP_DP_STEINWAY_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G4                           // steinway piano g4
+        #define MUX_SMP_DP_STEINWAY_PIANO_G4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C5                           // steinway piano c5
+        #define MUX_SMP_DP_STEINWAY_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_F5                           // steinway piano f5
+        #define MUX_SMP_DP_STEINWAY_PIANO_F5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C6                           // steinway piano c6
+        #define MUX_SMP_DP_STEINWAY_PIANO_C6 TRUE
+    #undef MUX_SMP_DP_SD90_KICK                                   // sd90 kick
+        #define MUX_SMP_DP_SD90_KICK TRUE
+    #undef MUX_SMP_DP_ORCHESTRAL_SNARE                            // orchestral snare
+        #define MUX_SMP_DP_ORCHESTRAL_SNARE TRUE
+    #undef MUX_SMP_DP_POWER_SNARE                                 // power snare
+        #define MUX_SMP_DP_POWER_SNARE TRUE
+    #undef MUX_SMP_DP_KICK1                                       // kick 1
+        #define MUX_SMP_DP_KICK1 TRUE
+    #undef MUX_SMP_DP_SNARE2                                      // snare 2
+        #define MUX_SMP_DP_SNARE2 TRUE
+    #undef MUX_SMP_DP_TOM                                         // tom
+        #define MUX_SMP_DP_TOM TRUE
+    #undef MUX_SMP_DP_CLOSED_HI_HAT2                              // closed hi-hat 2
+        #define MUX_SMP_DP_CLOSED_HI_HAT2 TRUE
+    #undef MUX_SMP_DP_PEDAL_HI_HAT                                // pedal hi-hat
+        #define MUX_SMP_DP_PEDAL_HI_HAT TRUE
+    #undef MUX_SMP_DP_OPEN_HI_HAT2                                // open hi-hat 2
+        #define MUX_SMP_DP_OPEN_HI_HAT2 TRUE
+    #undef MUX_SMP_DP_RIDE_CYMBAL                                 // ride cymbal
+        #define MUX_SMP_DP_RIDE_CYMBAL TRUE
+    #undef MUX_SMP_DP_RIDE_BELL                                   // ride bell
+        #define MUX_SMP_DP_RIDE_BELL TRUE
+    #undef MUX_SMP_DP_GLOCKENSPIEL_C7                             // glockenspiel c7
+        #define MUX_SMP_DP_GLOCKENSPIEL_C7 TRUE
+    #undef MUX_SMP_DP_ORGAN4_C5                                   // organ 4 c5
+        #define MUX_SMP_DP_ORGAN4_C5 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_G1                               // woody bass g1
+        #define MUX_SMP_DP_WOODY_BASS_G1 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_GS2                              // woody bass g#2
+        #define MUX_SMP_DP_WOODY_BASS_GS2 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_D3                               // woody bass d3
+        #define MUX_SMP_DP_WOODY_BASS_D3 TRUE
+    #undef MUX_SMP_DP_PIZZ_G4                                     // pizzicato g4
+        #define MUX_SMP_DP_PIZZ_G4 TRUE
+    #undef MUX_SMP_DP_PIZZ_G5                                     // pizzicato g5
+        #define MUX_SMP_DP_PIZZ_G5 TRUE
+    #undef MUX_SMP_DP_HARP_C4                                     // harp c4
+        #define MUX_SMP_DP_HARP_C4 TRUE
+    #undef MUX_SMP_DP_HARP_C5                                     // harp c5
+        #define MUX_SMP_DP_HARP_C5 TRUE
+    #undef MUX_SMP_DP_HARP_C6                                     // harp c6
+        #define MUX_SMP_DP_HARP_C6 TRUE
+    #undef MUX_SMP_DP_STRINGS_C3                                  // strings c3
+        #define MUX_SMP_DP_STRINGS_C3 TRUE
+    #undef MUX_SMP_DP_STRINGS_C4                                  // strings c4
+        #define MUX_SMP_DP_STRINGS_C4 TRUE
+    #undef MUX_SMP_DP_ALTO_SAX_C4                                 // alto sax c4
+        #define MUX_SMP_DP_ALTO_SAX_C4 TRUE
+    #undef MUX_SMP_DP_OBOE_C4                                     // oboe c4
+        #define MUX_SMP_DP_OBOE_C4 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_ROUTE225_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 11
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 11
+    #endif
+    #undef MUX_SMP_DP_SD90_KICK                                   // sd90 kick
+        #define MUX_SMP_DP_SD90_KICK TRUE
+    #undef MUX_SMP_DP_HANDCLAP                                    // hand clap
+        #define MUX_SMP_DP_HANDCLAP TRUE
+    #undef MUX_SMP_DP_POWER_SNARE                                 // power snare
+        #define MUX_SMP_DP_POWER_SNARE TRUE
+    #undef MUX_SMP_DP_TOM1                                        // tom1
+        #define MUX_SMP_DP_TOM1 TRUE
+    #undef MUX_SMP_DP_CLOSED_HI_HAT1                              // closed hi-hat 1
+        #define MUX_SMP_DP_CLOSED_HI_HAT1 TRUE
+    #undef MUX_SMP_DP_PEDAL_HI_HAT                                // pedal hi-hat
+        #define MUX_SMP_DP_PEDAL_HI_HAT TRUE
+    #undef MUX_SMP_DP_CYMBAL                                      // cymbal
+        #define MUX_SMP_DP_CYMBAL TRUE
+    #undef MUX_SMP_DP_CHINA_CYMBAL                                // china cymbal
+        #define MUX_SMP_DP_CHINA_CYMBAL TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C4                           // steinway piano c4
+        #define MUX_SMP_DP_STEINWAY_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G4                           // steinway piano g4
+        #define MUX_SMP_DP_STEINWAY_PIANO_G4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C5                           // steinway piano c5
+        #define MUX_SMP_DP_STEINWAY_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C3                               // midi piano c3
+        #define MUX_SMP_DP_MIDI_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C4                               // midi piano c4
+        #define MUX_SMP_DP_MIDI_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C5                               // midi piano c5
+        #define MUX_SMP_DP_MIDI_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C6                               // midi piano c6
+        #define MUX_SMP_DP_MIDI_PIANO_C6 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C3                                   // organ 1 c3
+        #define MUX_SMP_DP_ORGAN1_C3 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C4                                   // organ 1 c4
+        #define MUX_SMP_DP_ORGAN1_C4 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C5                                   // organ 1 c5
+        #define MUX_SMP_DP_ORGAN1_C5 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C6                                   // organ 1 c6
+        #define MUX_SMP_DP_ORGAN1_C6 TRUE
+    #undef MUX_SMP_DP_ORGAN4_C4                                   // organ 4 c4
+        #define MUX_SMP_DP_ORGAN4_C4 TRUE
+    #undef MUX_SMP_DP_ORGAN4_C5                                   // organ 4 c5
+        #define MUX_SMP_DP_ORGAN4_C5 TRUE
+    #undef MUX_SMP_DP_EURO_SAW_C4                                 // euro saw c4
+        #define MUX_SMP_DP_EURO_SAW_C4 TRUE
+    #undef MUX_SMP_DP_DIST_GUITAR_E2                              // dist guitar e2
+        #define MUX_SMP_DP_DIST_GUITAR_E2 TRUE
+    #undef MUX_SMP_DP_DIST_GUITAR_C3                              // dist guitar c3
+        #define MUX_SMP_DP_DIST_GUITAR_C3 TRUE
+    #undef MUX_SMP_DP_DIST_GUITAR_E4                              // dist guitar e4
+        #define MUX_SMP_DP_DIST_GUITAR_E4 TRUE
+    #undef MUX_SMP_DP_DIST_GUITAR_E5                              // dist guitar e5
+        #define MUX_SMP_DP_DIST_GUITAR_E5 TRUE
+    #undef MUX_SMP_DP_DIST_GUITAR_B5                              // dist guitar b5
+        #define MUX_SMP_DP_DIST_GUITAR_B5 TRUE
+    #undef MUX_SMP_DP_PICK_BASS_E1                                // pick bass e1
+        #define MUX_SMP_DP_PICK_BASS_E1 TRUE
+    #undef MUX_SMP_DP_SLAP_BASS_C2                                // slap bass c2
+        #define MUX_SMP_DP_SLAP_BASS_C2 TRUE
+    #undef MUX_SMP_DP_SYNTH_BASS_C2                               // synth bass c2
+        #define MUX_SMP_DP_SYNTH_BASS_C2 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_VALOR_LAKEFRONT_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 7
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 7
+    #endif
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C3                           // steinway piano c3
+        #define MUX_SMP_DP_STEINWAY_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C4                           // steinway piano c4
+        #define MUX_SMP_DP_STEINWAY_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G4                           // steinway piano g4
+        #define MUX_SMP_DP_STEINWAY_PIANO_G4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C5                           // steinway piano c5
+        #define MUX_SMP_DP_STEINWAY_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_F5                           // steinway piano f5
+        #define MUX_SMP_DP_STEINWAY_PIANO_F5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C6                           // steinway piano c6
+        #define MUX_SMP_DP_STEINWAY_PIANO_C6 TRUE
+    #undef MUX_SMP_DP_MARIMBA_C6                                  // marimba c6
+        #define MUX_SMP_DP_MARIMBA_C6 TRUE
+    #undef MUX_SMP_DP_ACOUSTIC_GUITAR_E3                          // acoustic guitar e3
+        #define MUX_SMP_DP_ACOUSTIC_GUITAR_E3 TRUE
+    #undef MUX_SMP_DP_ACOUSTIC_GUITAR_E4                          // acoustic guitar e4
+        #define MUX_SMP_DP_ACOUSTIC_GUITAR_E4 TRUE
+    #undef MUX_SMP_DP_ACOUSTIC_GUITAR_E5                          // acoustic guitar e5
+        #define MUX_SMP_DP_ACOUSTIC_GUITAR_E5 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_G1                               // woody bass g1
+        #define MUX_SMP_DP_WOODY_BASS_G1 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_GS2                              // woody bass g#2
+        #define MUX_SMP_DP_WOODY_BASS_GS2 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_D3                               // woody bass d3
+        #define MUX_SMP_DP_WOODY_BASS_D3 TRUE
+    #undef MUX_SMP_DP_HARP_C5                                     // harp c5
+        #define MUX_SMP_DP_HARP_C5 TRUE
+    #undef MUX_SMP_DP_HARP_C6                                     // harp c6
+        #define MUX_SMP_DP_HARP_C6 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_JUBILIFE_CITY_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 10
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 10
+    #endif
+    #undef MUX_SMP_DP_SD90_KICK                                   // sd90 kick
+        #define MUX_SMP_DP_SD90_KICK TRUE
+    #undef MUX_SMP_DP_RIM                                         // rim
+        #define MUX_SMP_DP_RIM TRUE
+    #undef MUX_SMP_DP_CLOSED_HI_HAT1                              // closed hi-hat 1
+        #define MUX_SMP_DP_CLOSED_HI_HAT1 TRUE
+    #undef MUX_SMP_DP_PEDAL_HI_HAT                                // pedal hi-hat
+        #define MUX_SMP_DP_PEDAL_HI_HAT TRUE
+    #undef MUX_SMP_DP_OPEN_HI_HAT                                 // open hi-hat 1
+        #define MUX_SMP_DP_OPEN_HI_HAT TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C3                           // steinway piano c3
+        #define MUX_SMP_DP_STEINWAY_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C4                           // steinway piano c4
+        #define MUX_SMP_DP_STEINWAY_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G4                           // steinway piano g4
+        #define MUX_SMP_DP_STEINWAY_PIANO_G4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C5                           // steinway piano c5
+        #define MUX_SMP_DP_STEINWAY_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_F5                           // steinway piano f5
+        #define MUX_SMP_DP_STEINWAY_PIANO_F5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C6                           // steinway piano c6
+        #define MUX_SMP_DP_STEINWAY_PIANO_C6 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO_C5                           // electric piano c5
+        #define MUX_SMP_DP_ELECTRIC_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO2_C4                          // electric piano 2 c4
+        #define MUX_SMP_DP_ELECTRIC_PIANO2_C4 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO2_C5                          // electric piano 2 c5
+        #define MUX_SMP_DP_ELECTRIC_PIANO2_C5 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C3                               // vibraphone c3
+        #define MUX_SMP_DP_VIBRAPHONE_C3 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C4                               // vibraphone c4
+        #define MUX_SMP_DP_VIBRAPHONE_C4 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C5                               // vibraphone c5
+        #define MUX_SMP_DP_VIBRAPHONE_C5 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C5                               // midi piano c5
+        #define MUX_SMP_DP_MIDI_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C6                               // midi piano c6
+        #define MUX_SMP_DP_MIDI_PIANO_C6 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_GS2                              // woody bass g#2
+        #define MUX_SMP_DP_WOODY_BASS_GS2 TRUE
+    #undef MUX_SMP_DP_STINGRAY_BASS_E1                            // stingray bass e1
+        #define MUX_SMP_DP_STINGRAY_BASS_E1 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_CANALAVE_CITY_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 9
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 9
+    #endif
+    #undef MUX_SMP_DP_SD90_KICK                                   // sd90 kick
+        #define MUX_SMP_DP_SD90_KICK TRUE
+    #undef MUX_SMP_DP_RIM                                         // rim
+        #define MUX_SMP_DP_RIM TRUE
+    #undef MUX_SMP_DP_ORCHESTRAL_SNARE                            // orchestral snare
+        #define MUX_SMP_DP_ORCHESTRAL_SNARE TRUE
+    #undef MUX_SMP_DP_TOM1                                        // tom1
+        #define MUX_SMP_DP_TOM1 TRUE
+    #undef MUX_SMP_DP_CLOSED_HI_HAT1                              // closed hi-hat 1
+        #define MUX_SMP_DP_CLOSED_HI_HAT1 TRUE
+    #undef MUX_SMP_DP_OPEN_HI_HAT                                 // open hi-hat 1
+        #define MUX_SMP_DP_OPEN_HI_HAT TRUE
+    #undef MUX_SMP_DP_CYMBAL                                      // cymbal
+        #define MUX_SMP_DP_CYMBAL TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G2                           // steinway piano g2
+        #define MUX_SMP_DP_STEINWAY_PIANO_G2 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C3                           // steinway piano c3
+        #define MUX_SMP_DP_STEINWAY_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C4                           // steinway piano c4
+        #define MUX_SMP_DP_STEINWAY_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G4                           // steinway piano g4
+        #define MUX_SMP_DP_STEINWAY_PIANO_G4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C5                           // steinway piano c5
+        #define MUX_SMP_DP_STEINWAY_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_F5                           // steinway piano f5
+        #define MUX_SMP_DP_STEINWAY_PIANO_F5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C2                           // steinway piano c2
+        #define MUX_SMP_DP_STEINWAY_PIANO_C2 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO2_C5                          // electric piano 2 c5
+        #define MUX_SMP_DP_ELECTRIC_PIANO2_C5 TRUE
+    #undef MUX_SMP_DP_STINGRAY_BASS_E1                            // stingray bass e1
+        #define MUX_SMP_DP_STINGRAY_BASS_E1 TRUE
+    #undef MUX_SMP_DP_HARP_C4                                     // harp c4
+        #define MUX_SMP_DP_HARP_C4 TRUE
+    #undef MUX_SMP_DP_HARP_C5                                     // harp c5
+        #define MUX_SMP_DP_HARP_C5 TRUE
+    #undef MUX_SMP_DP_HARP_C6                                     // harp c6
+        #define MUX_SMP_DP_HARP_C6 TRUE
+    #undef MUX_SMP_DP_HARP_C7                                     // harp c7
+        #define MUX_SMP_DP_HARP_C7 TRUE
+    #undef MUX_SMP_DP_STRINGS_C3                                  // strings c3
+        #define MUX_SMP_DP_STRINGS_C3 TRUE
+    #undef MUX_SMP_DP_STRINGS_C4                                  // strings c4
+        #define MUX_SMP_DP_STRINGS_C4 TRUE
+    #undef MUX_SMP_DP_STRINGS_C5                                  // strings c5
+        #define MUX_SMP_DP_STRINGS_C5 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_OREBURGH_CITY_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 11
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 11
+    #endif
+    #undef MUX_SMP_DP_SD90_KICK                                   // sd90 kick
+        #define MUX_SMP_DP_SD90_KICK TRUE
+    #undef MUX_SMP_DP_RIM                                         // rim
+        #define MUX_SMP_DP_RIM TRUE
+    #undef MUX_SMP_DP_ORCHESTRAL_SNARE                            // orchestral snare
+        #define MUX_SMP_DP_ORCHESTRAL_SNARE TRUE
+    #undef MUX_SMP_DP_POWER_SNARE                                 // power snare
+        #define MUX_SMP_DP_POWER_SNARE TRUE
+    #undef MUX_SMP_DP_PEDAL_HI_HAT                                // pedal hi-hat
+        #define MUX_SMP_DP_PEDAL_HI_HAT TRUE
+    #undef MUX_SMP_DP_WOODBLOCK                                   // woodblock
+        #define MUX_SMP_DP_WOODBLOCK TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO_C4                           // electric piano c4
+        #define MUX_SMP_DP_ELECTRIC_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO_C5                           // electric piano c5
+        #define MUX_SMP_DP_ELECTRIC_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_ACOUSTIC_GUITAR_E3                          // acoustic guitar e3
+        #define MUX_SMP_DP_ACOUSTIC_GUITAR_E3 TRUE
+    #undef MUX_SMP_DP_ACOUSTIC_GUITAR_E4                          // acoustic guitar e4
+        #define MUX_SMP_DP_ACOUSTIC_GUITAR_E4 TRUE
+    #undef MUX_SMP_DP_ACOUSTIC_GUITAR_E5                          // acoustic guitar e5
+        #define MUX_SMP_DP_ACOUSTIC_GUITAR_E5 TRUE
+    #undef MUX_SMP_DP_CLEAN_GUITAR_C3                             // clean guitar c3
+        #define MUX_SMP_DP_CLEAN_GUITAR_C3 TRUE
+    #undef MUX_SMP_DP_CLEAN_GUITAR_C4                             // clean guitar c4
+        #define MUX_SMP_DP_CLEAN_GUITAR_C4 TRUE
+    #undef MUX_SMP_DP_SLAP_BASS_G1                                // slap bass g1
+        #define MUX_SMP_DP_SLAP_BASS_G1 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_ETERNA_CITY_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 11
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 11
+    #endif
+    #undef MUX_SMP_DP_808_SNARE                                   // 808 snare
+        #define MUX_SMP_DP_808_SNARE TRUE
+    #undef MUX_SMP_DP_SD90_KICK                                   // sd90 kick
+        #define MUX_SMP_DP_SD90_KICK TRUE
+    #undef MUX_SMP_DP_POWER_SNARE                                 // power snare
+        #define MUX_SMP_DP_POWER_SNARE TRUE
+    #undef MUX_SMP_DP_CLOSED_HI_HAT1                              // closed hi-hat 1
+        #define MUX_SMP_DP_CLOSED_HI_HAT1 TRUE
+    #undef MUX_SMP_DP_OPEN_HI_HAT                                 // open hi-hat 1
+        #define MUX_SMP_DP_OPEN_HI_HAT TRUE
+    #undef MUX_SMP_DP_CYMBAL                                      // cymbal
+        #define MUX_SMP_DP_CYMBAL TRUE
+    #undef MUX_SMP_DP_WOODBLOCK                                   // woodblock
+        #define MUX_SMP_DP_WOODBLOCK TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G2                           // steinway piano g2
+        #define MUX_SMP_DP_STEINWAY_PIANO_G2 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C3                           // steinway piano c3
+        #define MUX_SMP_DP_STEINWAY_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C4                           // steinway piano c4
+        #define MUX_SMP_DP_STEINWAY_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G4                           // steinway piano g4
+        #define MUX_SMP_DP_STEINWAY_PIANO_G4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C5                           // steinway piano c5
+        #define MUX_SMP_DP_STEINWAY_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_F5                           // steinway piano f5
+        #define MUX_SMP_DP_STEINWAY_PIANO_F5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C2                           // steinway piano c2
+        #define MUX_SMP_DP_STEINWAY_PIANO_C2 TRUE
+    #undef MUX_SMP_DP_HARMONICA_C4                                // harmonica c4
+        #define MUX_SMP_DP_HARMONICA_C4 TRUE
+    #undef MUX_SMP_DP_FRET_NOISE_C4                               // fret noise c4
+        #define MUX_SMP_DP_FRET_NOISE_C4 TRUE
+    #undef MUX_SMP_DP_ACOUSTIC_GUITAR2_C2                         // acoustic guitar 2 c2
+        #define MUX_SMP_DP_ACOUSTIC_GUITAR2_C2 TRUE
+    #undef MUX_SMP_DP_STRINGS_C3                                  // strings c3
+        #define MUX_SMP_DP_STRINGS_C3 TRUE
+    #undef MUX_SMP_DP_STRINGS_C4                                  // strings c4
+        #define MUX_SMP_DP_STRINGS_C4 TRUE
+    #undef MUX_SMP_DP_ALTO_SAX_C4                                 // alto sax c4
+        #define MUX_SMP_DP_ALTO_SAX_C4 TRUE
+    #undef MUX_SMP_DP_RECORDER_C5                                 // recorder c5
+        #define MUX_SMP_DP_RECORDER_C5 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_HEARTHOME_CITY_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 9
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 9
+    #endif
+    #undef MUX_SMP_DP_KICK2                                       // kick 2
+        #define MUX_SMP_DP_KICK2 TRUE
+    #undef MUX_SMP_DP_SD90_KICK                                   // sd90 kick
+        #define MUX_SMP_DP_SD90_KICK TRUE
+    #undef MUX_SMP_DP_RIM                                         // rim
+        #define MUX_SMP_DP_RIM TRUE
+    #undef MUX_SMP_DP_POWER_SNARE                                 // power snare
+        #define MUX_SMP_DP_POWER_SNARE TRUE
+    #undef MUX_SMP_DP_CLOSED_HI_HAT1                              // closed hi-hat 1
+        #define MUX_SMP_DP_CLOSED_HI_HAT1 TRUE
+    #undef MUX_SMP_DP_OPEN_HI_HAT                                 // open hi-hat 1
+        #define MUX_SMP_DP_OPEN_HI_HAT TRUE
+    #undef MUX_SMP_DP_WOODBLOCK                                   // woodblock
+        #define MUX_SMP_DP_WOODBLOCK TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C3                           // steinway piano c3
+        #define MUX_SMP_DP_STEINWAY_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C4                           // steinway piano c4
+        #define MUX_SMP_DP_STEINWAY_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G4                           // steinway piano g4
+        #define MUX_SMP_DP_STEINWAY_PIANO_G4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C5                           // steinway piano c5
+        #define MUX_SMP_DP_STEINWAY_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_F5                           // steinway piano f5
+        #define MUX_SMP_DP_STEINWAY_PIANO_F5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C6                           // steinway piano c6
+        #define MUX_SMP_DP_STEINWAY_PIANO_C6 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C7                           // steinway piano c7
+        #define MUX_SMP_DP_STEINWAY_PIANO_C7 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO_C5                           // electric piano c5
+        #define MUX_SMP_DP_ELECTRIC_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO2_C5                          // electric piano 2 c5
+        #define MUX_SMP_DP_ELECTRIC_PIANO2_C5 TRUE
+    #undef MUX_SMP_DP_MARIMBA_C4                                  // marimba c4
+        #define MUX_SMP_DP_MARIMBA_C4 TRUE
+    #undef MUX_SMP_DP_MARIMBA_C5                                  // marimba c5
+        #define MUX_SMP_DP_MARIMBA_C5 TRUE
+    #undef MUX_SMP_DP_MARIMBA_C6                                  // marimba c6
+        #define MUX_SMP_DP_MARIMBA_C6 TRUE
+    #undef MUX_SMP_DP_XYLOPHONE_C5                                // xylophone c5
+        #define MUX_SMP_DP_XYLOPHONE_C5 TRUE
+    #undef MUX_SMP_DP_XYLOPHONE_C6                                // xylophone c6
+        #define MUX_SMP_DP_XYLOPHONE_C6 TRUE
+    #undef MUX_SMP_DP_ORGAN4_C5                                   // organ 4 c5
+        #define MUX_SMP_DP_ORGAN4_C5 TRUE
+    #undef MUX_SMP_DP_PICK_BASS_E1                                // pick bass e1
+        #define MUX_SMP_DP_PICK_BASS_E1 TRUE
+    #undef MUX_SMP_DP_STRINGS_C3                                  // strings c3
+        #define MUX_SMP_DP_STRINGS_C3 TRUE
+    #undef MUX_SMP_DP_STRINGS_C4                                  // strings c4
+        #define MUX_SMP_DP_STRINGS_C4 TRUE
+    #undef MUX_SMP_DP_FLUTE_C5                                    // flute c5
+        #define MUX_SMP_DP_FLUTE_C5 TRUE
+    #undef MUX_SMP_DP_FLUTE_C6                                    // flute c6
+        #define MUX_SMP_DP_FLUTE_C6 TRUE
+    #undef MUX_SMP_DP_RECORDER_C5                                 // recorder c5
+        #define MUX_SMP_DP_RECORDER_C5 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_VEILSTONE_CITY_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 10
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 10
+    #endif
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G2                           // steinway piano g2
+        #define MUX_SMP_DP_STEINWAY_PIANO_G2 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C3                           // steinway piano c3
+        #define MUX_SMP_DP_STEINWAY_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C4                           // steinway piano c4
+        #define MUX_SMP_DP_STEINWAY_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G4                           // steinway piano g4
+        #define MUX_SMP_DP_STEINWAY_PIANO_G4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C5                           // steinway piano c5
+        #define MUX_SMP_DP_STEINWAY_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_F5                           // steinway piano f5
+        #define MUX_SMP_DP_STEINWAY_PIANO_F5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C2                           // steinway piano c2
+        #define MUX_SMP_DP_STEINWAY_PIANO_C2 TRUE
+    #undef MUX_SMP_DP_SD90_KICK                                   // sd90 kick
+        #define MUX_SMP_DP_SD90_KICK TRUE
+    #undef MUX_SMP_DP_ORCHESTRAL_SNARE                            // orchestral snare
+        #define MUX_SMP_DP_ORCHESTRAL_SNARE TRUE
+    #undef MUX_SMP_DP_POWER_SNARE                                 // power snare
+        #define MUX_SMP_DP_POWER_SNARE TRUE
+    #undef MUX_SMP_DP_KICK1                                       // kick 1
+        #define MUX_SMP_DP_KICK1 TRUE
+    #undef MUX_SMP_DP_SNARE1                                      // snare 1
+        #define MUX_SMP_DP_SNARE1 TRUE
+    #undef MUX_SMP_DP_TOM                                         // tom
+        #define MUX_SMP_DP_TOM TRUE
+    #undef MUX_SMP_DP_CLOSED_HI_HAT2                              // closed hi-hat 2
+        #define MUX_SMP_DP_CLOSED_HI_HAT2 TRUE
+    #undef MUX_SMP_DP_PEDAL_HI_HAT                                // pedal hi-hat
+        #define MUX_SMP_DP_PEDAL_HI_HAT TRUE
+    #undef MUX_SMP_DP_OPEN_HI_HAT2                                // open hi-hat 2
+        #define MUX_SMP_DP_OPEN_HI_HAT2 TRUE
+    #undef MUX_SMP_DP_CYMBAL                                      // cymbal
+        #define MUX_SMP_DP_CYMBAL TRUE
+    #undef MUX_SMP_DP_RIDE_CYMBAL                                 // ride cymbal
+        #define MUX_SMP_DP_RIDE_CYMBAL TRUE
+    #undef MUX_SMP_DP_CHINA_CYMBAL                                // china cymbal
+        #define MUX_SMP_DP_CHINA_CYMBAL TRUE
+    #undef MUX_SMP_DP_RIDE_BELL                                   // ride bell
+        #define MUX_SMP_DP_RIDE_BELL TRUE
+    #undef MUX_SMP_TRINITY_CYMBAL_CRASH                           // splash
+        #define MUX_SMP_TRINITY_CYMBAL_CRASH TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C3                               // vibraphone c3
+        #define MUX_SMP_DP_VIBRAPHONE_C3 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C4                               // vibraphone c4
+        #define MUX_SMP_DP_VIBRAPHONE_C4 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C5                               // vibraphone c5
+        #define MUX_SMP_DP_VIBRAPHONE_C5 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C6                               // vibraphone c6
+        #define MUX_SMP_DP_VIBRAPHONE_C6 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_G1                               // woody bass g1
+        #define MUX_SMP_DP_WOODY_BASS_G1 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_GS2                              // woody bass g#2
+        #define MUX_SMP_DP_WOODY_BASS_GS2 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_D3                               // woody bass d3
+        #define MUX_SMP_DP_WOODY_BASS_D3 TRUE
+    #undef MUX_SMP_DP_TRUMPET_CS4                                 // trumpet c#4
+        #define MUX_SMP_DP_TRUMPET_CS4 TRUE
+    #undef MUX_SMP_DP_TRUMPET_CS5                                 // trumpet c#5
+        #define MUX_SMP_DP_TRUMPET_CS5 TRUE
+    #undef MUX_SMP_DP_TRUMPET_B5                                  // trumpet b5
+        #define MUX_SMP_DP_TRUMPET_B5 TRUE
+    #undef MUX_SMP_DP_ALTO_SAX_C4                                 // alto sax c4
+        #define MUX_SMP_DP_ALTO_SAX_C4 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_SUNYSHORE_CITY_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 11
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 11
+    #endif
+    #undef MUX_SMP_DP_KICK2                                       // kick 2
+        #define MUX_SMP_DP_KICK2 TRUE
+    #undef MUX_SMP_DP_SD90_KICK                                   // sd90 kick
+        #define MUX_SMP_DP_SD90_KICK TRUE
+    #undef MUX_SMP_DP_ORCHESTRAL_SNARE                            // orchestral snare
+        #define MUX_SMP_DP_ORCHESTRAL_SNARE TRUE
+    #undef MUX_SMP_DP_POWER_SNARE                                 // power snare
+        #define MUX_SMP_DP_POWER_SNARE TRUE
+    #undef MUX_SMP_DP_TOM1                                        // tom1
+        #define MUX_SMP_DP_TOM1 TRUE
+    #undef MUX_SMP_DP_CLOSED_HI_HAT1                              // closed hi-hat 1
+        #define MUX_SMP_DP_CLOSED_HI_HAT1 TRUE
+    #undef MUX_SMP_DP_PEDAL_HI_HAT                                // pedal hi-hat
+        #define MUX_SMP_DP_PEDAL_HI_HAT TRUE
+    #undef MUX_SMP_DP_OPEN_HI_HAT                                 // open hi-hat 1
+        #define MUX_SMP_DP_OPEN_HI_HAT TRUE
+    #undef MUX_SMP_DP_CYMBAL                                      // cymbal
+        #define MUX_SMP_DP_CYMBAL TRUE
+    #undef MUX_SMP_DP_TAMBOURINE                                  // tambourine
+        #define MUX_SMP_DP_TAMBOURINE TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO_C5                           // electric piano c5
+        #define MUX_SMP_DP_ELECTRIC_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_CLAVI_C3                                    // clavi c3
+        #define MUX_SMP_DP_CLAVI_C3 TRUE
+    #undef MUX_SMP_DP_CLAVI_C4                                    // clavi c4
+        #define MUX_SMP_DP_CLAVI_C4 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C4                               // vibraphone c4
+        #define MUX_SMP_DP_VIBRAPHONE_C4 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C5                               // vibraphone c5
+        #define MUX_SMP_DP_VIBRAPHONE_C5 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C6                               // vibraphone c6
+        #define MUX_SMP_DP_VIBRAPHONE_C6 TRUE
+    #undef MUX_SMP_DP_TUBULAR_BELL_C5                             // tubular bell c5
+        #define MUX_SMP_DP_TUBULAR_BELL_C5 TRUE
+    #undef MUX_SMP_DP_TUBULAR_BELL_C6                             // tubular bell c6
+        #define MUX_SMP_DP_TUBULAR_BELL_C6 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C3                               // midi piano c3
+        #define MUX_SMP_DP_MIDI_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C4                               // midi piano c4
+        #define MUX_SMP_DP_MIDI_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C5                               // midi piano c5
+        #define MUX_SMP_DP_MIDI_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C6                               // midi piano c6
+        #define MUX_SMP_DP_MIDI_PIANO_C6 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C4                                   // organ 1 c4
+        #define MUX_SMP_DP_ORGAN1_C4 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C5                                   // organ 1 c5
+        #define MUX_SMP_DP_ORGAN1_C5 TRUE
+    #undef MUX_SMP_DP_ORGAN4_C4                                   // organ 4 c4
+        #define MUX_SMP_DP_ORGAN4_C4 TRUE
+    #undef MUX_SMP_DP_ORGAN4_C5                                   // organ 4 c5
+        #define MUX_SMP_DP_ORGAN4_C5 TRUE
+    #undef MUX_SMP_DP_ORGAN5_C4                                   // organ 5 c4
+        #define MUX_SMP_DP_ORGAN5_C4 TRUE
+    #undef MUX_SMP_DP_CLEAN_GUITAR_C3                             // clean guitar c3
+        #define MUX_SMP_DP_CLEAN_GUITAR_C3 TRUE
+    #undef MUX_SMP_DP_CLEAN_GUITAR_C4                             // clean guitar c4
+        #define MUX_SMP_DP_CLEAN_GUITAR_C4 TRUE
+    #undef MUX_SMP_DP_SYNTH_BASS2_C2                              // synth bass 2 c2
+        #define MUX_SMP_DP_SYNTH_BASS2_C2 TRUE
+    #undef MUX_SMP_DP_STRINGS_C3                                  // strings c3
+        #define MUX_SMP_DP_STRINGS_C3 TRUE
+    #undef MUX_SMP_DP_STRINGS_C4                                  // strings c4
+        #define MUX_SMP_DP_STRINGS_C4 TRUE
+    #undef MUX_SMP_DP_STRINGS_C5                                  // strings c5
+        #define MUX_SMP_DP_STRINGS_C5 TRUE
+    #undef MUX_SMP_DP_SD90_TIMPANI_C3                             // sd90 timpani c3
+        #define MUX_SMP_DP_SD90_TIMPANI_C3 TRUE
+    #undef MUX_SMP_DP_SD90_TIMPANI_C4                             // sd90 timpani c4
+        #define MUX_SMP_DP_SD90_TIMPANI_C4 TRUE
+    #undef MUX_SMP_DP_FRENCH_HORN_C3                              // french horn c3
+        #define MUX_SMP_DP_FRENCH_HORN_C3 TRUE
+    #undef MUX_SMP_DP_FRENCH_HORN_C5                              // french horn c5
+        #define MUX_SMP_DP_FRENCH_HORN_C5 TRUE
+    #undef MUX_SMP_DP_SYNTH_BASS_C2                               // synth bass c2
+        #define MUX_SMP_DP_SYNTH_BASS_C2 TRUE
+    #undef MUX_SMP_DP_ALTO_SAX_C4                                 // alto sax c4
+        #define MUX_SMP_DP_ALTO_SAX_C4 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_SNOWPOINT_CITY_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 8
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 8
+    #endif
+    #undef MUX_SMP_DP_TRIANGLE                                    // triangle
+        #define MUX_SMP_DP_TRIANGLE TRUE
+    #undef MUX_SMP_DP_JINGLE_BELL                                 // jingle bell
+        #define MUX_SMP_DP_JINGLE_BELL TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO_C4                           // electric piano c4
+        #define MUX_SMP_DP_ELECTRIC_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO_C5                           // electric piano c5
+        #define MUX_SMP_DP_ELECTRIC_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_GLOCKENSPIEL_C7                             // glockenspiel c7
+        #define MUX_SMP_DP_GLOCKENSPIEL_C7 TRUE
+    #undef MUX_SMP_DP_HARP_C4                                     // harp c4
+        #define MUX_SMP_DP_HARP_C4 TRUE
+    #undef MUX_SMP_DP_HARP_C5                                     // harp c5
+        #define MUX_SMP_DP_HARP_C5 TRUE
+    #undef MUX_SMP_DP_HARP_C6                                     // harp c6
+        #define MUX_SMP_DP_HARP_C6 TRUE
+    #undef MUX_SMP_DP_STRINGS_C2                                  // strings c2
+        #define MUX_SMP_DP_STRINGS_C2 TRUE
+    #undef MUX_SMP_DP_STRINGS_C3                                  // strings c3
+        #define MUX_SMP_DP_STRINGS_C3 TRUE
+    #undef MUX_SMP_DP_STRINGS_C4                                  // strings c4
+        #define MUX_SMP_DP_STRINGS_C4 TRUE
+    #undef MUX_SMP_DP_STRINGS_C5                                  // strings c5
+        #define MUX_SMP_DP_STRINGS_C5 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_POKEMON_LEAGUE_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 9
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 9
+    #endif
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G2                           // steinway piano g2
+        #define MUX_SMP_DP_STEINWAY_PIANO_G2 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C3                           // steinway piano c3
+        #define MUX_SMP_DP_STEINWAY_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C4                           // steinway piano c4
+        #define MUX_SMP_DP_STEINWAY_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G4                           // steinway piano g4
+        #define MUX_SMP_DP_STEINWAY_PIANO_G4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C5                           // steinway piano c5
+        #define MUX_SMP_DP_STEINWAY_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_F5                           // steinway piano f5
+        #define MUX_SMP_DP_STEINWAY_PIANO_F5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C6                           // steinway piano c6
+        #define MUX_SMP_DP_STEINWAY_PIANO_C6 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C7                           // steinway piano c7
+        #define MUX_SMP_DP_STEINWAY_PIANO_C7 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C2                           // steinway piano c2
+        #define MUX_SMP_DP_STEINWAY_PIANO_C2 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
+#if MUX_MUS_DP_FIGHT_AREA_DAY == TRUE
+    #if MUX_MAX_DIRECTSOUND_VOICES < 9
+        #undef MUX_MAX_DIRECTSOUND_VOICES
+        #define MUX_MAX_DIRECTSOUND_VOICES 9
+    #endif
+    #undef MUX_SMP_DP_SD90_KICK                                   // sd90 kick
+        #define MUX_SMP_DP_SD90_KICK TRUE
+    #undef MUX_SMP_DP_RIM                                         // rim
+        #define MUX_SMP_DP_RIM TRUE
+    #undef MUX_SMP_DP_POWER_SNARE                                 // power snare
+        #define MUX_SMP_DP_POWER_SNARE TRUE
+    #undef MUX_SMP_DP_TOM1                                        // tom1
+        #define MUX_SMP_DP_TOM1 TRUE
+    #undef MUX_SMP_DP_PEDAL_HI_HAT                                // pedal hi-hat
+        #define MUX_SMP_DP_PEDAL_HI_HAT TRUE
+    #undef MUX_SMP_DP_OPEN_HI_HAT                                 // open hi-hat 1
+        #define MUX_SMP_DP_OPEN_HI_HAT TRUE
+    #undef MUX_SMP_DP_CYMBAL                                      // cymbal
+        #define MUX_SMP_DP_CYMBAL TRUE
+    #undef MUX_SMP_DP_RIDE_CYMBAL                                 // ride cymbal
+        #define MUX_SMP_DP_RIDE_CYMBAL TRUE
+    #undef MUX_SMP_DP_TAMBOURINE                                  // tambourine
+        #define MUX_SMP_DP_TAMBOURINE TRUE
+    #undef MUX_SMP_DP_TRIANGLE                                    // triangle
+        #define MUX_SMP_DP_TRIANGLE TRUE
+    #undef MUX_SMP_DP_TUBULAR_BELL_C4                             // tubular bell c4
+        #define MUX_SMP_DP_TUBULAR_BELL_C4 TRUE
+    #undef MUX_SMP_DP_TUBULAR_BELL_C5                             // tubular bell c5
+        #define MUX_SMP_DP_TUBULAR_BELL_C5 TRUE
+    #undef MUX_SMP_DP_TUBULAR_BELL_C6                             // tubular bell c6
+        #define MUX_SMP_DP_TUBULAR_BELL_C6 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C3                                   // organ 1 c3
+        #define MUX_SMP_DP_ORGAN1_C3 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C4                                   // organ 1 c4
+        #define MUX_SMP_DP_ORGAN1_C4 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C5                                   // organ 1 c5
+        #define MUX_SMP_DP_ORGAN1_C5 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C6                                   // organ 1 c6
+        #define MUX_SMP_DP_ORGAN1_C6 TRUE
+    #undef MUX_SMP_DP_CLEAN_GUITAR_C3                             // clean guitar c3
+        #define MUX_SMP_DP_CLEAN_GUITAR_C3 TRUE
+    #undef MUX_SMP_DP_CLEAN_GUITAR_C4                             // clean guitar c4
+        #define MUX_SMP_DP_CLEAN_GUITAR_C4 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_G1                               // woody bass g1
+        #define MUX_SMP_DP_WOODY_BASS_G1 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_GS2                              // woody bass g#2
+        #define MUX_SMP_DP_WOODY_BASS_GS2 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_D3                               // woody bass d3
+        #define MUX_SMP_DP_WOODY_BASS_D3 TRUE
+    #undef MUX_SMP_DP_STRINGS_C3                                  // strings c3
+        #define MUX_SMP_DP_STRINGS_C3 TRUE
+    #undef MUX_SMP_DP_STRINGS_C4                                  // strings c4
+        #define MUX_SMP_DP_STRINGS_C4 TRUE
+    #undef MUX_SMP_DP_STRINGS_C5                                  // strings c5
+        #define MUX_SMP_DP_STRINGS_C5 TRUE
+    #undef MUX_SMP_DP_TRUMPET_CS4                                 // trumpet c#4
+        #define MUX_SMP_DP_TRUMPET_CS4 TRUE
+    #undef MUX_SMP_DP_TRUMPET_CS5                                 // trumpet c#5
+        #define MUX_SMP_DP_TRUMPET_CS5 TRUE
+    #undef MUX_SMP_DP_TRUMPET_B5                                  // trumpet b5
+        #define MUX_SMP_DP_TRUMPET_B5 TRUE
+    #undef MUX_SMP_DP_TROMBONE_C4                                 // trombone c4
+        #define MUX_SMP_DP_TROMBONE_C4 TRUE
+    #undef MUX_SMP_DP_TROMBONE_C5                                 // trombone c5
+        #define MUX_SMP_DP_TROMBONE_C5 TRUE
+    #undef MUX_SMP_DP_FRENCH_HORN_C5                              // french horn c5
+        #define MUX_SMP_DP_FRENCH_HORN_C5 TRUE
+    #undef MUX_GRP_DP_FIELD
+        #define MUX_GRP_DP_FIELD TRUE
+#endif
+
 #if MUX_DEBUG_DIRECTSOUND
     #undef MUX_MAX_DIRECTSOUND_VOICES
         #define MUX_MAX_DIRECTSOUND_VOICES 15
+    #undef MUX_SMP_PSG_NOISE_11
+    #define MUX_SMP_PSG_NOISE_11 TRUE
+    #undef MUX_SMP_DP_808_SNARE
+    #define MUX_SMP_DP_808_SNARE TRUE
+    #undef MUX_SMP_DP_ACCORDION_C2
+    #define MUX_SMP_DP_ACCORDION_C2 TRUE
+    #undef MUX_SMP_DP_ACCORDION_C3
+    #define MUX_SMP_DP_ACCORDION_C3 TRUE
+    #undef MUX_SMP_DP_ACCORDION_C4
+    #define MUX_SMP_DP_ACCORDION_C4 TRUE
+    #undef MUX_SMP_DP_ACCORDION_C5
+    #define MUX_SMP_DP_ACCORDION_C5 TRUE
+    #undef MUX_SMP_DP_ACOUSTIC_GUITAR_E2
+    #define MUX_SMP_DP_ACOUSTIC_GUITAR_E2 TRUE
+    #undef MUX_SMP_DP_ACOUSTIC_GUITAR_E3
+    #define MUX_SMP_DP_ACOUSTIC_GUITAR_E3 TRUE
+    #undef MUX_SMP_DP_ACOUSTIC_GUITAR_E4
+    #define MUX_SMP_DP_ACOUSTIC_GUITAR_E4 TRUE
+    #undef MUX_SMP_DP_ACOUSTIC_GUITAR_E5
+    #define MUX_SMP_DP_ACOUSTIC_GUITAR_E5 TRUE
+    #undef MUX_SMP_DP_AFRICA_DRUM
+    #define MUX_SMP_DP_AFRICA_DRUM TRUE
+    #undef MUX_SMP_DP_ALTO_SAX_C4
+    #define MUX_SMP_DP_ALTO_SAX_C4 TRUE
+    #undef MUX_SMP_DP_COMPRESSED_KICK
+    #define MUX_SMP_DP_COMPRESSED_KICK TRUE
+    #undef MUX_SMP_DP_KICK1
+    #define MUX_SMP_DP_KICK1 TRUE
+    #undef MUX_SMP_DP_SD90_KICK
+    #define MUX_SMP_DP_SD90_KICK TRUE
+    #undef MUX_SMP_DP_KICK2
+    #define MUX_SMP_DP_KICK2 TRUE
+    #undef MUX_SMP_DP_BLUES_CHUG_A3
+    #define MUX_SMP_DP_BLUES_CHUG_A3 TRUE
+    #undef MUX_SMP_DP_BONGO
+    #define MUX_SMP_DP_BONGO TRUE
+    #undef MUX_SMP_DP_CABASA
+    #define MUX_SMP_DP_CABASA TRUE
+    #undef MUX_SMP_DP_CASTANET
+    #define MUX_SMP_DP_CASTANET TRUE
+    #undef MUX_SMP_DP_COWBELL
+    #define MUX_SMP_DP_COWBELL TRUE
+    #undef MUX_SMP_DP_CHINA_CYMBAL
+    #define MUX_SMP_DP_CHINA_CYMBAL TRUE
+    #undef MUX_SMP_DP_CLAVI_C2
+    #define MUX_SMP_DP_CLAVI_C2 TRUE
+    #undef MUX_SMP_DP_CLAVI_C3
+    #define MUX_SMP_DP_CLAVI_C3 TRUE
+    #undef MUX_SMP_DP_CLAVI_C4
+    #define MUX_SMP_DP_CLAVI_C4 TRUE
+    #undef MUX_SMP_DP_CLEAN_GUITAR_C2
+    #define MUX_SMP_DP_CLEAN_GUITAR_C2 TRUE
+    #undef MUX_SMP_DP_CLEAN_GUITAR_C3
+    #define MUX_SMP_DP_CLEAN_GUITAR_C3 TRUE
+    #undef MUX_SMP_DP_CLEAN_GUITAR_C4
+    #define MUX_SMP_DP_CLEAN_GUITAR_C4 TRUE
+    #undef MUX_SMP_DP_CLOSED_HI_HAT1
+    #define MUX_SMP_DP_CLOSED_HI_HAT1 TRUE
+    #undef MUX_SMP_DP_CLOSED_HI_HAT2
+    #define MUX_SMP_DP_CLOSED_HI_HAT2 TRUE
+    #undef MUX_SMP_DP_CYMBAL
+    #define MUX_SMP_DP_CYMBAL TRUE
+    #undef MUX_SMP_DP_SD90_DIST_GUITAR_C2
+    #define MUX_SMP_DP_SD90_DIST_GUITAR_C2 TRUE
+    #undef MUX_SMP_DP_SD90_DIST_GUITAR_C3
+    #define MUX_SMP_DP_SD90_DIST_GUITAR_C3 TRUE
+    #undef MUX_SMP_DP_SD90_DIST_GUITAR_C4
+    #define MUX_SMP_DP_SD90_DIST_GUITAR_C4 TRUE
+    #undef MUX_SMP_DP_SD90_DIST_GUITAR_C5
+    #define MUX_SMP_DP_SD90_DIST_GUITAR_C5 TRUE
+    #undef MUX_SMP_DP_DIST_GUITAR_B5
+    #define MUX_SMP_DP_DIST_GUITAR_B5 TRUE
+    #undef MUX_SMP_DP_DIST_GUITAR_C3
+    #define MUX_SMP_DP_DIST_GUITAR_C3 TRUE
+    #undef MUX_SMP_DP_DIST_GUITAR_E2
+    #define MUX_SMP_DP_DIST_GUITAR_E2 TRUE
+    #undef MUX_SMP_DP_DIST_GUITAR_E4
+    #define MUX_SMP_DP_DIST_GUITAR_E4 TRUE
+    #undef MUX_SMP_DP_DIST_GUITAR_E5
+    #define MUX_SMP_DP_DIST_GUITAR_E5 TRUE
+    #undef MUX_SMP_DP_DRAGON_DRUM
+    #define MUX_SMP_DP_DRAGON_DRUM TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO2_C4
+    #define MUX_SMP_DP_ELECTRIC_PIANO2_C4 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO2_C5
+    #define MUX_SMP_DP_ELECTRIC_PIANO2_C5 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO_C4
+    #define MUX_SMP_DP_ELECTRIC_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_ELECTRIC_PIANO_C5
+    #define MUX_SMP_DP_ELECTRIC_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_EXPLOSION
+    #define MUX_SMP_DP_EXPLOSION TRUE
+    #undef MUX_SMP_DP_FRENCH_HORN_C3
+    #define MUX_SMP_DP_FRENCH_HORN_C3 TRUE
+    #undef MUX_SMP_DP_FRENCH_HORN_C5
+    #define MUX_SMP_DP_FRENCH_HORN_C5 TRUE
+    #undef MUX_SMP_DP_FLUTE_C5
+    #define MUX_SMP_DP_FLUTE_C5 TRUE
+    #undef MUX_SMP_DP_FLUTE_C6
+    #define MUX_SMP_DP_FLUTE_C6 TRUE
+    #undef MUX_SMP_DP_FLUTE_C7
+    #define MUX_SMP_DP_FLUTE_C7 TRUE
+    #undef MUX_SMP_DP_FRETLESS_BASS_D2
+    #define MUX_SMP_DP_FRETLESS_BASS_D2 TRUE
+    #undef MUX_SMP_DP_GLOCKENSPIEL_C7
+    #define MUX_SMP_DP_GLOCKENSPIEL_C7 TRUE
+    #undef MUX_SMP_DP_HANDCLAP
+    #define MUX_SMP_DP_HANDCLAP TRUE
+    #undef MUX_SMP_DP_HANDCLAP1
+    #define MUX_SMP_DP_HANDCLAP1 TRUE
+    #undef MUX_SMP_DP_HARMONICA_C4
+    #define MUX_SMP_DP_HARMONICA_C4 TRUE
+    #undef MUX_SMP_DP_HARP_C4
+    #define MUX_SMP_DP_HARP_C4 TRUE
+    #undef MUX_SMP_DP_HARP_C5
+    #define MUX_SMP_DP_HARP_C5 TRUE
+    #undef MUX_SMP_DP_HARP_C6
+    #define MUX_SMP_DP_HARP_C6 TRUE
+    #undef MUX_SMP_DP_HARP_C7
+    #define MUX_SMP_DP_HARP_C7 TRUE
+    #undef MUX_SMP_DP_HIGH_CONGA
+    #define MUX_SMP_DP_HIGH_CONGA TRUE
+    #undef MUX_SMP_DP_INDIAN_PERC
+    #define MUX_SMP_DP_INDIAN_PERC TRUE
+    #undef MUX_SMP_DP_JINGLE_BELL
+    #define MUX_SMP_DP_JINGLE_BELL TRUE
+    #undef MUX_SMP_DP_VIBRASLAP
+    #define MUX_SMP_DP_VIBRASLAP TRUE
+    #undef MUX_SMP_DP_MARIMBA_C4
+    #define MUX_SMP_DP_MARIMBA_C4 TRUE
+    #undef MUX_SMP_DP_MARIMBA_C5
+    #define MUX_SMP_DP_MARIMBA_C5 TRUE
+    #undef MUX_SMP_DP_MARIMBA_C6
+    #define MUX_SMP_DP_MARIMBA_C6 TRUE
+    #undef MUX_SMP_DP_SD90_TIMPANI_C3
+    #define MUX_SMP_DP_SD90_TIMPANI_C3 TRUE
+    #undef MUX_SMP_DP_SD90_TIMPANI_C4
+    #define MUX_SMP_DP_SD90_TIMPANI_C4 TRUE
+    #undef MUX_SMP_DP_MUTE_CONGA
+    #define MUX_SMP_DP_MUTE_CONGA TRUE
+    #undef MUX_SMP_DP_OBOE_C4
+    #define MUX_SMP_DP_OBOE_C4 TRUE
+    #undef MUX_SMP_DP_ORCHESTRA_G4
+    #define MUX_SMP_DP_ORCHESTRA_G4 TRUE
+    #undef MUX_SMP_DP_ORCHESTRAL_SNARE
+    #define MUX_SMP_DP_ORCHESTRAL_SNARE TRUE
+    #undef MUX_SMP_DP_ORCH_HIT_C3
+    #define MUX_SMP_DP_ORCH_HIT_C3 TRUE
+    #undef MUX_SMP_DP_ORCH_LOW_CS3
+    #define MUX_SMP_DP_ORCH_LOW_CS3 TRUE
+    #undef MUX_SMP_DP_ORCH_LOW_BRASS_B3
+    #define MUX_SMP_DP_ORCH_LOW_BRASS_B3 TRUE
+    #undef MUX_SMP_DP_OPEN_HI_HAT
+    #define MUX_SMP_DP_OPEN_HI_HAT TRUE
+    #undef MUX_SMP_DP_OPEN_HI_HAT2
+    #define MUX_SMP_DP_OPEN_HI_HAT2 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C3
+    #define MUX_SMP_DP_ORGAN1_C3 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C4
+    #define MUX_SMP_DP_ORGAN1_C4 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C5
+    #define MUX_SMP_DP_ORGAN1_C5 TRUE
+    #undef MUX_SMP_DP_ORGAN1_C6
+    #define MUX_SMP_DP_ORGAN1_C6 TRUE
+    #undef MUX_SMP_DP_ORGAN4_C4
+    #define MUX_SMP_DP_ORGAN4_C4 TRUE
+    #undef MUX_SMP_DP_ORGAN4_C5
+    #define MUX_SMP_DP_ORGAN4_C5 TRUE
+    #undef MUX_SMP_DP_ORGAN5_C4
+    #define MUX_SMP_DP_ORGAN5_C4 TRUE
+    #undef MUX_SMP_DP_PEDAL_HI_HAT
+    #define MUX_SMP_DP_PEDAL_HI_HAT TRUE
+    #undef MUX_SMP_DP_PIZZ_G4
+    #define MUX_SMP_DP_PIZZ_G4 TRUE
+    #undef MUX_SMP_DP_PIZZ_G5
+    #define MUX_SMP_DP_PIZZ_G5 TRUE
+    #undef MUX_SMP_DP_PICK_BASS_E1
+    #define MUX_SMP_DP_PICK_BASS_E1 TRUE
+    #undef MUX_SMP_DP_POWER_GUITAR_B2
+    #define MUX_SMP_DP_POWER_GUITAR_B2 TRUE
+    #undef MUX_SMP_DP_POWER_GUITAR_E2
+    #define MUX_SMP_DP_POWER_GUITAR_E2 TRUE
+    #undef MUX_SMP_DP_POWER_GUITAR_E3
+    #define MUX_SMP_DP_POWER_GUITAR_E3 TRUE
+    #undef MUX_SMP_DP_POWER_SNARE
+    #define MUX_SMP_DP_POWER_SNARE TRUE
+    #undef MUX_SMP_DP_REVERSE_CYMBAL
+    #define MUX_SMP_DP_REVERSE_CYMBAL TRUE
+    #undef MUX_SMP_DP_RIDE_BELL
+    #define MUX_SMP_DP_RIDE_BELL TRUE
+    #undef MUX_SMP_DP_RIDE_CYMBAL
+    #define MUX_SMP_DP_RIDE_CYMBAL TRUE
+    #undef MUX_SMP_DP_RIM
+    #define MUX_SMP_DP_RIM TRUE
+    #undef MUX_SMP_DP_SHAKER
+    #define MUX_SMP_DP_SHAKER TRUE
+    #undef MUX_SMP_DP_SLAP_BASS_C2
+    #define MUX_SMP_DP_SLAP_BASS_C2 TRUE
+    #undef MUX_SMP_DP_SLAP_BASS_G1
+    #define MUX_SMP_DP_SLAP_BASS_G1 TRUE
+    #undef MUX_SMP_DP_SNARE1
+    #define MUX_SMP_DP_SNARE1 TRUE
+    #undef MUX_SMP_DP_SNARE2
+    #define MUX_SMP_DP_SNARE2 TRUE
+    #undef MUX_SMP_DP_STINGRAY_BASS_E1
+    #define MUX_SMP_DP_STINGRAY_BASS_E1 TRUE
+    #undef MUX_SMP_DP_STRINGS_C2
+    #define MUX_SMP_DP_STRINGS_C2 TRUE
+    #undef MUX_SMP_DP_STRINGS_C3
+    #define MUX_SMP_DP_STRINGS_C3 TRUE
+    #undef MUX_SMP_DP_STRINGS_C4
+    #define MUX_SMP_DP_STRINGS_C4 TRUE
+    #undef MUX_SMP_DP_STRINGS_C5
+    #define MUX_SMP_DP_STRINGS_C5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C1
+    #define MUX_SMP_DP_STEINWAY_PIANO_C1 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C2
+    #define MUX_SMP_DP_STEINWAY_PIANO_C2 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C3
+    #define MUX_SMP_DP_STEINWAY_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C4
+    #define MUX_SMP_DP_STEINWAY_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C5
+    #define MUX_SMP_DP_STEINWAY_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C6
+    #define MUX_SMP_DP_STEINWAY_PIANO_C6 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_C7
+    #define MUX_SMP_DP_STEINWAY_PIANO_C7 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_F5
+    #define MUX_SMP_DP_STEINWAY_PIANO_F5 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G2
+    #define MUX_SMP_DP_STEINWAY_PIANO_G2 TRUE
+    #undef MUX_SMP_DP_STEINWAY_PIANO_G4
+    #define MUX_SMP_DP_STEINWAY_PIANO_G4 TRUE
+    #undef MUX_SMP_DP_SY77_CLARINET_C4
+    #define MUX_SMP_DP_SY77_CLARINET_C4 TRUE
+    #undef MUX_SMP_DP_SYNTH_BASS1_C2
+    #define MUX_SMP_DP_SYNTH_BASS1_C2 TRUE
+    #undef MUX_SMP_DP_SYNTH_BASS2_C2
+    #define MUX_SMP_DP_SYNTH_BASS2_C2 TRUE
+    #undef MUX_SMP_DP_SYNTH_BASS_C2
+    #define MUX_SMP_DP_SYNTH_BASS_C2 TRUE
+    #undef MUX_SMP_DP_TAMBOURINE
+    #define MUX_SMP_DP_TAMBOURINE TRUE
+    #undef MUX_SMP_DP_TIMPANI_AS2
+    #define MUX_SMP_DP_TIMPANI_AS2 TRUE
+    #undef MUX_SMP_DP_TIMPANI_F2
+    #define MUX_SMP_DP_TIMPANI_F2 TRUE
+    #undef MUX_SMP_DP_TOM1
+    #define MUX_SMP_DP_TOM1 TRUE
+    #undef MUX_SMP_DP_TOM
+    #define MUX_SMP_DP_TOM TRUE
+    #undef MUX_SMP_DP_TRUMPET_B5
+    #define MUX_SMP_DP_TRUMPET_B5 TRUE
+    #undef MUX_SMP_DP_TRUMPET_CS4
+    #define MUX_SMP_DP_TRUMPET_CS4 TRUE
+    #undef MUX_SMP_DP_TRUMPET_CS5
+    #define MUX_SMP_DP_TRUMPET_CS5 TRUE
+    #undef MUX_SMP_DP_TRIANGLE
+    #define MUX_SMP_DP_TRIANGLE TRUE
+    #undef MUX_SMP_DP_TROMBONE_C3
+    #define MUX_SMP_DP_TROMBONE_C3 TRUE
+    #undef MUX_SMP_DP_TROMBONE_C4
+    #define MUX_SMP_DP_TROMBONE_C4 TRUE
+    #undef MUX_SMP_DP_TROMBONE_C5
+    #define MUX_SMP_DP_TROMBONE_C5 TRUE
+    #undef MUX_SMP_DP_TUBULAR_BELL_C4
+    #define MUX_SMP_DP_TUBULAR_BELL_C4 TRUE
+    #undef MUX_SMP_DP_TUBULAR_BELL_C5
+    #define MUX_SMP_DP_TUBULAR_BELL_C5 TRUE
+    #undef MUX_SMP_DP_TUBULAR_BELL_C6
+    #define MUX_SMP_DP_TUBULAR_BELL_C6 TRUE
+    #undef MUX_SMP_DP_TUBULAR_BELL_C7
+    #define MUX_SMP_DP_TUBULAR_BELL_C7 TRUE
+    #undef MUX_SMP_DP_TUBA_C2
+    #define MUX_SMP_DP_TUBA_C2 TRUE
+    #undef MUX_SMP_DP_TUBA_C3
+    #define MUX_SMP_DP_TUBA_C3 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C2
+    #define MUX_SMP_DP_VIBRAPHONE_C2 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C3
+    #define MUX_SMP_DP_VIBRAPHONE_C3 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C4
+    #define MUX_SMP_DP_VIBRAPHONE_C4 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C5
+    #define MUX_SMP_DP_VIBRAPHONE_C5 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C6
+    #define MUX_SMP_DP_VIBRAPHONE_C6 TRUE
+    #undef MUX_SMP_DP_VIBRAPHONE_C7
+    #define MUX_SMP_DP_VIBRAPHONE_C7 TRUE
+    #undef MUX_SMP_DP_VIOLIN_C2
+    #define MUX_SMP_DP_VIOLIN_C2 TRUE
+    #undef MUX_SMP_DP_VIOLIN_C4
+    #define MUX_SMP_DP_VIOLIN_C4 TRUE
+    #undef MUX_SMP_DP_VIOLIN_C5
+    #define MUX_SMP_DP_VIOLIN_C5 TRUE
+    #undef MUX_SMP_DP_VIOLIN_C6
+    #define MUX_SMP_DP_VIOLIN_C6 TRUE
+    #undef MUX_SMP_DP_WHISTLE_C6
+    #define MUX_SMP_DP_WHISTLE_C6 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_D3
+    #define MUX_SMP_DP_WOODY_BASS_D3 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_G1
+    #define MUX_SMP_DP_WOODY_BASS_G1 TRUE
+    #undef MUX_SMP_DP_WOODY_BASS_GS2
+    #define MUX_SMP_DP_WOODY_BASS_GS2 TRUE
+    #undef MUX_SMP_DP_WOODBLOCK
+    #define MUX_SMP_DP_WOODBLOCK TRUE
+    #undef MUX_SMP_DP_RECORDER_C5
+    #define MUX_SMP_DP_RECORDER_C5 TRUE
+    #undef MUX_SMP_DP_XYLOPHONE_C3
+    #define MUX_SMP_DP_XYLOPHONE_C3 TRUE
+    #undef MUX_SMP_DP_XYLOPHONE_C4
+    #define MUX_SMP_DP_XYLOPHONE_C4 TRUE
+    #undef MUX_SMP_DP_XYLOPHONE_C5
+    #define MUX_SMP_DP_XYLOPHONE_C5 TRUE
+    #undef MUX_SMP_DP_XYLOPHONE_C6
+    #define MUX_SMP_DP_XYLOPHONE_C6 TRUE
+    #undef MUX_SMP_DP_XYLOPHONE_C7
+    #define MUX_SMP_DP_XYLOPHONE_C7 TRUE
+    #undef MUX_SMP_DP_ACOUSTIC_GUITAR2_C2
+    #define MUX_SMP_DP_ACOUSTIC_GUITAR2_C2 TRUE
+    #undef MUX_SMP_DP_BANJO_C3
+    #define MUX_SMP_DP_BANJO_C3 TRUE
+    #undef MUX_SMP_DP_BANJO_C4
+    #define MUX_SMP_DP_BANJO_C4 TRUE
+    #undef MUX_SMP_DP_EURO_KICK
+    #define MUX_SMP_DP_EURO_KICK TRUE
+    #undef MUX_SMP_DP_EURO_SAW_C4
+    #define MUX_SMP_DP_EURO_SAW_C4 TRUE
+    #undef MUX_SMP_DP_EURO_SNARE
+    #define MUX_SMP_DP_EURO_SNARE TRUE
+    #undef MUX_SMP_DP_FRET_NOISE_C4
+    #define MUX_SMP_DP_FRET_NOISE_C4 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C3
+    #define MUX_SMP_DP_MIDI_PIANO_C3 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C4
+    #define MUX_SMP_DP_MIDI_PIANO_C4 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C5
+    #define MUX_SMP_DP_MIDI_PIANO_C5 TRUE
+    #undef MUX_SMP_DP_MIDI_PIANO_C6
+    #define MUX_SMP_DP_MIDI_PIANO_C6 TRUE
+    #undef MUX_SMP_DP_MAJOR_HIT_C4
+    #define MUX_SMP_DP_MAJOR_HIT_C4 TRUE
+    #undef MUX_SMP_DP_FEMALE_CHOIRS_C5
+    #define MUX_SMP_DP_FEMALE_CHOIRS_C5 TRUE
+    #undef MUX_SMP_DP_MINOR_HIT_C4
+    #define MUX_SMP_DP_MINOR_HIT_C4 TRUE
+    #undef MUX_SMP_DP_MALE_CHOIRS_C4
+    #define MUX_SMP_DP_MALE_CHOIRS_C4 TRUE
+    #undef MUX_SMP_DP_MALE_CHOIRS_C3
+    #define MUX_SMP_DP_MALE_CHOIRS_C3 TRUE
+    #undef MUX_SMP_DP_MT_CORONET_WIND
+    #define MUX_SMP_DP_MT_CORONET_WIND TRUE
+    #undef MUX_SMP_DP_MUSIC_BOX_C2
+    #define MUX_SMP_DP_MUSIC_BOX_C2 TRUE
+    #undef MUX_SMP_DP_MUSIC_BOX_C3
+    #define MUX_SMP_DP_MUSIC_BOX_C3 TRUE
+    #undef MUX_SMP_DP_MUSIC_BOX_C4
+    #define MUX_SMP_DP_MUSIC_BOX_C4 TRUE
+    #undef MUX_SMP_DP_MUSIC_BOX_D4
+    #define MUX_SMP_DP_MUSIC_BOX_D4 TRUE
+    #undef MUX_SMP_DP_MUSIC_BOX_D6
+    #define MUX_SMP_DP_MUSIC_BOX_D6 TRUE
+    #undef MUX_SMP_DP_MUSIC_BOX_G3
+    #define MUX_SMP_DP_MUSIC_BOX_G3 TRUE
+    #undef MUX_SMP_DP_MUSIC_BOX_G4
+    #define MUX_SMP_DP_MUSIC_BOX_G4 TRUE
+    #undef MUX_SMP_DP_MUSIC_BOX_G5
+    #define MUX_SMP_DP_MUSIC_BOX_G5 TRUE
+    #undef MUX_SMP_PSG_12
+    #define MUX_SMP_PSG_12 TRUE
+    #undef MUX_SMP_PSG_25
+    #define MUX_SMP_PSG_25 TRUE
+    #undef MUX_SMP_PSG_37
+    #define MUX_SMP_PSG_37 TRUE
+    #undef MUX_SMP_PSG_50
+    #define MUX_SMP_PSG_50 TRUE
+    #undef MUX_SMP_PSG_62
+    #define MUX_SMP_PSG_62 TRUE
+    #undef MUX_SMP_PSG_75
+    #define MUX_SMP_PSG_75 TRUE
+    #undef MUX_SMP_PSG_87
+    #define MUX_SMP_PSG_87 TRUE
 #endif
 
 #endif // MUX_SAMPLE_DECLARATIONS_H

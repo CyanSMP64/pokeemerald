@@ -2512,6 +2512,76 @@ gSongTable::
 .else
 	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
 .endif
+.if MUX_MUS_DP_FLOAROMA_TOWN_DAY == TRUE
+	song mus_dp_floaroma_town_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_SOLACEON_TOWN_DAY == TRUE
+	song mus_dp_solaceon_town_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE225_DAY == TRUE
+	song mus_dp_route225_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_VALOR_LAKEFRONT_DAY == TRUE
+	song mus_dp_valor_lakefront_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_JUBILIFE_CITY_DAY == TRUE
+	song mus_dp_jubilife_city_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_CANALAVE_CITY_DAY == TRUE
+	song mus_dp_canalave_city_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_OREBURGH_CITY_DAY == TRUE
+	song mus_dp_oreburgh_city_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ETERNA_CITY_DAY == TRUE
+	song mus_dp_eterna_city_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_HEARTHOME_CITY_DAY == TRUE
+	song mus_dp_hearthome_city_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_VEILSTONE_CITY_DAY == TRUE
+	song mus_dp_veilstone_city_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_SUNYSHORE_CITY_DAY == TRUE
+	song mus_dp_sunyshore_city_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_SNOWPOINT_CITY_DAY == TRUE
+	song mus_dp_snowpoint_city_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_POKEMON_LEAGUE_DAY == TRUE
+	song mus_dp_pokemon_league_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_FIGHT_AREA_DAY == TRUE
+	song mus_dp_fight_area_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
 
 	.align 2
 dummy_song_header:

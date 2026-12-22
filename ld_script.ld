@@ -1236,8 +1236,6 @@ SECTIONS {
         sound/songs/midi/ph_nurse_blend.o(.rodata);
         sound/songs/midi/ph_nurse_held.o(.rodata);
         sound/songs/midi/ph_nurse_solo.o(.rodata);
-        sound/songs/midi/mus_dp_twinleaf_town_day.o(.rodata);
-        sound/songs/midi/mus_dp_sandgem_town_day.o(.rodata);
     } > ROM =0
 
     lib_rodata :

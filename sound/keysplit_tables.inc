@@ -115,17 +115,21 @@
 .set keysplit_36_45_53, . - 0	@ 9|8 @ dp music box 2
 	@     C # D # E F # G # A # B
 
-.set keysplit_35_47_59, . - 10	@ 12|12 @ dp accordion
-.set keysplit_45_57_69, . - 20	@ 12|12 @ dp acoustic guitar
-.set keysplit_66_78_90, . - 41	@ 12|12 @ dp tubular bell
-.set keysplit_71_83_95, . - 46	@ 12|12 @ dp harp
+.set keysplit_35_47_59, . - 1	@ 12|12 @ dp accordion
+.set keysplit_45_57_69, . - 11	@ 12|12 @ dp acoustic guitar
+.set keysplit_66_78_90, . - 32	@ 12|12 @ dp tubular bell
+.set keysplit_71_83_95, . - 37	@ 12|12 @ dp harp
 	@     C # D # E F # G # A # B
-	.byte           0,0,0,0,0,0,0
+	.byte                 0,0,0,0
+	.byte 0,0,0,0,0,0,0,0,0,0,0,0
 	.byte 0,0,0,0,0,0,0,0,0,0,0,0
 	.byte 0,0,0,0,0,0,0,1,1,1,1,1
 	.byte 1,1,1,1,1,1,1,2,2,2,2,2
 	.byte 2,2,2,2,2,2,2,3,3,3,3,3
-	.byte 3,3,3,3,3,3,3,3,3
+	.byte 3,3,3,3,3,3,3,3,3,3,3,3
+	.byte 3,3,3,3,3,3,3,3,3,3,3,3
+	.byte 3,3,3,3,3,3,3,3,3,3,3,3
+	.byte 3,3,3,3,3,3
 
 .set keysplit_47_60_72, . - 37	@ 13|12 @ dp sd90 dist guitar
 	@     C # D # E F # G # A # B
