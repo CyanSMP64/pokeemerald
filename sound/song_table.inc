@@ -2502,6 +2502,11 @@ gSongTable::
 	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
 	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
 .endif
+.if MUX_MUS_DP_MYSTERY_ZONE == TRUE
+	song mus_dp_mystery_zone, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
 .if MUX_MUS_DP_TWINLEAF_TOWN_DAY == TRUE
 	song mus_dp_twinleaf_town_day, MUSIC_PLAYER_BGM, 64, 1024
 .else
@@ -2579,6 +2584,61 @@ gSongTable::
 .endif
 .if MUX_MUS_DP_FIGHT_AREA_DAY == TRUE
 	song mus_dp_fight_area_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE201_DAY == TRUE
+	song mus_dp_route201_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE203_DAY == TRUE
+	song mus_dp_route203_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE205_DAY == TRUE
+	song mus_dp_route205_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE206_DAY == TRUE
+	song mus_dp_route206_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE209_DAY == TRUE
+	song mus_dp_route209_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE210_DAY == TRUE
+	song mus_dp_route210_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE216_DAY == TRUE
+	song mus_dp_route216_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE228_DAY == TRUE
+	song mus_dp_route228_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_OPENING == TRUE
+	song mus_dp_opening, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_TV_BROADCAST == TRUE
+	song mus_dp_tv_broadcast, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_TV_BROADCAST_PL == TRUE
+	song mus_dp_tv_broadcast_pl, MUSIC_PLAYER_BGM, 64, 1024
 .else
 	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
 .endif

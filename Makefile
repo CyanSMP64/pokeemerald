@@ -398,7 +398,7 @@ $(OBJ_DIR)/song_data.ld: include/config/music_expansion_v3.h Makefile
 	} > $@
 
 $(OBJ_DIR)/ld_script.ld: ld_script.ld $(OBJ_DIR)/song_data.ld
-	awk '/sound\/songs\/midi\/mus_dummy\.o\(\.rodata\)/ { print; print "        INCLUDE \"song_data.ld\";"; in_songs = 1; next } /sound\/songs\/midi\/ph_nurse_solo\.o\(\.rodata\)/ { in_songs = 0; next } !in_songs { print }' $< > $@
+	cp $< $@
 
 $(ELF): $(LD_SCRIPT) $(LD_SCRIPT_DEPS) $(OBJS) libagbsyscall
 	@cd $(OBJ_DIR) && $(LD) $(LDFLAGS) -T ../../$< --print-memory-usage -o ../../$@ $(OBJS_REL) $(LIB) | grep -v '^ *_'
