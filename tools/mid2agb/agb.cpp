@@ -18,6 +18,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstdarg>
@@ -26,18 +27,13 @@
 #include "agb.h"
 #include "main.h"
 #include "midi.h"
+#include "pattern.h"
 #include "tables.h"
 
 int g_agbTrack;
 
-static std::string s_lastOpName;
+static std::vector<Track> s_tracks;
 static int s_blockNum;
-static bool s_keepLastOpName;
-static int s_lastNote;
-static int s_lastVelocity;
-static bool s_noteChanged;
-static bool s_velocityChanged;
-static bool s_inPattern;
 static int s_extendedCommand;
 static int s_memaccOp;
 static int s_memaccParam1;
@@ -59,8 +55,40 @@ static int s_lastPitchBendValue;
 static int s_lastVoiceValue;
 
 void PrintWait(int wait);
-void PrintByte(const char *format, ...);
 void PrintOp(int wait, std::string name, const char *format, ...);
+
+static std::string FormatString(const char *format, std::va_list args)
+{
+    char buffer[256];
+    std::vsnprintf(buffer, sizeof(buffer), format, args);
+    return buffer;
+}
+
+static std::string Format(const char *format, ...)
+{
+    std::va_list args;
+    va_start(args, format);
+    std::string result = FormatString(format, args);
+    va_end(args);
+    return result;
+}
+
+static void AddInstruction(InstructionType type, const std::string& name)
+{
+    Instruction inst;
+    inst.type = type;
+    inst.name = name;
+    s_tracks.back().push_back(inst);
+}
+
+static void AddCommand(const std::string& name, const std::string& args, bool runningStatus)
+{
+    AddInstruction(InstructionType::Command, name);
+    Instruction& inst = s_tracks.back().back();
+    inst.args[0] = args;
+    inst.argSize = 1 + std::count(args.begin(), args.end(), ',');
+    inst.runningStatus = runningStatus;
+}
 
 static void EmitPortIfChanged(int wait, int value)
 {
@@ -117,69 +145,39 @@ void PrintAgbHeader()
 
 void ResetTrackVars()
 {
-    s_lastVelocity = -1;
-    s_lastNote = -1;
-    s_velocityChanged = false;
-    s_noteChanged = false;
-    s_keepLastOpName = false;
-    s_lastOpName = "";
-    s_inPattern = false;
     InvalidateDedupeState();
 }
 
 void PrintWait(int wait)
 {
     if (wait > 0)
-    {
-        std::fprintf(g_outputFile, "\t.byte\tW%02d\n", wait);
-        s_velocityChanged = true;
-        s_noteChanged = true;
-        s_keepLastOpName = true;
-    }
+        AddInstruction(InstructionType::Wait, Format("W%02d", wait));
 }
 
 void PrintOp(int wait, std::string name, const char *format, ...)
 {
     std::va_list args;
     va_start(args, format);
-    std::fprintf(g_outputFile, "\t.byte\t\t");
-
-    if (format != nullptr)
-    {
-        if (!g_compressionEnabled || s_lastOpName != name)
-        {
-            std::fprintf(g_outputFile, "%s, ", name.c_str());
-            s_lastOpName = name;
-        }
-        else
-        {
-            std::fprintf(g_outputFile, "        ");
-        }
-        std::vfprintf(g_outputFile, format, args);
-    }
-    else
-    {
-        std::fputs(name.c_str(), g_outputFile);
-        s_lastOpName = name;
-    }
-
-    std::fprintf(g_outputFile, "\n");
-
+    AddCommand(name, FormatString(format, args), true);
     va_end(args);
 
     PrintWait(wait);
 }
 
-void PrintByte(const char *format, ...)
+// for commands which don't support running status
+static void PrintSystemOp(const std::string& name, const char *format, ...)
 {
     std::va_list args;
     va_start(args, format);
-    std::fprintf(g_outputFile, "\t.byte\t");
-    std::vfprintf(g_outputFile, format, args);
-    std::fprintf(g_outputFile, "\n");
-    s_velocityChanged = true;
-    s_noteChanged = true;
-    s_keepLastOpName = true;
+    AddCommand(name, FormatString(format, args), false);
+    va_end(args);
+}
+
+static void PrintBarrier(const char *format, ...)
+{
+    std::va_list args;
+    va_start(args, format);
+    AddInstruction(InstructionType::Barrier, "\t.byte\t" + FormatString(format, args));
     va_end(args);
 }
 
@@ -187,16 +185,20 @@ void PrintWord(const char *format, ...)
 {
     std::va_list args;
     va_start(args, format);
-    std::fprintf(g_outputFile, "\t .word\t");
-    std::vfprintf(g_outputFile, format, args);
-    std::fprintf(g_outputFile, "\n");
+    AddInstruction(InstructionType::Barrier, "\t .word\t" + FormatString(format, args));
     va_end(args);
+}
+
+static std::string FormatNote(int note)
+{
+    if (note >= 24)
+        return Format(g_noteTable[note % 12], note / 12 - 2);
+    else
+        return Format(g_minusNoteTable[note % 12], note / -12 + 2);
 }
 
 void PrintNote(const Event& event)
 {
-    int note = event.note;
-    int velocity = event.param1; 
     int duration = -1;
 
     if (event.param2 != -1)
@@ -207,96 +209,30 @@ void PrintNote(const Event& event)
     if (g_exactGateTime && duration != -1)
         gateTimeParam = event.param2 - duration;
 
-    char gtpBuf[16];
+    AddInstruction(InstructionType::Note,
+        duration == -1 ? std::string("TIE   ") : Format("N%02u   ", duration));
+
+    Instruction& inst = s_tracks.back().back();
+    inst.args[0] = FormatNote(event.note);
+    inst.args[1] = Format("v%03u", event.param1);
 
     if (gateTimeParam > 0)
-        std::snprintf(gtpBuf, sizeof(gtpBuf), ", gtp%u", gateTimeParam);
-    else
-        gtpBuf[0] = 0;
+        inst.args[2] = Format("gtp%u", gateTimeParam);
 
-    char opName[16];
-
-    if (duration == -1)
-        std::strcpy(opName, "TIE   ");
-    else
-        std::snprintf(opName, sizeof(opName), "N%02u   ", duration);
-
-    bool noteChanged = true;
-    bool velocityChanged = true;
-
-    if (g_compressionEnabled)
-    {
-        noteChanged = (note != s_lastNote);
-        velocityChanged = (velocity != s_lastVelocity);
-    }
-
-    if (s_keepLastOpName)
-        s_keepLastOpName = false;
-    else
-        s_lastOpName = "";
-
-    if (noteChanged || velocityChanged || (gateTimeParam > 0))
-    {
-        s_lastNote = note;
-
-        char noteBuf[16];
-
-        if (note >= 24)
-            std::snprintf(noteBuf, sizeof(noteBuf), g_noteTable[note % 12], note / 12 - 2);
-        else
-            std::snprintf(noteBuf, sizeof(noteBuf), g_minusNoteTable[note % 12], note / -12 + 2);
-
-        char velocityBuf[16];
-
-        if (velocityChanged || (gateTimeParam > 0))
-        {
-            s_lastVelocity = velocity;
-            std::snprintf(velocityBuf, sizeof(velocityBuf), ", v%03u", velocity);
-        }
-        else
-        {
-            velocityBuf[0] = 0;
-        }
-
-        PrintOp(event.time, opName, "%s%s%s", noteBuf, velocityBuf, gtpBuf);
-    }
-    else
-    {
-        PrintOp(event.time, opName, 0);
-    }
-
-    s_noteChanged = noteChanged;
-    s_velocityChanged = velocityChanged;
+    PrintWait(event.time);
 }
 
 void PrintEndOfTieOp(const Event& event)
 {
-    int note = event.note;
-    bool noteChanged = (note != s_lastNote);
-
-    if (!noteChanged || !s_noteChanged)
-        s_lastOpName = "";
-
-    if (!noteChanged && g_compressionEnabled)
-    {
-        PrintOp(event.time, "EOT   ", nullptr);
-    }
-    else
-    {
-        s_lastNote = note;
-        if (note >= 24)
-            PrintOp(event.time, "EOT   ", g_noteTable[note % 12], note / 12 - 2);
-        else
-            PrintOp(event.time, "EOT   ", g_minusNoteTable[note % 12], note / -12 + 2);
-    }
-
-    s_noteChanged = noteChanged;
+    AddInstruction(InstructionType::EndOfTie, "EOT   ");
+    s_tracks.back().back().args[0] = FormatNote(event.note);
+    PrintWait(event.time);
 }
 
 void PrintSeqLoopLabel(const Event& event)
 {
     s_blockNum = event.param1 + 1;
-    std::fprintf(g_outputFile, "%s_%u_B%u:\n", g_asmLabel.c_str(), g_agbTrack, s_blockNum);
+    AddInstruction(InstructionType::Label, Format("%s_%u_B%u:", g_asmLabel.c_str(), g_agbTrack, s_blockNum));
     PrintWait(event.time);
     ResetTrackVars();
 }
@@ -306,69 +242,69 @@ void PrintMemAcc(const Event& event)
     switch (s_memaccOp)
     {
     case 0x00:
-        PrintByte("MEMACC, mem_set, 0x%02X, %u", s_memaccParam1, event.param2);
+        PrintSystemOp("MEMACC", "mem_set, 0x%02X, %u", s_memaccParam1, event.param2);
         break;
     case 0x01:
-        PrintByte("MEMACC, mem_add, 0x%02X, %u", s_memaccParam1, event.param2);
+        PrintSystemOp("MEMACC", "mem_add, 0x%02X, %u", s_memaccParam1, event.param2);
         break;
     case 0x02:
-        PrintByte("MEMACC, mem_sub, 0x%02X, %u", s_memaccParam1, event.param2);
+        PrintSystemOp("MEMACC", "mem_sub, 0x%02X, %u", s_memaccParam1, event.param2);
         break;
     case 0x03:
-        PrintByte("MEMACC, mem_mem_set, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
+        PrintSystemOp("MEMACC", "mem_mem_set, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
         break;
     case 0x04:
-        PrintByte("MEMACC, mem_mem_add, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
+        PrintSystemOp("MEMACC", "mem_mem_add, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
         break;
     case 0x05:
-        PrintByte("MEMACC, mem_mem_sub, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
+        PrintSystemOp("MEMACC", "mem_mem_sub, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
         break;
     case 0x06:
-        PrintByte("MEMACC, mem_beq, 0x%02X, %u", s_memaccParam1, event.param2);
+        PrintBarrier("MEMACC, mem_beq, 0x%02X, %u", s_memaccParam1, event.param2);
         PrintWord("%s_%u_L%u", g_asmLabel.c_str(), g_agbTrack, s_memaccParam2);
         break;
     case 0x07:
-        PrintByte("MEMACC, mem_bne, 0x%02X, %u", s_memaccParam1, event.param2);
+        PrintBarrier("MEMACC, mem_bne, 0x%02X, %u", s_memaccParam1, event.param2);
         PrintWord("%s_%u_L%u", g_asmLabel.c_str(), g_agbTrack, s_memaccParam2);
         break;
     case 0x08:
-        PrintByte("MEMACC, mem_bhi, 0x%02X, %u", s_memaccParam1, event.param2);
+        PrintBarrier("MEMACC, mem_bhi, 0x%02X, %u", s_memaccParam1, event.param2);
         PrintWord("%s_%u_L%u", g_asmLabel.c_str(), g_agbTrack, s_memaccParam2);
         break;
     case 0x09:
-        PrintByte("MEMACC, mem_bhs, 0x%02X, %u", s_memaccParam1, event.param2);
+        PrintBarrier("MEMACC, mem_bhs, 0x%02X, %u", s_memaccParam1, event.param2);
         PrintWord("%s_%u_L%u", g_asmLabel.c_str(), g_agbTrack, s_memaccParam2);
         break;
     case 0x0A:
-        PrintByte("MEMACC, mem_bls, 0x%02X, %u", s_memaccParam1, event.param2);
+        PrintBarrier("MEMACC, mem_bls, 0x%02X, %u", s_memaccParam1, event.param2);
         PrintWord("%s_%u_L%u", g_asmLabel.c_str(), g_agbTrack, s_memaccParam2);
         break;
     case 0x0B:
-        PrintByte("MEMACC, mem_blo, 0x%02X, %u", s_memaccParam1, event.param2);
+        PrintBarrier("MEMACC, mem_blo, 0x%02X, %u", s_memaccParam1, event.param2);
         PrintWord("%s_%u_L%u", g_asmLabel.c_str(), g_agbTrack, s_memaccParam2);
         break;
     case 0x0C:
-        PrintByte("MEMACC, mem_mem_beq, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
+        PrintBarrier("MEMACC, mem_mem_beq, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
         PrintWord("%s_%u_L%u", g_asmLabel.c_str(), g_agbTrack, s_memaccParam2);
         break;
     case 0x0D:
-        PrintByte("MEMACC, mem_mem_bne, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
+        PrintBarrier("MEMACC, mem_mem_bne, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
         PrintWord("%s_%u_L%u", g_asmLabel.c_str(), g_agbTrack, s_memaccParam2);
         break;
     case 0x0E:
-        PrintByte("MEMACC, mem_mem_bhi, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
+        PrintBarrier("MEMACC, mem_mem_bhi, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
         PrintWord("%s_%u_L%u", g_asmLabel.c_str(), g_agbTrack, s_memaccParam2);
         break;
     case 0x0F:
-        PrintByte("MEMACC, mem_mem_bhs, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
+        PrintBarrier("MEMACC, mem_mem_bhs, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
         PrintWord("%s_%u_L%u", g_asmLabel.c_str(), g_agbTrack, s_memaccParam2);
         break;
     case 0x10:
-        PrintByte("MEMACC, mem_mem_bls, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
+        PrintBarrier("MEMACC, mem_mem_bls, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
         PrintWord("%s_%u_L%u", g_asmLabel.c_str(), g_agbTrack, s_memaccParam2);
         break;
     case 0x11:
-        PrintByte("MEMACC, mem_mem_blo, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
+        PrintBarrier("MEMACC, mem_mem_blo, 0x%02X, 0x%02X", s_memaccParam1, event.param2);
         PrintWord("%s_%u_L%u", g_asmLabel.c_str(), g_agbTrack, s_memaccParam2);
         break;
     default:
@@ -476,7 +412,7 @@ void PrintControllerOp(const Event& event)
         PrintWait(event.time);
         break;
     case 0x11:
-        std::fprintf(g_outputFile, "%s_%u_L%u:\n", g_asmLabel.c_str(), g_agbTrack, event.param2);
+        AddInstruction(InstructionType::Label, Format("%s_%u_L%u:", g_asmLabel.c_str(), g_agbTrack, event.param2));
         PrintWait(event.time);
         ResetTrackVars();
         break;
@@ -557,7 +493,7 @@ void PrintControllerOp(const Event& event)
         break;
     case 0x21:
     case 0x27:
-        PrintByte("PRIO  , %u", event.param2);
+        PrintSystemOp("PRIO  ", "%u", event.param2);
         PrintWait(event.time);
         break;
     case 0x41:
@@ -572,10 +508,11 @@ void PrintControllerOp(const Event& event)
 
 void PrintAgbTrack(std::vector<Event>& events)
 {
-    std::fprintf(g_outputFile, "\n@**************** Track %u (Midi-Chn.%u) ****************@\n\n", g_agbTrack, g_midiChan + 1);
-    std::fprintf(g_outputFile, "%s_%u:\n", g_asmLabel.c_str(), g_agbTrack);
+    s_tracks.emplace_back();
+    AddInstruction(InstructionType::Label,
+        Format("\n@**************** Track %u (Midi-Chn.%u) ****************@\n\n%s_%u:",
+            g_agbTrack, g_midiChan + 1, g_asmLabel.c_str(), g_agbTrack));
 
-    int wholeNoteCount = 0;
     int loopEndBlockNum = 0;
 
     ResetTrackVars();
@@ -617,33 +554,22 @@ void PrintAgbTrack(std::vector<Event>& events)
 
     if (!foundVolBeforeNote)
     {
-        PrintByte("\tVOL   , 127*%s_mvl/mxv", g_asmLabel.c_str());
+        PrintOp(0, "VOL   ", "127*%s_mvl/mxv", g_asmLabel.c_str());
         s_lastVolumeValue = 127;
         s_lastVolume2Value = 127;
     }
 
-    PrintWait(g_initialWait);
-    PrintByte("KEYSH , %s_key%+d", g_asmLabel.c_str(), 0);
+    PrintSystemOp("KEYSH ", "%s_key%+d", g_asmLabel.c_str(), 0);
 
     if (g_modtAdd64Enabled && !foundModt)
     {
-        PrintByte("MODT  , %u", 64);
+        PrintOp(0, "MODT  ", "%u", 64);
         s_lastModtValue = 64;
     }
 
     for (unsigned i = 0; events[i].type != EventType::EndOfTrack; i++)
     {
         const Event& event = events[i];
-
-        if (IsPatternBoundary(event.type))
-        {
-            if (s_inPattern)
-                PrintByte("PEND");
-            s_inPattern = false;
-        }
-
-        if (event.type == EventType::WholeNoteMark || event.type == EventType::Pattern)
-            std::fprintf(g_outputFile, "@ %03d   ----------------------------------------\n", wholeNoteCount++);
 
         switch (event.type)
         {
@@ -657,12 +583,12 @@ void PrintAgbTrack(std::vector<Event>& events)
             PrintSeqLoopLabel(event);
             break;
         case EventType::LoopEnd:
-            PrintByte("GOTO");
+            PrintBarrier("GOTO");
             PrintWord("%s_%u_B%u", g_asmLabel.c_str(), g_agbTrack, loopEndBlockNum);
             PrintSeqLoopLabel(event);
             break;
         case EventType::LoopEndBegin:
-            PrintByte("GOTO");
+            PrintBarrier("GOTO");
             PrintWord("%s_%u_B%u", g_asmLabel.c_str(), g_agbTrack, loopEndBlockNum);
             PrintSeqLoopLabel(event);
             loopEndBlockNum = s_blockNum;
@@ -671,29 +597,11 @@ void PrintAgbTrack(std::vector<Event>& events)
             PrintSeqLoopLabel(event);
             loopEndBlockNum = s_blockNum;
             break;
-        case EventType::WholeNoteMark:
-            if (event.param2 & 0x80000000)
-            {
-                std::fprintf(g_outputFile, "%s_%u_%03lu:\n", g_asmLabel.c_str(), g_agbTrack, (unsigned long)(event.param2 & 0x7FFFFFFF));
-                ResetTrackVars();
-                s_inPattern = true;
-            }
-            PrintWait(event.time);
-            break;
-        case EventType::Pattern:
-            PrintByte("PATT");
-            PrintWord("%s_%u_%03lu", g_asmLabel.c_str(), g_agbTrack, event.param2);
-
-            while (!IsPatternBoundary(events[i + 1].type))
-                i++;
-
-            ResetTrackVars();
-            break;
         case EventType::Tempo:
             if (g_clocksPerBeat > 1)
-                PrintByte("TEMPO , %u*%s_tbs/2", static_cast<int>(round(60000000.0f / static_cast<float>(event.param2))), g_asmLabel.c_str());
+                PrintSystemOp("TEMPO ", "%u*%s_tbs/2", static_cast<int>(round(60000000.0f / static_cast<float>(event.param2))), g_asmLabel.c_str());
             else
-                PrintByte("TEMPO , (%u*%s_tbs+1)/2", static_cast<int>(round(60000000.0f / static_cast<float>(event.param2))), g_asmLabel.c_str());
+                PrintSystemOp("TEMPO ", "(%u*%s_tbs+1)/2", static_cast<int>(round(60000000.0f / static_cast<float>(event.param2))), g_asmLabel.c_str());
             PrintWait(event.time);
             break;
         case EventType::InstrumentChange:
@@ -712,11 +620,11 @@ void PrintAgbTrack(std::vector<Event>& events)
             int bendValue = ((event.param1 >> 6) | (event.param2 << 1));
             if (bendValue != s_lastPitchBendValue)
             {
+                PrintOp(0, "BEND  ", "c_b%+d", bendValue - 128);
                 // Running-status shorthand only works for data bytes < 0x80.
                 // With c_b centered at 0x80, high bend values must keep explicit BEND.
-                if (bendValue >= 0x80)
-                    s_lastOpName = "";
-                PrintOp(event.time, "BEND  ", "c_b%+d", bendValue - 128);
+                s_tracks.back().back().forceExplicit = bendValue >= 0x80;
+                PrintWait(event.time);
                 s_lastPitchBendValue = bendValue;
             }
             else
@@ -734,12 +642,14 @@ void PrintAgbTrack(std::vector<Event>& events)
         }
     }
 
-    PrintByte("FINE");
+    PrintBarrier("FINE");
 }
 
 void PrintAgbFooter()
 {
     int trackCount = g_agbTrack - 1;
+
+    WriteTracks(s_tracks);
 
     std::fprintf(g_outputFile, "\n@******************************************************@\n");
     std::fprintf(g_outputFile, "\t.align\t2\n");

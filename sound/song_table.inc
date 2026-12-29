@@ -2642,6 +2642,126 @@ gSongTable::
 .else
 	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
 .endif
+.if MUX_MUS_DP_TWINLEAF_TOWN_NIGHT == TRUE
+	song mus_dp_twinleaf_town_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_SANDGEM_TOWN_NIGHT == TRUE
+	song mus_dp_sandgem_town_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_FLOAROMA_TOWN_NIGHT == TRUE
+	song mus_dp_floaroma_town_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_SOLACEON_TOWN_NIGHT == TRUE
+	song mus_dp_solaceon_town_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE225_NIGHT == TRUE
+	song mus_dp_route225_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_VALOR_LAKEFRONT_NIGHT == TRUE
+	song mus_dp_valor_lakefront_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_JUBILIFE_CITY_NIGHT == TRUE
+	song mus_dp_jubilife_city_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_CANALAVE_CITY_NIGHT == TRUE
+	song mus_dp_canalave_city_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_OREBURGH_CITY_NIGHT == TRUE
+	song mus_dp_oreburgh_city_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ETERNA_CITY_NIGHT == TRUE
+	song mus_dp_eterna_city_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_HEARTHOME_CITY_NIGHT == TRUE
+	song mus_dp_hearthome_city_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_VEILSTONE_CITY_NIGHT == TRUE
+	song mus_dp_veilstone_city_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_SUNYSHORE_CITY_NIGHT == TRUE
+	song mus_dp_sunyshore_city_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_SNOWPOINT_CITY_NIGHT == TRUE
+	song mus_dp_snowpoint_city_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_POKEMON_LEAGUE_NIGHT == TRUE
+	song mus_dp_pokemon_league_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_FIGHT_AREA_NIGHT == TRUE
+	song mus_dp_fight_area_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE201_NIGHT == TRUE
+	song mus_dp_route201_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE203_NIGHT == TRUE
+	song mus_dp_route203_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE205_NIGHT == TRUE
+	song mus_dp_route205_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE206_NIGHT == TRUE
+	song mus_dp_route206_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE209_NIGHT == TRUE
+	song mus_dp_route209_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE210_NIGHT == TRUE
+	song mus_dp_route210_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE216_NIGHT == TRUE
+	song mus_dp_route216_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROUTE228_NIGHT == TRUE
+	song mus_dp_route228_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
 
 	.align 2
 dummy_song_header:

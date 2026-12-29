@@ -36,10 +36,6 @@ enum class EventType
     LoopEnd = 0x12,
     LoopEndBegin = 0x13,
     LoopBegin = 0x14,
-    OriginalTimeSignature = 0x15,
-    WholeNoteMark = 0x16,
-    Pattern = 0x17,
-    TimeSignature = 0x18,
     Tempo = 0x19,
     InstrumentChange = 0x21,
     Controller = 0x22,
@@ -77,11 +73,5 @@ void ReadMidiFileHeader();
 void ReadMidiTracks();
 
 extern int g_midiChan;
-extern std::int32_t g_initialWait;
-
-inline bool IsPatternBoundary(EventType type)
-{
-    return type == EventType::EndOfTrack || (int)type <= 0x17;
-}
 
 #endif // MIDI_H
