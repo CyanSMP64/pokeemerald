@@ -44,7 +44,6 @@ std::int_fast32_t g_midiTrackCount;
 std::int16_t g_midiTimeDiv;
 
 int g_midiChan;
-std::int32_t g_initialWait;
 
 static long s_trackDataStart;
 static std::vector<Event> s_seqEvents;
@@ -327,31 +326,6 @@ bool ReadSeqEvent(Event& event)
             event.param1 = 0;
             event.param2 = ReadInt24();
             break;
-        case 0x58: // time signature
-        {
-            if (ReadVLQ() != 4)
-                RaiseError("invalid time signature size");
-
-            int numerator = ReadInt8();
-            int denominatorExponent = ReadInt8();
-
-            if (denominatorExponent >= 16)
-                RaiseError("invalid time signature denominator");
-
-            Skip(2); // ignore other values
-
-            int clockTicks = 96 * numerator * g_clocksPerBeat;
-            int denominator = 1 << denominatorExponent;
-            int timeSig = clockTicks / denominator;
-
-            if (timeSig <= 0 || timeSig >= 0x10000)
-                RaiseError("invalid time signature");
-
-            event.type = EventType::TimeSignature;
-            event.param1 = 0;
-            event.param2 = timeSig;
-            break;
-        }
         default:
             SkipEventData();
             return false;
@@ -676,41 +650,6 @@ void ConvertTimes(std::vector<Event>& events)
     }
 }
 
-std::unique_ptr<std::vector<Event>> InsertTimingEvents(std::vector<Event>& inEvents)
-{
-    std::unique_ptr<std::vector<Event>> outEvents(new std::vector<Event>());
-
-    Event timingEvent = {};
-    timingEvent.time = 0;
-    timingEvent.type = EventType::TimeSignature;
-    timingEvent.param2 = 96 * g_clocksPerBeat;
-
-    for (const Event& event : inEvents)
-    {
-        while (EventCompare(timingEvent, event))
-        {
-            outEvents->push_back(timingEvent);
-            timingEvent.time += timingEvent.param2;
-        }
-
-        if (event.type == EventType::TimeSignature)
-        {
-            if (g_agbTrack == 1 && event.param2 != timingEvent.param2)
-            {
-                Event originalTimingEvent = event;
-                originalTimingEvent.type = EventType::OriginalTimeSignature;
-                outEvents->push_back(originalTimingEvent);
-            }
-            timingEvent.param2 = event.param2;
-            timingEvent.time = event.time + timingEvent.param2;
-        }
-
-        outEvents->push_back(event);
-    }
-
-    return outEvents;
-}
-
 std::unique_ptr<std::vector<Event>> SplitTime(std::vector<Event>& inEvents)
 {
     std::unique_ptr<std::vector<Event>> outEvents(new std::vector<Event>());
@@ -783,159 +722,8 @@ std::unique_ptr<std::vector<Event>> CreateTies(std::vector<Event>& inEvents)
 
 void CalculateWaits(std::vector<Event>& events)
 {
-    g_initialWait = events[0].time;
-    int wholeNoteCount = 0;
-
     for (unsigned i = 0; i < events.size() && events[i].type != EventType::EndOfTrack; i++)
-    {
         events[i].time = events[i + 1].time - events[i].time;
-
-        if (events[i].type == EventType::TimeSignature)
-        {
-            events[i].type = EventType::WholeNoteMark;
-            events[i].param2 = wholeNoteCount++;
-        }
-    }
-}
-
-int CalculateCompressionScore(std::vector<Event>& events, int index)
-{
-    int score = 0;
-    std::uint8_t lastParam1 = events[index].param1;
-    std::uint8_t lastVelocity = 0x80u;
-    EventType lastType = events[index].type;
-    std::int32_t lastDuration = 0x80000000;
-    std::uint8_t lastNote = 0x40u;
-
-    if (events[index].time > 0)
-        score++;
-
-    for (int i = index + 1; !IsPatternBoundary(events[i].type); i++)
-    {
-        if (events[i].type == EventType::Note)
-        {
-            int val = 0;
-
-            if (events[i].note != lastNote)
-            {
-                val++;
-                lastNote = events[i].note;
-            }
-
-            if (events[i].param1 != lastVelocity)
-            {
-                val++;
-                lastVelocity = events[i].param1;
-            }
-
-            std::int32_t duration = events[i].param2;
-
-            if (g_noteDurationLUT[duration] != lastDuration)
-            {
-                val++;
-                lastDuration = g_noteDurationLUT[duration];
-            }
-
-            if (duration != lastDuration)
-                val++;
-
-            if (val == 0)
-                val = 1;
-
-            score += val;
-        }
-        else
-        {
-            lastDuration = 0x80000000;
-
-            if (events[i].type == lastType)
-            {
-                if ((lastType != EventType::Controller && (int)lastType != 0x25 && lastType != EventType::EndOfTie) || events[i].param1 == lastParam1)
-                {
-                    score++;
-                }
-                else
-                {
-                    score += 2;
-                }
-            }
-            else
-            {
-                score += 2;
-            }
-        }
-
-        lastParam1 = events[i].param1;
-        lastType = events[i].type;
-
-        if (events[i].time)
-            score++;
-    }
-
-    return score;
-}
-
-bool IsCompressionMatch(std::vector<Event>& events, int index1, int index2)
-{
-    if (events[index1].type != events[index2].type ||
-        events[index1].note != events[index2].note ||
-        events[index1].param1 != events[index2].param1 ||
-        events[index1].time != events[index2].time)
-        return false;
-
-    index1++;
-    index2++;
-
-    do
-    {
-        if (events[index1] != events[index2])
-            return false;
-
-        index1++;
-        index2++;
-    } while (!IsPatternBoundary(events[index1].type));
-
-    return IsPatternBoundary(events[index2].type);
-}
-
-void CompressWholeNote(std::vector<Event>& events, int index)
-{
-    for (int j = index + 1; events[j].type != EventType::EndOfTrack; j++)
-    {
-        while (events[j].type != EventType::WholeNoteMark)
-        {
-            j++;
-
-            if (events[j].type == EventType::EndOfTrack)
-                return;
-        }
-
-        if (IsCompressionMatch(events, index, j))
-        {
-            events[j].type = EventType::Pattern;
-            events[j].param2 = events[index].param2 & 0x7FFFFFFF;
-            events[index].param2 |= 0x80000000;
-        }
-    }
-}
-
-void Compress(std::vector<Event>& events)
-{
-    for (int i = 0; events[i].type != EventType::EndOfTrack; i++)
-    {
-        while (events[i].type != EventType::WholeNoteMark)
-        {
-            i++;
-
-            if (events[i].type == EventType::EndOfTrack)
-                return;
-        }
-
-        if (CalculateCompressionScore(events, i) >= 6)
-        {
-            CompressWholeNote(events, i);
-        }
-    }
 }
 
 void ReadMidiTracks()
@@ -976,8 +764,12 @@ void ReadMidiTracks()
                 }
 
                 ConvertTimes(*events);
-                events = InsertTimingEvents(*events);
                 events = CreateTies(*events);
+
+                Event startEvent = {};
+                startEvent.type = EventType::TimeSplit;
+                events->insert(events->begin(), startEvent);
+
                 if (g_eventReorderEnabled)
                     std::stable_sort(events->begin(), events->end(), EventCompare);
                 else
@@ -987,10 +779,6 @@ void ReadMidiTracks()
                     });
                 events = SplitTime(*events);
                 CalculateWaits(*events);
-
-                if (g_compressionEnabled)
-                    Compress(*events);
-
                 PrintAgbTrack(*events);
 
                 g_agbTrack++;

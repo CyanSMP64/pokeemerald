@@ -2,9 +2,9 @@ CXX ?= g++
 
 CXXFLAGS := -std=c++11 -O2 -Wall -Wno-switch -Werror
 
-SRCS := agb.cpp error.cpp main.cpp midi.cpp tables.cpp
+SRCS := agb.cpp error.cpp main.cpp midi.cpp pattern.cpp tables.cpp
 
-HEADERS := agb.h error.h main.h midi.h tables.h
+HEADERS := agb.h error.h main.h midi.h pattern.h tables.h
 
 ifeq ($(OS),Windows_NT)
 EXE := .exe
