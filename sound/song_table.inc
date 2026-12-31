@@ -2762,6 +2762,96 @@ gSongTable::
 .else
 	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
 .endif
+.if MUX_MUS_DP_UNDERGROUND == TRUE
+	song mus_dp_underground, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_CAPTURE_THE_FLAG == TRUE
+	song mus_dp_capture_the_flag, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_VICTORY_ROAD == TRUE
+	song mus_dp_victory_road, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ETERNA_FOREST == TRUE
+	song mus_dp_eterna_forest, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_OLD_CHATEAU == TRUE
+	song mus_dp_old_chateau, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_LAKE_CAVERNS == TRUE
+	song mus_dp_lake_caverns, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_AMITY_SQUARE == TRUE
+	song mus_dp_amity_square, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_GALACTIC_HQ == TRUE
+	song mus_dp_galactic_hq, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_GALACTIC_LOBBY == TRUE
+	song mus_dp_galactic_lobby, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_GREAT_MARSH == TRUE
+	song mus_dp_great_marsh, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_LAKE == TRUE
+	song mus_dp_lake, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_MT_CORONET == TRUE
+	song mus_dp_mt_coronet, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_SPEAR_PILLAR == TRUE
+	song mus_dp_spear_pillar, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_STARK_MOUNTAIN == TRUE
+	song mus_dp_stark_mountain, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_OREBURGH_GATE == TRUE
+	song mus_dp_oreburgh_gate, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_OREBURGH_MINE == TRUE
+	song mus_dp_oreburgh_mine, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_POKEMON_LEAGUE_INDOOR == TRUE
+	song mus_dp_pokemon_league_indoor, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_HALL_OF_FAME_ROOM == TRUE
+	song mus_dp_hall_of_fame_room, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
 
 	.align 2
 dummy_song_header:

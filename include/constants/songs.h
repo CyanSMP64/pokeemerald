@@ -606,6 +606,24 @@
 #define MUS_DP_ROUTE210_NIGHT          579 // SEQ_ROAD_F_N
 #define MUS_DP_ROUTE216_NIGHT          580 // SEQ_ROAD_SNOW_N
 #define MUS_DP_ROUTE228_NIGHT          581 // SEQ_ROAD_BZA_N
+#define MUS_DP_UNDERGROUND             582 // SEQ_TANKOU
+#define MUS_DP_CAPTURE_THE_FLAG        583 // SEQ_HATANIGE
+#define MUS_DP_VICTORY_ROAD            584 // SEQ_D_01
+#define MUS_DP_ETERNA_FOREST           585 // SEQ_D_02
+#define MUS_DP_OLD_CHATEAU             586 // SEQ_D_03
+#define MUS_DP_LAKE_CAVERNS            587 // SEQ_D_RYAYHY
+#define MUS_DP_AMITY_SQUARE            588 // SEQ_D_KOUEN
+#define MUS_DP_GALACTIC_HQ             589 // SEQ_D_AGITO
+#define MUS_DP_GALACTIC_LOBBY          590 // SEQ_D_GINLOBBY
+#define MUS_DP_GREAT_MARSH             591 // SEQ_D_SAFARI
+#define MUS_DP_LAKE                    592 // SEQ_D_LAKE
+#define MUS_DP_MT_CORONET              593 // SEQ_D_MOUNT1
+#define MUS_DP_SPEAR_PILLAR            594 // SEQ_D_MOUNT2
+#define MUS_DP_STARK_MOUNTAIN          595 // SEQ_D_06
+#define MUS_DP_OREBURGH_GATE           596 // SEQ_D_05
+#define MUS_DP_OREBURGH_MINE           597 // SEQ_D_04
+#define MUS_DP_POKEMON_LEAGUE_INDOOR   598 // SEQ_D_LEAGUE
+#define MUS_DP_HALL_OF_FAME_ROOM       599 // SEQ_BLD_DENDO
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
