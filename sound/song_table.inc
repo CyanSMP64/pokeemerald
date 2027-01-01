@@ -2852,6 +2852,71 @@ gSongTable::
 .else
 	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
 .endif
+.if MUX_MUS_DP_POKE_CENTER_DAY == TRUE
+	song mus_dp_poke_center_day, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_POKE_CENTER_NIGHT == TRUE
+	song mus_dp_poke_center_night, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_GYM == TRUE
+	song mus_dp_gym, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_ROWAN_LAB == TRUE
+	song mus_dp_rowan_lab, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_CONTEST_HALL == TRUE
+	song mus_dp_contest_hall, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_POKE_MART == TRUE
+	song mus_dp_poke_mart, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_GAME_CORNER == TRUE
+	song mus_dp_game_corner, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_BATTLE_TOWER == TRUE
+	song mus_dp_battle_tower, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_JUBILIFE_TV == TRUE
+	song mus_dp_jubilife_tv, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_GALACTIC_HQ_DEEP == TRUE
+	song mus_dp_galactic_hq_deep, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_AZURE_FLUTE == TRUE
+	song mus_dp_azure_flute, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_HALL_OF_ORIGIN == TRUE
+	song mus_dp_hall_of_origin, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
+.if MUX_MUS_DP_GTS == TRUE
+	song mus_dp_gts, MUSIC_PLAYER_BGM, 64, 1024
+.else
+	song dummy_song_header, MUSIC_PLAYER_BGM, 64, 1024
+.endif
 
 	.align 2
 dummy_song_header:

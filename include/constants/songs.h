@@ -624,6 +624,19 @@
 #define MUS_DP_OREBURGH_MINE           597 // SEQ_D_04
 #define MUS_DP_POKEMON_LEAGUE_INDOOR   598 // SEQ_D_LEAGUE
 #define MUS_DP_HALL_OF_FAME_ROOM       599 // SEQ_BLD_DENDO
+#define MUS_DP_POKE_CENTER_DAY         600 // SEQ_PC_01
+#define MUS_DP_POKE_CENTER_NIGHT       601 // SEQ_PC_02
+#define MUS_DP_GYM                     602 // SEQ_GYM
+#define MUS_DP_ROWAN_LAB               603 // SEQ_KENKYUJO
+#define MUS_DP_CONTEST_HALL            604 // SEQ_BLD_CON
+#define MUS_DP_POKE_MART               605 // SEQ_FS
+#define MUS_DP_GAME_CORNER             606 // SEQ_BLD_GAME
+#define MUS_DP_BATTLE_TOWER            607 // SEQ_BF_TOWWER
+#define MUS_DP_JUBILIFE_TV             608 // SEQ_BLD_TV
+#define MUS_DP_GALACTIC_HQ_DEEP        609 // SEQ_THE_EVENT04
+#define MUS_DP_AZURE_FLUTE             610 // SEQ_FUE
+#define MUS_DP_HALL_OF_ORIGIN          611 // SEQ_AUS
+#define MUS_DP_GTS                     612 // SEQ_BLD_BLD_GTC
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

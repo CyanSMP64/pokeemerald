@@ -6,7 +6,7 @@
 #include "main.h"
 #include "pattern.h"
 
-#define MIN_PATTERN_LENGTH 3
+#define MIN_PATTERN_LENGTH 2
 #define PATT_SIZE 5 // size of PATT instruction - do not change
 #define PEND_SIZE 1
 

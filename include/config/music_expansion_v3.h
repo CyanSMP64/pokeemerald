@@ -23,7 +23,7 @@
   2: Many samples have their sample rate reduced, taking care to preserve high ends where prominent
         (e.g. hi-hats, cymbals). Sample rate is capped at 22050 Hz.
   1: All samples have their sample rate capped at 13379 Hz. Use this if ROM space is a major concern for you. */
-#define MUX_SAMPLE_QUALITY 2
+#define MUX_SAMPLE_QUALITY 1
 
 
 // Song definitions. By default, songs that go unreferenced in vanilla Pokémon Emerald are set to FALSE.
@@ -588,5 +588,18 @@
 #define MUX_MUS_DP_OREBURGH_MINE         FALSE
 #define MUX_MUS_DP_POKEMON_LEAGUE_INDOOR FALSE
 #define MUX_MUS_DP_HALL_OF_FAME_ROOM     FALSE
+#define MUX_MUS_DP_POKE_CENTER_DAY       FALSE
+#define MUX_MUS_DP_POKE_CENTER_NIGHT     FALSE
+#define MUX_MUS_DP_GYM                   FALSE
+#define MUX_MUS_DP_ROWAN_LAB             FALSE
+#define MUX_MUS_DP_CONTEST_HALL          FALSE
+#define MUX_MUS_DP_POKE_MART             FALSE
+#define MUX_MUS_DP_GAME_CORNER           FALSE
+#define MUX_MUS_DP_BATTLE_TOWER          FALSE
+#define MUX_MUS_DP_JUBILIFE_TV           FALSE
+#define MUX_MUS_DP_GALACTIC_HQ_DEEP      FALSE
+#define MUX_MUS_DP_AZURE_FLUTE           FALSE
+#define MUX_MUS_DP_HALL_OF_ORIGIN        FALSE
+#define MUX_MUS_DP_GTS                   FALSE
 
 #endif // GUARD_CONFIG_MUSIC_EXPANSION_V3_H
